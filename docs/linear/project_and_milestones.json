@@ -1,0 +1,114 @@
+{
+  "workspace": "sysell",
+  "team": {
+    "id": "12ed9fbc-d5a1-4b85-b4a4-f4d37b665897",
+    "key": "SYS",
+    "name": "Sysell"
+  },
+  "project": {
+    "name": "xv6-riscv UNJBG — SO U02",
+    "summary": "Evaluación de Producto U02 Sistemas Operativos (UNJBG 2026-II): extensiones en núcleo y espacio de usuario de xv6-riscv (memoria, planificación, archivos/E-S, seguridad y sistemas distribuidos).",
+    "description": "Repositorio: https://github.com/aron-quito/xv6-riscv-unjbg (rama base: main, commit base MIT: fa2ddcb7ca87a77af579380a6eafd5aff163b44f). Equipo de 3 integrantes. 23 issues obligatorias (47h esfuerzo, 20h ruta crítica CPM) + 1 opcional.",
+    "state": "planned",
+    "teams": [
+      "Sysell"
+    ]
+  },
+  "reusedLabels": [
+    "task",
+    "critical-path",
+    "parallel-safe",
+    "qa",
+    "devops",
+    "impediment"
+  ],
+  "newLabels": [
+    {
+      "name": "xv6-kernel",
+      "color": "#0052cc",
+      "description": "Modificaciones en kernel/ de xv6-riscv"
+    },
+    {
+      "name": "xv6-user",
+      "color": "#fbca04",
+      "description": "Comandos y programas de prueba en user/ de xv6-riscv"
+    },
+    {
+      "name": "xv6-docs",
+      "color": "#5319e7",
+      "description": "Documentación técnica, análisis y entregables PDF/README"
+    },
+    {
+      "name": "xv6-security",
+      "color": "#b60205",
+      "description": "Validación de parámetros, copyout/copyin y exclusión mutua"
+    },
+    {
+      "name": "E1-memoria",
+      "color": "#c2e0c6",
+      "description": "Entregable 1 — Gestión e inspección de memoria"
+    },
+    {
+      "name": "E2-procesos",
+      "color": "#fef2c0",
+      "description": "Entregable 2 — Inspección y planificación de procesos"
+    },
+    {
+      "name": "E3-archivos-io",
+      "color": "#f9d0c4",
+      "description": "Entregable 3 — Gestión de archivos y E/S"
+    },
+    {
+      "name": "E4-seguridad-dist",
+      "color": "#bfdadc",
+      "description": "Entregable 4 — Seguridad, protección y sistemas distribuidos"
+    },
+    {
+      "name": "U02-cierre",
+      "color": "#d4c5f9",
+      "description": "Cierre — Informe técnico PDF, GitHub y sustentación"
+    },
+    {
+      "name": "opcional",
+      "color": "#cfd3d7",
+      "description": "Extensión opcional post-Gate M4"
+    }
+  ],
+  "milestones": [
+    {
+      "key": "M0",
+      "name": "M0 — Entry Gate y Contrato Base",
+      "description": "Entry Gate (4h esfuerzo, 3h CPM): verificación de toolchain RISC-V + QEMU >= 7.2, Evidencia 0, gobernanza Git/PR en main y contrato ABI de syscalls (SYS_meminfo=22, SYS_psinfo=23, kernel/sysinfo.h)."
+    },
+    {
+      "key": "M1",
+      "name": "M1 — Entregable 1: Memoria",
+      "description": "Entregable 1 (9h esfuerzo, Holgura 2h): kfreecount(), syscall sys_meminfo, comando meminfo, programa memtest, tabla comparativa y 4 respuestas de análisis teórico."
+    },
+    {
+      "key": "M2",
+      "name": "M2 — Entregable 2: Procesos y Planificación",
+      "description": "Entregable 2 — Ruta Crítica (11h esfuerzo, Holgura 0h): contador de despachos en struct proc y scheduler(), syscall sys_psinfo, comando psinfo, programa cpuwork, experimentos CPUS=1 vs CPUS=3 (>= 3 reps) y análisis."
+    },
+    {
+      "key": "M3",
+      "name": "M3 — Entregable 3: Archivos y E/S",
+      "description": "Entregable 3 (8h esfuerzo, Holgura 5h): comando fileinfo + 6 pruebas (ln/rm/error), programa iotest (búferes 1/128/1024 B, >= 3 reps), análisis de bio.c (LRU) y tabla comparativa."
+    },
+    {
+      "key": "M4",
+      "name": "M4 — Entregable 4: Seguridad, Distribuidos y Gate",
+      "description": "Entregable 4 e Integración (7h esfuerzo, Gate en Ruta Crítica): auditoría de seguridad + sectest, análisis comparativo xv6 vs Linux y Compuerta M4 (make fmt, usertests, crash, CI)."
+    },
+    {
+      "key": "M5",
+      "name": "M5 — Cierre: Informe PDF, GitHub y Sustentación",
+      "description": "Cierre (8h esfuerzo, Ruta Crítica): README.md + auditoría GitHub, Informe Técnico PDF (11 secciones + evidencias numeradas) y Sustentación Oral (<= 10 slides, 15 min, video 3-5 min)."
+    },
+    {
+      "key": "M6",
+      "name": "M6 — Extensión Opcional (Post-Gate M4)",
+      "description": "Opcional (3h esfuerzo, fuera de ruta obligatoria): implementar 1 extensión (syscount o vmmap) únicamente tras cerrar M4 al 100%."
+    }
+  ]
+}
