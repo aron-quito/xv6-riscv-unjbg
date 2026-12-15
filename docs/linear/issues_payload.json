@@ -1,0 +1,920 @@
+[
+  {
+    "localId": "TSK-00.1",
+    "cpmOrder": 1,
+    "team": "Sysell",
+    "project": "xv6-riscv UNJBG — SO U02",
+    "milestone": "M0 — Entry Gate y Contrato Base",
+    "title": "[TSK-00.1] Validar entorno RISC-V + QEMU >= 7.2, compilación base y Evidencia 0",
+    "description": "**Orden CPM:** #1 · **Responsable:** Todos (3 integrantes) · **Estimación:** `2h` · **CPM:** `ES=0h` · `EF=2h` · `LS=0h` · `LF=2h` · **Holgura:** `0h` · **Ruta Crítica:** SÍ\n\n**Casos de Uso:** `CU-01` · **Rama sugerida:** `chore/01-env-verification-evidence`\n\n**Blocked by:** Ninguna · **Blocks:** `TSK-00.3`, `TSK-03.1`, `TSK-03.3`, `TSK-04.2`\n\n**Definition of Done / Pruebas para pasar:**\n\n- [ ] `make check-qemu-version` pasa con QEMU >= 7.2 (xPack QEMU 9.2.4 en VM Debian).\n- [ ] `make clean && make kernel/kernel fs.img` compila sin errores ni warnings.\n- [ ] Smoke test en `make qemu` ejecutado (`ls`, `echo Hola XV6`, `cat README`, `mkdir pruebas`, `ls`) con captura **Evidencia 0**.\n- [ ] Commit base `fa2ddcb7ca87a77af579380a6eafd5aff163b44f` registrado.",
+    "priority": 1,
+    "estimate": 2,
+    "state": "Todo",
+    "labels": [
+      "task",
+      "devops",
+      "critical-path"
+    ],
+    "ownerRole": "Todos (3 integrantes)",
+    "branchName": "chore/01-env-verification-evidence",
+    "useCases": [
+      "CU-01"
+    ],
+    "cpm": {
+      "es": 0,
+      "ef": 2,
+      "ls": 0,
+      "lf": 2,
+      "slack": 0,
+      "critical": true
+    },
+    "blockedByLocalIds": [],
+    "blocksLocalIds": [
+      "TSK-00.3",
+      "TSK-03.1",
+      "TSK-03.3",
+      "TSK-04.2"
+    ]
+  },
+  {
+    "localId": "TSK-00.2",
+    "cpmOrder": 2,
+    "team": "Sysell",
+    "project": "xv6-riscv UNJBG — SO U02",
+    "milestone": "M0 — Entry Gate y Contrato Base",
+    "title": "[TSK-00.2] Configurar gobernanza Git, convenciones PR y cuentas del equipo",
+    "description": "**Orden CPM:** #2 · **Responsable:** Integrante 1 · **Estimación:** `1h` · **CPM:** `ES=0h` · `EF=1h` · `LS=1h` · `LF=2h` · **Holgura:** `1h` · **Ruta Crítica:** NO\n\n**Casos de Uso:** `CU-12` · **Rama sugerida:** `docs/u02-planning-conventions-linear`\n\n**Blocked by:** Ninguna · **Blocks:** `TSK-00.3`, `TSK-03.1`, `TSK-03.3`\n\n**Definition of Done / Pruebas para pasar:**\n\n- [ ] `docs/REQUISITOS_U02.md`, `docs/CONVENCIONES_GIT_PR.md`, `docs/planning/*`, `docs/linear/*` y `.github/pull_request_template.md` fusionados en `main`.\n- [ ] Identidad Git (`user.name` y `user.email`) verificada para los 3 integrantes.",
+    "priority": 2,
+    "estimate": 1,
+    "state": "Todo",
+    "labels": [
+      "task",
+      "devops",
+      "xv6-docs",
+      "parallel-safe"
+    ],
+    "ownerRole": "Integrante 1",
+    "branchName": "docs/u02-planning-conventions-linear",
+    "useCases": [
+      "CU-12"
+    ],
+    "cpm": {
+      "es": 0,
+      "ef": 1,
+      "ls": 1,
+      "lf": 2,
+      "slack": 1,
+      "critical": false
+    },
+    "blockedByLocalIds": [],
+    "blocksLocalIds": [
+      "TSK-00.3",
+      "TSK-03.1",
+      "TSK-03.3"
+    ]
+  },
+  {
+    "localId": "TSK-00.3",
+    "cpmOrder": 3,
+    "team": "Sysell",
+    "project": "xv6-riscv UNJBG — SO U02",
+    "milestone": "M0 — Entry Gate y Contrato Base",
+    "title": "[TSK-00.3] Definir contrato ABI de syscalls y structs compartidos (meminfo y psinfo)",
+    "description": "**Orden CPM:** #3 · **Responsable:** Integrante 1 + 2 · **Estimación:** `1h` · **CPM:** `ES=2h` · `EF=3h` · `LS=2h` · `LF=3h` · **Holgura:** `0h` · **Ruta Crítica:** SÍ\n\n**Casos de Uso:** `CU-02`, `CU-04`, `CU-08` · **Rama sugerida:** `feat/03-syscall-abi-contract`\n\n**Blocked by:** `TSK-00.1`, `TSK-00.2` · **Blocks:** `TSK-01.1`, `TSK-02.1`\n\n**Definition of Done / Pruebas para pasar:**\n\n- [ ] `kernel/sysinfo.h` define `struct meminfo` y `struct procinfo` compatibles con kernel y user.\n- [ ] `kernel/syscall.h` reserva `SYS_meminfo=22` y `SYS_psinfo=23`; `user/user.h` declara sus firmas.\n- [ ] `make fmt && git diff --exit-code` y `make kernel/kernel fs.img` en verde y fusionado en `main`.",
+    "priority": 1,
+    "estimate": 1,
+    "state": "Todo",
+    "labels": [
+      "task",
+      "xv6-kernel",
+      "critical-path"
+    ],
+    "ownerRole": "Integrante 1 + 2",
+    "branchName": "feat/03-syscall-abi-contract",
+    "useCases": [
+      "CU-02",
+      "CU-04",
+      "CU-08"
+    ],
+    "cpm": {
+      "es": 2,
+      "ef": 3,
+      "ls": 2,
+      "lf": 3,
+      "slack": 0,
+      "critical": true
+    },
+    "blockedByLocalIds": [
+      "TSK-00.1",
+      "TSK-00.2"
+    ],
+    "blocksLocalIds": [
+      "TSK-01.1",
+      "TSK-02.1"
+    ]
+  },
+  {
+    "localId": "TSK-03.1",
+    "cpmOrder": 4,
+    "team": "Sysell",
+    "project": "xv6-riscv UNJBG — SO U02",
+    "milestone": "M3 — Entregable 3: Archivos y E/S",
+    "title": "[TSK-03.1] Implementar comando de usuario fileinfo",
+    "description": "**Orden CPM:** #4 · **Responsable:** Integrante 3 · **Estimación:** `2h` · **CPM:** `ES=2h` · `EF=4h` · `LS=7h` · `LF=9h` · **Holgura:** `5h` · **Ruta Crítica:** NO\n\n**Casos de Uso:** `CU-06` · **Rama sugerida:** `feat/14-user-fileinfo`\n\n**Blocked by:** `TSK-00.1`, `TSK-00.2` · **Blocks:** `TSK-03.2`\n\n**Definition of Done / Pruebas para pasar:**\n\n- [ ] `user/fileinfo.c` implementado usando `open`, `fstat`, `close` y registrado en `UPROGS`.\n- [ ] Muestra archivo, tipo, inodo, tamaño en bytes, enlaces físicos, tamaño de bloque (`1024`) y bloques estimados redondeados hacia arriba.\n- [ ] Manejo limpio de archivo inexistente y argumentos faltantes (exit code `1`).",
+    "priority": 3,
+    "estimate": 2,
+    "state": "Todo",
+    "labels": [
+      "task",
+      "xv6-user",
+      "E3-archivos-io",
+      "parallel-safe"
+    ],
+    "ownerRole": "Integrante 3",
+    "branchName": "feat/14-user-fileinfo",
+    "useCases": [
+      "CU-06"
+    ],
+    "cpm": {
+      "es": 2,
+      "ef": 4,
+      "ls": 7,
+      "lf": 9,
+      "slack": 5,
+      "critical": false
+    },
+    "blockedByLocalIds": [
+      "TSK-00.1",
+      "TSK-00.2"
+    ],
+    "blocksLocalIds": [
+      "TSK-03.2"
+    ]
+  },
+  {
+    "localId": "TSK-03.3",
+    "cpmOrder": 5,
+    "team": "Sysell",
+    "project": "xv6-riscv UNJBG — SO U02",
+    "milestone": "M3 — Entregable 3: Archivos y E/S",
+    "title": "[TSK-03.3] Implementar programa de experimentación iotest (1 B, 128 B, 1024 B)",
+    "description": "**Orden CPM:** #5 · **Responsable:** Integrante 3 · **Estimación:** `3h` · **CPM:** `ES=2h` · `EF=5h` · `LS=7h` · `LF=10h` · **Holgura:** `5h` · **Ruta Crítica:** NO\n\n**Casos de Uso:** `CU-07` · **Rama sugerida:** `test/16-user-iotest`\n\n**Blocked by:** `TSK-00.1`, `TSK-00.2` · **Blocks:** `TSK-03.4`\n\n**Definition of Done / Pruebas para pasar:**\n\n- [ ] `user/iotest.c` implementado y registrado en `UPROGS` probando escritura y lectura de igual carga (>= 64 KiB) con búferes `1 B`, `128 B` y `1024 B`.\n- [ ] Registra llamadas `write()`/`read()` exactas y tiempos en ticks (`uptime()`), y elimina archivos temporales con `unlink()`.",
+    "priority": 3,
+    "estimate": 3,
+    "state": "Todo",
+    "labels": [
+      "task",
+      "xv6-user",
+      "qa",
+      "E3-archivos-io",
+      "parallel-safe"
+    ],
+    "ownerRole": "Integrante 3",
+    "branchName": "test/16-user-iotest",
+    "useCases": [
+      "CU-07"
+    ],
+    "cpm": {
+      "es": 2,
+      "ef": 5,
+      "ls": 7,
+      "lf": 10,
+      "slack": 5,
+      "critical": false
+    },
+    "blockedByLocalIds": [
+      "TSK-00.1",
+      "TSK-00.2"
+    ],
+    "blocksLocalIds": [
+      "TSK-03.4"
+    ]
+  },
+  {
+    "localId": "TSK-04.2",
+    "cpmOrder": 6,
+    "team": "Sysell",
+    "project": "xv6-riscv UNJBG — SO U02",
+    "milestone": "M4 — Entregable 4: Seguridad, Distribuidos y Gate",
+    "title": "[TSK-04.2] Análisis comparativo xv6 vs Linux y brechas de Sistemas Distribuidos (E4B)",
+    "description": "**Orden CPM:** #6 · **Responsable:** Integrante 3 · **Estimación:** `2h` · **CPM:** `ES=2h` · `EF=4h` · `LS=10h` · `LF=12h` · **Holgura:** `8h` · **Ruta Crítica:** NO\n\n**Casos de Uso:** `CU-09`, `CU-11` · **Rama sugerida:** `docs/19-entregable4-distribuidos`\n\n**Blocked by:** `TSK-00.1` · **Blocks:** `TSK-04.3`\n\n**Definition of Done / Pruebas para pasar:**\n\n- [ ] `docs/analisis/E4_SEGURIDAD_DISTRIBUIDOS.md` contiene cuadro comparativo `xv6` vs `Linux` en los 5 ejes obligatorios y lista justificada de componentes requeridos para sistemas distribuidos.",
+    "priority": 3,
+    "estimate": 2,
+    "state": "Todo",
+    "labels": [
+      "task",
+      "xv6-docs",
+      "E4-seguridad-dist",
+      "parallel-safe"
+    ],
+    "ownerRole": "Integrante 3",
+    "branchName": "docs/19-entregable4-distribuidos",
+    "useCases": [
+      "CU-09",
+      "CU-11"
+    ],
+    "cpm": {
+      "es": 2,
+      "ef": 4,
+      "ls": 10,
+      "lf": 12,
+      "slack": 8,
+      "critical": false
+    },
+    "blockedByLocalIds": [
+      "TSK-00.1"
+    ],
+    "blocksLocalIds": [
+      "TSK-04.3"
+    ]
+  },
+  {
+    "localId": "TSK-01.1",
+    "cpmOrder": 7,
+    "team": "Sysell",
+    "project": "xv6-riscv UNJBG — SO U02",
+    "milestone": "M1 — Entregable 1: Memoria",
+    "title": "[TSK-01.1] Implementar kfreecount() dinámico y seguro en kernel/kalloc.c",
+    "description": "**Orden CPM:** #7 · **Responsable:** Integrante 1 · **Estimación:** `2h` · **CPM:** `ES=3h` · `EF=5h` · `LS=5h` · `LF=7h` · **Holgura:** `2h` · **Ruta Crítica:** NO\n\n**Casos de Uso:** `CU-02` · **Rama sugerida:** `feat/04-kalloc-free-count`\n\n**Blocked by:** `TSK-00.3` · **Blocks:** `TSK-01.2`\n\n**Definition of Done / Pruebas para pasar:**\n\n- [ ] `uint64 kfreecount(void)` implementado en `kernel/kalloc.c` recorriendo `kmem.freelist` bajo `kmem.lock` y declarado en `kernel/defs.h`.\n- [ ] `make fmt && git diff --exit-code`, compilación limpia (`-Wall -Werror`) y `./test-xv6.py usertests` sin regresiones.",
+    "priority": 2,
+    "estimate": 2,
+    "state": "Todo",
+    "labels": [
+      "task",
+      "xv6-kernel",
+      "E1-memoria",
+      "parallel-safe"
+    ],
+    "ownerRole": "Integrante 1",
+    "branchName": "feat/04-kalloc-free-count",
+    "useCases": [
+      "CU-02"
+    ],
+    "cpm": {
+      "es": 3,
+      "ef": 5,
+      "ls": 5,
+      "lf": 7,
+      "slack": 2,
+      "critical": false
+    },
+    "blockedByLocalIds": [
+      "TSK-00.3"
+    ],
+    "blocksLocalIds": [
+      "TSK-01.2"
+    ]
+  },
+  {
+    "localId": "TSK-02.1",
+    "cpmOrder": 8,
+    "team": "Sysell",
+    "project": "xv6-riscv UNJBG — SO U02",
+    "milestone": "M2 — Entregable 2: Procesos y Planificación",
+    "title": "[TSK-02.1] Instrumentar BCP (struct proc) y planificador con contador de despachos",
+    "description": "**Orden CPM:** #8 · **Responsable:** Integrante 2 · **Estimación:** `2h` · **CPM:** `ES=3h` · `EF=5h` · `LS=3h` · `LF=5h` · **Holgura:** `0h` · **Ruta Crítica:** SÍ\n\n**Casos de Uso:** `CU-04` · **Rama sugerida:** `feat/09-proc-dispatch-counter`\n\n**Blocked by:** `TSK-00.3` · **Blocks:** `TSK-02.2`\n\n**Definition of Done / Pruebas para pasar:**\n\n- [ ] Campo `dispatches` añadido en `struct proc` (`kernel/proc.h`), inicializado en `allocproc()` e incrementado bajo `p->lock` en `scheduler()` (`kernel/proc.c`).\n- [ ] Compilación limpia, arranque en `CPUS=1` y `CPUS=3` sin deadlocks y `usertests` en verde.",
+    "priority": 1,
+    "estimate": 2,
+    "state": "Todo",
+    "labels": [
+      "task",
+      "xv6-kernel",
+      "E2-procesos",
+      "critical-path"
+    ],
+    "ownerRole": "Integrante 2",
+    "branchName": "feat/09-proc-dispatch-counter",
+    "useCases": [
+      "CU-04"
+    ],
+    "cpm": {
+      "es": 3,
+      "ef": 5,
+      "ls": 3,
+      "lf": 5,
+      "slack": 0,
+      "critical": true
+    },
+    "blockedByLocalIds": [
+      "TSK-00.3"
+    ],
+    "blocksLocalIds": [
+      "TSK-02.2"
+    ]
+  },
+  {
+    "localId": "TSK-03.2",
+    "cpmOrder": 9,
+    "team": "Sysell",
+    "project": "xv6-riscv UNJBG — SO U02",
+    "milestone": "M3 — Entregable 3: Archivos y E/S",
+    "title": "[TSK-03.2] Ejecutar suite de 6 pruebas funcionales de fileinfo y evidencias",
+    "description": "**Orden CPM:** #9 · **Responsable:** Integrante 3 · **Estimación:** `1h` · **CPM:** `ES=4h` · `EF=5h` · `LS=9h` · `LF=10h` · **Holgura:** `5h` · **Ruta Crítica:** NO\n\n**Casos de Uso:** `CU-06` · **Rama sugerida:** `test/15-fileinfo-evidences`\n\n**Blocked by:** `TSK-03.1` · **Blocks:** `TSK-03.4`\n\n**Definition of Done / Pruebas para pasar:**\n\n- [ ] Ejecutadas y capturadas las 6 pruebas obligatorias: crear, anexar, `ln`, consultar original y enlace, `rm` y volver a consultar, y consultar inexistente.",
+    "priority": 3,
+    "estimate": 1,
+    "state": "Todo",
+    "labels": [
+      "task",
+      "qa",
+      "E3-archivos-io",
+      "parallel-safe"
+    ],
+    "ownerRole": "Integrante 3",
+    "branchName": "test/15-fileinfo-evidences",
+    "useCases": [
+      "CU-06"
+    ],
+    "cpm": {
+      "es": 4,
+      "ef": 5,
+      "ls": 9,
+      "lf": 10,
+      "slack": 5,
+      "critical": false
+    },
+    "blockedByLocalIds": [
+      "TSK-03.1"
+    ],
+    "blocksLocalIds": [
+      "TSK-03.4"
+    ]
+  },
+  {
+    "localId": "TSK-01.2",
+    "cpmOrder": 10,
+    "team": "Sysell",
+    "project": "xv6-riscv UNJBG — SO U02",
+    "milestone": "M1 — Entregable 1: Memoria",
+    "title": "[TSK-01.2] Implementar syscall sys_meminfo con validación y copyout",
+    "description": "**Orden CPM:** #10 · **Responsable:** Integrante 1 · **Estimación:** `2h` · **CPM:** `ES=5h` · `EF=7h` · `LS=7h` · `LF=9h` · **Holgura:** `2h` · **Ruta Crítica:** NO\n\n**Casos de Uso:** `CU-02`, `CU-08` · **Rama sugerida:** `feat/05-syscall-meminfo`\n\n**Blocked by:** `TSK-01.1` · **Blocks:** `TSK-01.3`, `TSK-01.4`, `TSK-04.1`\n\n**Definition of Done / Pruebas para pasar:**\n\n- [ ] `sys_meminfo` implementado en `kernel/sysproc.c` y cableado en `kernel/syscall.c` y `user/usys.pl`.\n- [ ] Obtiene dinámicamente `PGSIZE`, `kfreecount()`, `free_pages * PGSIZE` y `myproc()->sz` usando `argaddr()` y `copyout()`.\n- [ ] Retorna `-1` sin `panic` ante puntero nulo o inválido; `make fmt` y compilación en verde.",
+    "priority": 2,
+    "estimate": 2,
+    "state": "Todo",
+    "labels": [
+      "task",
+      "xv6-kernel",
+      "xv6-security",
+      "E1-memoria",
+      "parallel-safe"
+    ],
+    "ownerRole": "Integrante 1",
+    "branchName": "feat/05-syscall-meminfo",
+    "useCases": [
+      "CU-02",
+      "CU-08"
+    ],
+    "cpm": {
+      "es": 5,
+      "ef": 7,
+      "ls": 7,
+      "lf": 9,
+      "slack": 2,
+      "critical": false
+    },
+    "blockedByLocalIds": [
+      "TSK-01.1"
+    ],
+    "blocksLocalIds": [
+      "TSK-01.3",
+      "TSK-01.4",
+      "TSK-04.1"
+    ]
+  },
+  {
+    "localId": "TSK-02.2",
+    "cpmOrder": 11,
+    "team": "Sysell",
+    "project": "xv6-riscv UNJBG — SO U02",
+    "milestone": "M2 — Entregable 2: Procesos y Planificación",
+    "title": "[TSK-02.2] Implementar syscall sys_psinfo con exclusión mutua y copyout seguro",
+    "description": "**Orden CPM:** #11 · **Responsable:** Integrante 2 · **Estimación:** `3h` · **CPM:** `ES=5h` · `EF=8h` · `LS=5h` · `LF=8h` · **Holgura:** `0h` · **Ruta Crítica:** SÍ\n\n**Casos de Uso:** `CU-04`, `CU-08` · **Rama sugerida:** `feat/10-syscall-psinfo`\n\n**Blocked by:** `TSK-02.1` · **Blocks:** `TSK-02.3`, `TSK-02.4`, `TSK-04.1`\n\n**Definition of Done / Pruebas para pasar:**\n\n- [ ] `sys_psinfo` implementado en `kernel/proc.c`/`kernel/sysproc.c` y cableado en `kernel/syscall.c` y `user/usys.pl`.\n- [ ] Libera `p->lock` ANTES de ejecutar `copyout()` (cero spinlocks retenidos en copyout).\n- [ ] Valida `user_addr != 0` y `max_procs > 0`, acota a `NPROC` y retorna `-1` sin `panic` ante entradas inválidas.",
+    "priority": 1,
+    "estimate": 3,
+    "state": "Todo",
+    "labels": [
+      "task",
+      "xv6-kernel",
+      "xv6-security",
+      "E2-procesos",
+      "critical-path"
+    ],
+    "ownerRole": "Integrante 2",
+    "branchName": "feat/10-syscall-psinfo",
+    "useCases": [
+      "CU-04",
+      "CU-08"
+    ],
+    "cpm": {
+      "es": 5,
+      "ef": 8,
+      "ls": 5,
+      "lf": 8,
+      "slack": 0,
+      "critical": true
+    },
+    "blockedByLocalIds": [
+      "TSK-02.1"
+    ],
+    "blocksLocalIds": [
+      "TSK-02.3",
+      "TSK-02.4",
+      "TSK-04.1"
+    ]
+  },
+  {
+    "localId": "TSK-03.4",
+    "cpmOrder": 12,
+    "team": "Sysell",
+    "project": "xv6-riscv UNJBG — SO U02",
+    "milestone": "M3 — Entregable 3: Archivos y E/S",
+    "title": "[TSK-03.4] Experimentación E/S (>= 3 reps), análisis de bio.c y documentación (E3)",
+    "description": "**Orden CPM:** #12 · **Responsable:** Integrante 3 · **Estimación:** `2h` · **CPM:** `ES=5h` · `EF=7h` · `LS=10h` · `LF=12h` · **Holgura:** `5h` · **Ruta Crítica:** NO\n\n**Casos de Uso:** `CU-07`, `CU-11` · **Rama sugerida:** `docs/17-entregable3-analisis`\n\n**Blocked by:** `TSK-03.2`, `TSK-03.3` · **Blocks:** `TSK-04.3`\n\n**Definition of Done / Pruebas para pasar:**\n\n- [ ] Al menos 3 repeticiones de `iotest` registradas en tabla comparativa con capturas.\n- [ ] `docs/analisis/E3_ARCHIVOS_IO.md` responde las 5 preguntas teóricas incluyendo análisis de `kernel/bio.c` (política LRU) y `kernel/virtio_disk.c`.",
+    "priority": 3,
+    "estimate": 2,
+    "state": "Todo",
+    "labels": [
+      "task",
+      "xv6-docs",
+      "E3-archivos-io",
+      "parallel-safe"
+    ],
+    "ownerRole": "Integrante 3",
+    "branchName": "docs/17-entregable3-analisis",
+    "useCases": [
+      "CU-07",
+      "CU-11"
+    ],
+    "cpm": {
+      "es": 5,
+      "ef": 7,
+      "ls": 10,
+      "lf": 12,
+      "slack": 5,
+      "critical": false
+    },
+    "blockedByLocalIds": [
+      "TSK-03.2",
+      "TSK-03.3"
+    ],
+    "blocksLocalIds": [
+      "TSK-04.3"
+    ]
+  },
+  {
+    "localId": "TSK-01.3",
+    "cpmOrder": 13,
+    "team": "Sysell",
+    "project": "xv6-riscv UNJBG — SO U02",
+    "milestone": "M1 — Entregable 1: Memoria",
+    "title": "[TSK-01.3] Implementar comando de usuario meminfo",
+    "description": "**Orden CPM:** #13 · **Responsable:** Integrante 1 · **Estimación:** `2h` · **CPM:** `ES=7h` · `EF=9h` · `LS=9h` · `LF=11h` · **Holgura:** `2h` · **Ruta Crítica:** NO\n\n**Casos de Uso:** `CU-02` · **Rama sugerida:** `feat/06-user-meminfo`\n\n**Blocked by:** `TSK-01.2` · **Blocks:** `TSK-01.5`\n\n**Definition of Done / Pruebas para pasar:**\n\n- [ ] `user/meminfo.c` implementado y registrado en `UPROGS` del `Makefile`.\n- [ ] Muestra tamaño de página, marcos libres, memoria física libre (KiB) y memoria del proceso (bytes) con formato referencial.\n- [ ] Ejecutado y verificado en `make qemu` sin warnings ni errores.",
+    "priority": 2,
+    "estimate": 2,
+    "state": "Todo",
+    "labels": [
+      "task",
+      "xv6-user",
+      "E1-memoria",
+      "parallel-safe"
+    ],
+    "ownerRole": "Integrante 1",
+    "branchName": "feat/06-user-meminfo",
+    "useCases": [
+      "CU-02"
+    ],
+    "cpm": {
+      "es": 7,
+      "ef": 9,
+      "ls": 9,
+      "lf": 11,
+      "slack": 2,
+      "critical": false
+    },
+    "blockedByLocalIds": [
+      "TSK-01.2"
+    ],
+    "blocksLocalIds": [
+      "TSK-01.5"
+    ]
+  },
+  {
+    "localId": "TSK-01.4",
+    "cpmOrder": 14,
+    "team": "Sysell",
+    "project": "xv6-riscv UNJBG — SO U02",
+    "milestone": "M1 — Entregable 1: Memoria",
+    "title": "[TSK-01.4] Implementar programa de prueba memtest",
+    "description": "**Orden CPM:** #14 · **Responsable:** Integrante 1 · **Estimación:** `2h` · **CPM:** `ES=7h` · `EF=9h` · `LS=9h` · `LF=11h` · **Holgura:** `2h` · **Ruta Crítica:** NO\n\n**Casos de Uso:** `CU-03` · **Rama sugerida:** `test/07-user-memtest`\n\n**Blocked by:** `TSK-01.2` · **Blocks:** `TSK-01.5`\n\n**Definition of Done / Pruebas para pasar:**\n\n- [ ] `user/memtest.c` implementado y registrado en `UPROGS` ejecutando los 5 pasos obligatorios (consulta inicial, `sbrk`/`malloc`, escritura multi-página, reconsulta, liberación y recuperación).\n- [ ] Verificado en `make qemu` que los marcos físicos se reducen al reservar/escribir y se recuperan tras liberar/finalizar.",
+    "priority": 2,
+    "estimate": 2,
+    "state": "Todo",
+    "labels": [
+      "task",
+      "xv6-user",
+      "qa",
+      "E1-memoria",
+      "parallel-safe"
+    ],
+    "ownerRole": "Integrante 1",
+    "branchName": "test/07-user-memtest",
+    "useCases": [
+      "CU-03"
+    ],
+    "cpm": {
+      "es": 7,
+      "ef": 9,
+      "ls": 9,
+      "lf": 11,
+      "slack": 2,
+      "critical": false
+    },
+    "blockedByLocalIds": [
+      "TSK-01.2"
+    ],
+    "blocksLocalIds": [
+      "TSK-01.5"
+    ]
+  },
+  {
+    "localId": "TSK-02.3",
+    "cpmOrder": 15,
+    "team": "Sysell",
+    "project": "xv6-riscv UNJBG — SO U02",
+    "milestone": "M2 — Entregable 2: Procesos y Planificación",
+    "title": "[TSK-02.3] Implementar comando de usuario psinfo",
+    "description": "**Orden CPM:** #15 · **Responsable:** Integrante 1 (apoyo) / Int. 2 · **Estimación:** `2h` · **CPM:** `ES=8h` · `EF=10h` · `LS=8h` · `LF=10h` · **Holgura:** `0h` · **Ruta Crítica:** SÍ\n\n**Casos de Uso:** `CU-04` · **Rama sugerida:** `feat/11-user-psinfo`\n\n**Blocked by:** `TSK-02.2` · **Blocks:** `TSK-02.5`\n\n**Definition of Done / Pruebas para pasar:**\n\n- [ ] `user/psinfo.c` implementado y registrado en `UPROGS` mostrando `PID`, `NOMBRE`, `ESTADO` y `DESPACHOS`.\n- [ ] Verificado en `make qemu` que muestra procesos activos y que `DESPACHOS` crece entre ejecuciones.",
+    "priority": 1,
+    "estimate": 2,
+    "state": "Todo",
+    "labels": [
+      "task",
+      "xv6-user",
+      "E2-procesos",
+      "critical-path"
+    ],
+    "ownerRole": "Integrante 1 (apoyo) / Int. 2",
+    "branchName": "feat/11-user-psinfo",
+    "useCases": [
+      "CU-04"
+    ],
+    "cpm": {
+      "es": 8,
+      "ef": 10,
+      "ls": 8,
+      "lf": 10,
+      "slack": 0,
+      "critical": true
+    },
+    "blockedByLocalIds": [
+      "TSK-02.2"
+    ],
+    "blocksLocalIds": [
+      "TSK-02.5"
+    ]
+  },
+  {
+    "localId": "TSK-02.4",
+    "cpmOrder": 16,
+    "team": "Sysell",
+    "project": "xv6-riscv UNJBG — SO U02",
+    "milestone": "M2 — Entregable 2: Procesos y Planificación",
+    "title": "[TSK-02.4] Implementar programa de carga multiprocesador cpuwork",
+    "description": "**Orden CPM:** #16 · **Responsable:** Integrante 2 · **Estimación:** `2h` · **CPM:** `ES=8h` · `EF=10h` · `LS=8h` · `LF=10h` · **Holgura:** `0h` · **Ruta Crítica:** SÍ\n\n**Casos de Uso:** `CU-05` · **Rama sugerida:** `test/12-user-cpuwork`\n\n**Blocked by:** `TSK-02.2` · **Blocks:** `TSK-02.5`\n\n**Definition of Done / Pruebas para pasar:**\n\n- [ ] `user/cpuwork.c` implementado y registrado en `UPROGS` creando >= 3 hijos con `fork()` y cargas comparables de CPU (`volatile`).\n- [ ] Captura estadísticas con `psinfo()` antes de finalizar hijos, mide ticks con `uptime()` y recolecta todos los hijos con `wait()`.",
+    "priority": 1,
+    "estimate": 2,
+    "state": "Todo",
+    "labels": [
+      "task",
+      "xv6-user",
+      "qa",
+      "E2-procesos",
+      "critical-path"
+    ],
+    "ownerRole": "Integrante 2",
+    "branchName": "test/12-user-cpuwork",
+    "useCases": [
+      "CU-05"
+    ],
+    "cpm": {
+      "es": 8,
+      "ef": 10,
+      "ls": 8,
+      "lf": 10,
+      "slack": 0,
+      "critical": true
+    },
+    "blockedByLocalIds": [
+      "TSK-02.2"
+    ],
+    "blocksLocalIds": [
+      "TSK-02.5"
+    ]
+  },
+  {
+    "localId": "TSK-04.1",
+    "cpmOrder": 17,
+    "team": "Sysell",
+    "project": "xv6-riscv UNJBG — SO U02",
+    "milestone": "M4 — Entregable 4: Seguridad, Distribuidos y Gate",
+    "title": "[TSK-04.1] Auditoría de seguridad en syscalls + programa de pruebas negativas sectest",
+    "description": "**Orden CPM:** #17 · **Responsable:** Integrante 1 + 2 · **Estimación:** `3h` · **CPM:** `ES=8h` · `EF=11h` · `LS=9h` · `LF=12h` · **Holgura:** `1h` · **Ruta Crítica:** NO\n\n**Casos de Uso:** `CU-08` · **Rama sugerida:** `test/18-security-validation-sectest`\n\n**Blocked by:** `TSK-01.2`, `TSK-02.2` · **Blocks:** `TSK-04.3`\n\n**Definition of Done / Pruebas para pasar:**\n\n- [ ] `user/sectest.c` implementado y registrado en `UPROGS` probando punteros nulos, direcciones inválidas/kernel, límites de proceso y búferes nulos/negativos/pequeños en `meminfo` y `psinfo`.\n- [ ] 100% de pruebas negativas pasan en `CPUS=1` y `CPUS=3` devolviendo `-1` sin `panic`; capturas archivadas.",
+    "priority": 2,
+    "estimate": 3,
+    "state": "Todo",
+    "labels": [
+      "task",
+      "xv6-security",
+      "qa",
+      "E4-seguridad-dist",
+      "parallel-safe"
+    ],
+    "ownerRole": "Integrante 1 + 2",
+    "branchName": "test/18-security-validation-sectest",
+    "useCases": [
+      "CU-08"
+    ],
+    "cpm": {
+      "es": 8,
+      "ef": 11,
+      "ls": 9,
+      "lf": 12,
+      "slack": 1,
+      "critical": false
+    },
+    "blockedByLocalIds": [
+      "TSK-01.2",
+      "TSK-02.2"
+    ],
+    "blocksLocalIds": [
+      "TSK-04.3"
+    ]
+  },
+  {
+    "localId": "TSK-01.5",
+    "cpmOrder": 18,
+    "team": "Sysell",
+    "project": "xv6-riscv UNJBG — SO U02",
+    "milestone": "M1 — Entregable 1: Memoria",
+    "title": "[TSK-01.5] Experimentación, evidencias y análisis teórico de Memoria (E1)",
+    "description": "**Orden CPM:** #18 · **Responsable:** Integrante 1 · **Estimación:** `1h` · **CPM:** `ES=9h` · `EF=10h` · `LS=11h` · `LF=12h` · **Holgura:** `2h` · **Ruta Crítica:** NO\n\n**Casos de Uso:** `CU-02`, `CU-03`, `CU-11` · **Rama sugerida:** `docs/08-entregable1-analisis`\n\n**Blocked by:** `TSK-01.3`, `TSK-01.4` · **Blocks:** `TSK-04.3`\n\n**Definition of Done / Pruebas para pasar:**\n\n- [ ] Capturas de `meminfo` y `memtest` + tabla comparativa antes/durante/después.\n- [ ] `docs/analisis/E1_MEMORIA.md` con las 4 preguntas teóricas obligatorias fundamentadas en xv6.",
+    "priority": 2,
+    "estimate": 1,
+    "state": "Todo",
+    "labels": [
+      "task",
+      "xv6-docs",
+      "E1-memoria",
+      "parallel-safe"
+    ],
+    "ownerRole": "Integrante 1",
+    "branchName": "docs/08-entregable1-analisis",
+    "useCases": [
+      "CU-02",
+      "CU-03",
+      "CU-11"
+    ],
+    "cpm": {
+      "es": 9,
+      "ef": 10,
+      "ls": 11,
+      "lf": 12,
+      "slack": 2,
+      "critical": false
+    },
+    "blockedByLocalIds": [
+      "TSK-01.3",
+      "TSK-01.4"
+    ],
+    "blocksLocalIds": [
+      "TSK-04.3"
+    ]
+  },
+  {
+    "localId": "TSK-02.5",
+    "cpmOrder": 19,
+    "team": "Sysell",
+    "project": "xv6-riscv UNJBG — SO U02",
+    "milestone": "M2 — Entregable 2: Procesos y Planificación",
+    "title": "[TSK-02.5] Experimentación CPUS=1 vs CPUS=3 (>= 3 reps), evidencias y análisis (E2)",
+    "description": "**Orden CPM:** #19 · **Responsable:** Integrante 2 · **Estimación:** `2h` · **CPM:** `ES=10h` · `EF=12h` · `LS=10h` · `LF=12h` · **Holgura:** `0h` · **Ruta Crítica:** SÍ\n\n**Casos de Uso:** `CU-05`, `CU-11` · **Rama sugerida:** `docs/13-entregable2-analisis`\n\n**Blocked by:** `TSK-02.3`, `TSK-02.4` · **Blocks:** `TSK-04.3`\n\n**Definition of Done / Pruebas para pasar:**\n\n- [ ] Al menos 3 repeticiones ejecutadas en `make qemu CPUS=1` y 3 en `make qemu CPUS=3` con capturas y tabla comparativa (ticks + despachos).\n- [ ] `docs/analisis/E2_PROCESOS.md` responde las 4 preguntas teóricas (Round Robin, estados, 1 vs 3 CPUs, tiempo real).",
+    "priority": 1,
+    "estimate": 2,
+    "state": "Todo",
+    "labels": [
+      "task",
+      "xv6-docs",
+      "E2-procesos",
+      "critical-path"
+    ],
+    "ownerRole": "Integrante 2",
+    "branchName": "docs/13-entregable2-analisis",
+    "useCases": [
+      "CU-05",
+      "CU-11"
+    ],
+    "cpm": {
+      "es": 10,
+      "ef": 12,
+      "ls": 10,
+      "lf": 12,
+      "slack": 0,
+      "critical": true
+    },
+    "blockedByLocalIds": [
+      "TSK-02.3",
+      "TSK-02.4"
+    ],
+    "blocksLocalIds": [
+      "TSK-04.3"
+    ]
+  },
+  {
+    "localId": "TSK-04.3",
+    "cpmOrder": 20,
+    "team": "Sysell",
+    "project": "xv6-riscv UNJBG — SO U02",
+    "milestone": "M4 — Entregable 4: Seguridad, Distribuidos y Gate",
+    "title": "[TSK-04.3] Compuerta de Integración Final y No Regresión (Gate M4)",
+    "description": "**Orden CPM:** #20 · **Responsable:** Todos (3 integrantes) · **Estimación:** `2h` · **CPM:** `ES=12h` · `EF=14h` · `LS=12h` · `LF=14h` · **Holgura:** `0h` · **Ruta Crítica:** SÍ\n\n**Casos de Uso:** `CU-10` · **Rama sugerida:** `test/20-integration-regression-gate`\n\n**Blocked by:** `TSK-01.5`, `TSK-02.5`, `TSK-03.4`, `TSK-04.1`, `TSK-04.2` · **Blocks:** `TSK-05.1`, `TSK-05.2`\n\n**Definition of Done / Pruebas para pasar:**\n\n- [ ] `make fmt && git diff --exit-code` y `make clean && make kernel/kernel fs.img` pasan con 0 warnings en `main`.\n- [ ] Todos los comandos nuevos y originales verificados en `make qemu`.\n- [ ] `./test-xv6.py usertests`, `./test-xv6.py crash` y GitHub Actions CI en verde al 100%.",
+    "priority": 1,
+    "estimate": 2,
+    "state": "Todo",
+    "labels": [
+      "task",
+      "qa",
+      "devops",
+      "E4-seguridad-dist",
+      "critical-path"
+    ],
+    "ownerRole": "Todos (3 integrantes)",
+    "branchName": "test/20-integration-regression-gate",
+    "useCases": [
+      "CU-10"
+    ],
+    "cpm": {
+      "es": 12,
+      "ef": 14,
+      "ls": 12,
+      "lf": 14,
+      "slack": 0,
+      "critical": true
+    },
+    "blockedByLocalIds": [
+      "TSK-01.5",
+      "TSK-02.5",
+      "TSK-03.4",
+      "TSK-04.1",
+      "TSK-04.2"
+    ],
+    "blocksLocalIds": [
+      "TSK-05.1",
+      "TSK-05.2"
+    ]
+  },
+  {
+    "localId": "TSK-05.1",
+    "cpmOrder": 21,
+    "team": "Sysell",
+    "project": "xv6-riscv UNJBG — SO U02",
+    "milestone": "M5 — Cierre: Informe PDF, GitHub y Sustentación",
+    "title": "[TSK-05.1] Auditoría final del Repositorio GitHub y README.md completo",
+    "description": "**Orden CPM:** #21 · **Responsable:** Todos (3 integrantes) · **Estimación:** `2h` · **CPM:** `ES=14h` · `EF=16h` · `LS=16h` · `LF=18h` · **Holgura:** `2h` · **Ruta Crítica:** NO\n\n**Casos de Uso:** `CU-12` · **Rama sugerida:** `docs/21-final-readme-audit`\n\n**Blocked by:** `TSK-04.3` · **Blocks:** `TSK-05.3`\n\n**Definition of Done / Pruebas para pasar:**\n\n- [ ] `README.md` incluye integrantes, descripción, requisitos, compilación, ejecución, ejemplos de uso y commit base `fa2ddcb7ca87a77af579380a6eafd5aff163b44f`.\n- [ ] `LICENSE` intacta, acceso docente verificado y `git shortlog -sn` evidencia commits de los 3 integrantes.",
+    "priority": 2,
+    "estimate": 2,
+    "state": "Todo",
+    "labels": [
+      "task",
+      "xv6-docs",
+      "U02-cierre",
+      "parallel-safe"
+    ],
+    "ownerRole": "Todos (3 integrantes)",
+    "branchName": "docs/21-final-readme-audit",
+    "useCases": [
+      "CU-12"
+    ],
+    "cpm": {
+      "es": 14,
+      "ef": 16,
+      "ls": 16,
+      "lf": 18,
+      "slack": 2,
+      "critical": false
+    },
+    "blockedByLocalIds": [
+      "TSK-04.3"
+    ],
+    "blocksLocalIds": [
+      "TSK-05.3"
+    ]
+  },
+  {
+    "localId": "TSK-05.2",
+    "cpmOrder": 22,
+    "team": "Sysell",
+    "project": "xv6-riscv UNJBG — SO U02",
+    "milestone": "M5 — Cierre: Informe PDF, GitHub y Sustentación",
+    "title": "[TSK-05.2] Redactar y compilar Informe Técnico PDF (11 secciones)",
+    "description": "**Orden CPM:** #22 · **Responsable:** Todos (3 integrantes) · **Estimación:** `4h` · **CPM:** `ES=14h` · `EF=18h` · `LS=14h` · `LF=18h` · **Holgura:** `0h` · **Ruta Crítica:** SÍ\n\n**Casos de Uso:** `CU-11` · **Rama sugerida:** `docs/22-informe-tecnico-u02`\n\n**Blocked by:** `TSK-04.3` · **Blocks:** `TSK-05.3`\n\n**Definition of Done / Pruebas para pasar:**\n\n- [ ] Informe Técnico PDF completo con las 11 secciones obligatorias, fragmentos de código explicados, todas las evidencias numeradas y tablas comparativas de E1–E4.",
+    "priority": 1,
+    "estimate": 4,
+    "state": "Todo",
+    "labels": [
+      "task",
+      "xv6-docs",
+      "U02-cierre",
+      "critical-path"
+    ],
+    "ownerRole": "Todos (3 integrantes)",
+    "branchName": "docs/22-informe-tecnico-u02",
+    "useCases": [
+      "CU-11"
+    ],
+    "cpm": {
+      "es": 14,
+      "ef": 18,
+      "ls": 14,
+      "lf": 18,
+      "slack": 0,
+      "critical": true
+    },
+    "blockedByLocalIds": [
+      "TSK-04.3"
+    ],
+    "blocksLocalIds": [
+      "TSK-05.3"
+    ]
+  },
+  {
+    "localId": "TSK-05.3",
+    "cpmOrder": 23,
+    "team": "Sysell",
+    "project": "xv6-riscv UNJBG — SO U02",
+    "milestone": "M5 — Cierre: Informe PDF, GitHub y Sustentación",
+    "title": "[TSK-05.3] Preparar Sustentación Oral (<= 10 slides, 15 min) y Video de Respaldo",
+    "description": "**Orden CPM:** #23 · **Responsable:** Todos (3 integrantes) · **Estimación:** `2h` · **CPM:** `ES=18h` · `EF=20h` · `LS=18h` · `LF=20h` · **Holgura:** `0h` · **Ruta Crítica:** SÍ\n\n**Casos de Uso:** `CU-13` · **Rama sugerida:** `docs/23-sustentacion-deck`\n\n**Blocked by:** `TSK-05.1`, `TSK-05.2` · **Blocks:** Ninguna\n\n**Definition of Done / Pruebas para pasar:**\n\n- [ ] Presentación <= 10 diapositivas, ensayo cronometrado <= 15 min con participación de los 3 integrantes y video de respaldo (3–5 min) verificado.",
+    "priority": 1,
+    "estimate": 2,
+    "state": "Todo",
+    "labels": [
+      "task",
+      "xv6-docs",
+      "U02-cierre",
+      "critical-path"
+    ],
+    "ownerRole": "Todos (3 integrantes)",
+    "branchName": "docs/23-sustentacion-deck",
+    "useCases": [
+      "CU-13"
+    ],
+    "cpm": {
+      "es": 18,
+      "ef": 20,
+      "ls": 18,
+      "lf": 20,
+      "slack": 0,
+      "critical": true
+    },
+    "blockedByLocalIds": [
+      "TSK-05.1",
+      "TSK-05.2"
+    ],
+    "blocksLocalIds": []
+  },
+  {
+    "localId": "TSK-06.1",
+    "cpmOrder": 24,
+    "team": "Sysell",
+    "project": "xv6-riscv UNJBG — SO U02",
+    "milestone": "M6 — Extensión Opcional (Post-Gate M4)",
+    "title": "[TSK-06.1] (Opcional) Implementar extensión adicional (syscount o vmmap)",
+    "description": "**Orden CPM:** #24 (Opcional) · **Responsable:** Equipo (opcional) · **Estimación:** `3h` · **Ruta Crítica:** NO (Post-Gate M4)\n\n**Casos de Uso:** `CU-14` · **Rama sugerida:** `feat/24-optional-extension`\n\n**Blocked by:** `TSK-04.3` · **Blocks:** Ninguna\n\n**Definition of Done / Pruebas para pasar:**\n\n- [ ] Solo iniciar después de cerrar `TSK-04.3` (Gate M4) al 100%.\n- [ ] Pasa `make fmt && git diff --exit-code`, compilación limpia, `./test-xv6.py usertests` y `./test-xv6.py crash`.\n- [ ] Documentada explícitamente como extensión opcional en `README.md` e informe.",
+    "priority": 4,
+    "estimate": 3,
+    "state": "Backlog",
+    "labels": [
+      "task",
+      "opcional",
+      "parallel-safe",
+      "xv6-kernel",
+      "xv6-user"
+    ],
+    "ownerRole": "Equipo (opcional)",
+    "branchName": "feat/24-optional-extension",
+    "useCases": [
+      "CU-14"
+    ],
+    "cpm": {
+      "es": null,
+      "ef": null,
+      "ls": null,
+      "lf": null,
+      "slack": null,
+      "critical": false
+    },
+    "blockedByLocalIds": [
+      "TSK-04.3"
+    ],
+    "blocksLocalIds": []
+  }
+]
