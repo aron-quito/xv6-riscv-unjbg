@@ -1,6 +1,7 @@
 // Shell.
 
 #include "kernel/types.h"
+#include "kernel/stat.h"
 #include "user/user.h"
 #include "kernel/fcntl.h"
 
@@ -54,6 +55,21 @@ void panic(char *) __attribute__((noreturn));
 struct cmd *parsecmd(char *);
 void runcmd(struct cmd *) __attribute__((noreturn));
 
+// Avanza el desplazamiento de un archivo regular hasta EOF para soportar '>>'.
+// xv6 no implementa O_APPEND ni lseek(); fstat() evita bloquear dispositivos
+// como console, y esta funcion auxiliar evita cargar el stack recursivo.
+static void
+seek_eof(int fd)
+{
+  struct stat st;
+  char buf[128];
+
+  if (fstat(fd, &st) == 0 && st.type == T_FILE) {
+    while (read(fd, buf, sizeof(buf)) > 0)
+      ;
+  }
+}
+
 // Execute cmd.  Never returns.
 void
 runcmd(struct cmd *cmd)
@@ -87,6 +103,9 @@ runcmd(struct cmd *cmd)
       fprintf(2, "open %s failed\n", rcmd->file);
       exit(1);
     }
+    // En redireccion '>>', posicionar el descriptor al final antes de escribir.
+    if (rcmd->mode == (O_RDWR | O_CREATE))
+      seek_eof(rcmd->fd);
     runcmd(rcmd->cmd);
     break;
 
@@ -395,7 +414,8 @@ parseredirs(struct cmd *cmd, char **ps, char *es)
       cmd = redircmd(cmd, q, eq, O_WRONLY | O_CREATE | O_TRUNC, 1);
       break;
     case '+': // >>
-      cmd = redircmd(cmd, q, eq, O_WRONLY | O_CREATE, 1);
+      // Abrir en lectura/escritura sin O_TRUNC para poder avanzar hasta EOF.
+      cmd = redircmd(cmd, q, eq, O_RDWR | O_CREATE, 1);
       break;
     }
   }
