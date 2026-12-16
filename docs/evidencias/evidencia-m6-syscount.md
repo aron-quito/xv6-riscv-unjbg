@@ -30,6 +30,12 @@
 
 ## 3. Evidencia de Ejecución y Validación (`CPUS=1` y `CPUS=3`)
 
+### Captura real en `make qemu` (`CPUS=3`: `syscount` y `syscount -t`)
+
+![Evidencia M6 — Extensión opcional syscount y autoprueba de seguridad](evidencia-m6-syscount.png)
+
+### Transcripción observada
+
 ```text
 $ syscount
 ESTADISTICAS DE LLAMADAS AL SISTEMA (Extension Opcional M6)
