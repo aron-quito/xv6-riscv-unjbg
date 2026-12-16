@@ -22,4 +22,12 @@ struct procinfo {
   char name[16];     // Process name
 };
 
+// Optional extension (M6 / TSK-06.1): global syscall invocation counters.
+#define NSYSCALLS 26
+
+struct syscount_info {
+  uint64 counts[NSYSCALLS]; // Invocations per syscall number (1..25)
+  uint64 total;             // Total valid syscall invocations since boot
+};
+
 #endif

@@ -5,7 +5,22 @@
 #include "spinlock.h"
 #include "proc.h"
 #include "syscall.h"
+#include "sysinfo.h"
 #include "defs.h"
+
+// Optional extension (M6 / TSK-06.1): global syscall invocation counters
+// protected by a leaf spinlock (never held across copyout or syscall bodies).
+static struct {
+  struct spinlock lock;
+  uint64 counts[NSYSCALLS];
+  uint64 total;
+} syscount_stats;
+
+void
+syscountinit(void)
+{
+  initlock(&syscount_stats.lock, "syscount");
+}
 
 // Fetch the uint64 at addr from the current process.
 int
@@ -105,6 +120,7 @@ extern uint64 sys_close(void);
 extern uint64 sys_sync(void);
 extern uint64 sys_meminfo(void);
 extern uint64 sys_psinfo(void);
+static uint64 sys_syscount(void);
 
 // An array mapping syscall numbers from syscall.h
 // to the function that handles the system call.
@@ -132,10 +148,38 @@ static uint64 (*syscalls[])(void) = {
   [SYS_mkdir]   = sys_mkdir,
   [SYS_close]   = sys_close,
   [SYS_sync]    = sys_sync,
-  [SYS_meminfo] = sys_meminfo,
-  [SYS_psinfo]  = sys_psinfo,
+  [SYS_meminfo]  = sys_meminfo,
+  [SYS_psinfo]   = sys_psinfo,
+  [SYS_syscount] = sys_syscount,
   // clang-format on
 };
+
+// Copy global syscall invocation counters to user space safely.
+static uint64
+sys_syscount(void)
+{
+  uint64 addr;
+  struct syscount_info info;
+  struct proc *p = myproc();
+  int i;
+
+  argaddr(0, &addr);
+  if (addr == 0 || addr >= p->sz || addr + sizeof(info) > p->sz ||
+      addr + sizeof(info) < addr)
+    return -1;
+
+  memset(&info, 0, sizeof(info));
+  acquire(&syscount_stats.lock);
+  for (i = 0; i < NSYSCALLS; i++)
+    info.counts[i] = syscount_stats.counts[i];
+  info.total = syscount_stats.total;
+  release(&syscount_stats.lock);
+
+  if (copyout(p->pagetable, p->sz, addr, (char *)&info, sizeof(info)) < 0)
+    return -1;
+
+  return 0;
+}
 
 void
 syscall(void)
@@ -145,6 +189,12 @@ syscall(void)
 
   num = p->trapframe->a7;
   if (num > 0 && num < NELEM(syscalls) && syscalls[num]) {
+    if (num < NSYSCALLS) {
+      acquire(&syscount_stats.lock);
+      syscount_stats.counts[num]++;
+      syscount_stats.total++;
+      release(&syscount_stats.lock);
+    }
     // Use num to lookup the system call function for num, call it,
     // and store its return value in p->trapframe->a0
     p->trapframe->a0 = syscalls[num]();

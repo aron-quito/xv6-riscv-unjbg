@@ -45,3 +45,4 @@ entry("uptime");
 entry("sync");
 entry("meminfo");
 entry("psinfo");
+entry("syscount");

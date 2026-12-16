@@ -3,6 +3,7 @@
 struct stat;
 struct meminfo;
 struct procinfo;
+struct syscount_info;
 
 // system calls
 int fork(void);
@@ -29,6 +30,7 @@ int uptime(void);
 int sync(void);
 int meminfo(struct meminfo *);
 int psinfo(struct procinfo *, int);
+int syscount(struct syscount_info *);
 
 // ulib.c
 int stat(const char *, struct stat *);
