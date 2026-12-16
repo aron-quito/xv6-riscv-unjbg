@@ -6,6 +6,7 @@
 #include "spinlock.h"
 #include "proc.h"
 #include "vm.h"
+#include "sysinfo.h"
 
 uint64
 sys_exit(void)
@@ -120,4 +121,27 @@ sys_psinfo(void)
   argaddr(0, &addr);
   argint(1, &max_procs);
   return get_psinfo(addr, max_procs);
+}
+
+// Populate dynamic physical and process memory metrics into user space.
+uint64
+sys_meminfo(void)
+{
+  uint64 addr;
+  struct meminfo info;
+  struct proc *p = myproc();
+
+  argaddr(0, &addr);
+  if (addr == 0)
+    return -1;
+
+  info.page_size = PGSIZE;
+  info.free_pages = kfreecount();
+  info.free_bytes = info.free_pages * PGSIZE;
+  info.proc_sz = p->sz;
+
+  if (copyout(p->pagetable, p->sz, addr, (char *)&info, sizeof(info)) < 0)
+    return -1;
+
+  return 0;
 }
