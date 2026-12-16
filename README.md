@@ -15,9 +15,9 @@ Extensiones en núcleo (`kernel/`) y espacio de usuario (`user/`) sobre **xv6-ri
 
 | Rol | Integrante | GitHub | Responsabilidad Principal |
 |---|---|---|---|
-| Integrante 1 | Aron Quito *(completar nombre completo)* | `@aron-quito` | Gestión de memoria (`meminfo`, `memtest`), apoyo en `psinfo` |
-| Integrante 2 | *(Pendiente completar)* | `@usuario-2` | Planificación de procesos (`psinfo`, `cpuwork`), apoyo en `meminfo` |
-| Integrante 3 | *(Pendiente completar)* | `@usuario-3` | Archivos y E/S (`fileinfo`, `iotest`), análisis de sistemas distribuidos |
+| Integrante 1 | Aron Rene Cachicatari Quito | [@aron-quito](https://github.com/aron-quito) | Gestión de memoria (`meminfo`, `memtest`), apoyo en `psinfo` |
+| Integrante 2 | Luis Fernando Condori Caljaro | [@lfcondoric](https://github.com/lfcondoric) | Planificación de procesos (`psinfo`, `cpuwork`), apoyo en `meminfo` |
+| Integrante 3 | Johan Anibal Mamani Catacora | [@jsondev999](https://github.com/jsondev999) | Archivos y E/S (`fileinfo`, `iotest`), análisis de sistemas distribuidos |
 
 ---
 
@@ -25,14 +25,14 @@ Extensiones en núcleo (`kernel/`) y espacio de usuario (`user/`) sobre **xv6-ri
 
 El proyecto analiza y extiende `xv6-riscv` sin afectar los comandos ni servicios originales del sistema operativo, implementando herramientas de inspección, experimentación y validación de seguridad en 4 entregables obligatorios:
 
-| Entregable | Milestone | Comandos / Artefactos | Estado |
-|---|---|---|---|
-| **Fase Previa** | `M0` | Verificación de toolchain + `QEMU >= 7.2`, Evidencia 0, convenciones, CI y contrato ABI (`SYS_meminfo`, `SYS_psinfo`) | En curso |
-| **E1 — Memoria** | `M1` | `kfreecount()`, syscall `sys_meminfo`, `meminfo`, `memtest` + tabla y análisis | Planificado |
-| **E2 — Procesos y Planificación** | `M2` | Contador de despachos en `struct proc` / `scheduler()`, syscall `sys_psinfo`, `psinfo`, `cpuwork` (`CPUS=1` vs `CPUS=3`) + análisis | Planificado |
-| **E3 — Archivos y E/S** | `M3` | `fileinfo` (`open`/`fstat`/`close`), 6 pruebas (`ln`/`rm`/inexistente), `iotest` (búferes `1 B`, `128 B`, `1024 B`) + análisis de `bio.c` | Planificado |
-| **E4 — Seguridad y Distribuidos** | `M4` | Validación defensiva (`argaddr`/`copyout`/`spinlock`), pruebas negativas `sectest` (0 `panic`), comparativa `xv6` vs `Linux` + Gate `usertests`/`crash` | Planificado |
-| **Cierre** | `M5` | Informe técnico PDF (11 secciones), auditoría GitHub y sustentación oral (<= 10 slides, 15 min) | Planificado |
+| Entregable | Milestone | Comandos / Artefactos |
+|---|---|---|
+| **Fase Previa** | `M0` | Verificación de toolchain + `QEMU >= 7.2`, Evidencia 0, convenciones, CI y contrato ABI (`SYS_meminfo`, `SYS_psinfo`) |
+| **E1 — Memoria** | `M1` | `kfreecount()`, syscall `sys_meminfo`, `meminfo`, `memtest` + tabla y análisis |
+| **E2 — Procesos y Planificación** | `M2` | Contador de despachos en `struct proc` / `scheduler()`, syscall `sys_psinfo`, `psinfo`, `cpuwork` (`CPUS=1` vs `CPUS=3`) + análisis |
+| **E3 — Archivos y E/S** | `M3` | `fileinfo` (`open`/`fstat`/`close`), 6 pruebas (`ln`/`rm`/inexistente), `iotest` (búferes `1 B`, `128 B`, `1024 B`) + análisis de `bio.c` |
+| **E4 — Seguridad y Distribuidos** | `M4` | Validación defensiva (`argaddr`/`copyout`/`spinlock`), pruebas negativas `sectest` (0 `panic`), comparativa `xv6` vs `Linux` + Gate `usertests`/`crash` |
+| **Cierre** | `M5` | Informe técnico PDF (11 secciones), auditoría GitHub y sustentación oral (<= 10 slides, 15 min) |
 
 ---
 
