@@ -743,8 +743,9 @@ get_psinfo(uint64 user_addr, int max_procs)
     if (active) {
       uint64 offset = (uint64)count * sizeof(info);
       uint64 dst = user_addr + offset;
-      // Guard against address wrap-around before writing to user memory.
-      if (dst < user_addr)
+      // Guard against address wrap-around and out-of-bounds writes past cur->sz.
+      if (dst < user_addr || dst >= cur->sz || dst + sizeof(info) > cur->sz ||
+          dst + sizeof(info) < dst)
         return -1;
       if (copyout(cur->pagetable, cur->sz, dst, (char *)&info, sizeof(info)) <
           0)

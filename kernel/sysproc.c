@@ -132,7 +132,8 @@ sys_meminfo(void)
   struct proc *p = myproc();
 
   argaddr(0, &addr);
-  if (addr == 0)
+  if (addr == 0 || addr >= p->sz || addr + sizeof(info) > p->sz ||
+      addr + sizeof(info) < addr)
     return -1;
 
   info.page_size = PGSIZE;
