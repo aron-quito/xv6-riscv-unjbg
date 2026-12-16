@@ -4,6 +4,7 @@
 #include "riscv.h"
 #include "spinlock.h"
 #include "proc.h"
+#include "sysinfo.h"
 #include "defs.h"
 
 struct cpu cpus[NCPU];
@@ -124,6 +125,7 @@ allocproc(void)
 found:
   p->pid = allocpid();
   p->state = USED;
+  p->dispatches = 0; // Reset scheduler dispatch counter for new process
 
   // Allocate a trapframe page.
   if ((p->trapframe = (struct trapframe *)kalloc()) == 0) {
@@ -167,6 +169,7 @@ freeproc(struct proc *p)
   p->chan = 0;
   p->killed = 0;
   p->xstate = 0;
+  p->dispatches = 0; // Clear dispatch counter on process release
   p->state = UNUSED;
 }
 
@@ -449,6 +452,7 @@ scheduler(void)
         // to release its lock and then reacquire it
         // before jumping back to us.
         p->state = RUNNING;
+        p->dispatches++; // Count each selection by the scheduler under p->lock
         c->proc = p;
         swtch(&c->context, &p->context);
 
@@ -700,4 +704,54 @@ procdump(void)
     printk("%d %s %s", p->pid, state, p->name);
     printk("\n");
   }
+}
+
+// Copy snapshots of active processes (state != UNUSED) into the user-space
+// array at user_addr, up to max_procs entries (capped at NPROC).
+// Acquires and releases each p->lock before invoking copyout() so no spinlock
+// is ever held across user-memory access or page-fault allocation.
+// Returns the number of entries copied (>= 0), or -1 on invalid arguments or
+// copyout() failure.
+int
+get_psinfo(uint64 user_addr, int max_procs)
+{
+  struct proc *cur = myproc();
+  struct proc *p;
+  struct procinfo info;
+  int limit;
+  int count = 0;
+
+  if (user_addr == 0 || max_procs <= 0)
+    return -1;
+
+  limit = max_procs > NPROC ? NPROC : max_procs;
+
+  for (p = proc; p < &proc[NPROC] && count < limit; p++) {
+    int active = 0;
+
+    memset(&info, 0, sizeof(info));
+    acquire(&p->lock);
+    if (p->state != UNUSED) {
+      info.pid = p->pid;
+      info.state = p->state;
+      info.dispatches = p->dispatches;
+      safestrcpy(info.name, p->name, sizeof(info.name));
+      active = 1;
+    }
+    release(&p->lock);
+
+    if (active) {
+      uint64 offset = (uint64)count * sizeof(info);
+      uint64 dst = user_addr + offset;
+      // Guard against address wrap-around before writing to user memory.
+      if (dst < user_addr)
+        return -1;
+      if (copyout(cur->pagetable, cur->sz, dst, (char *)&info, sizeof(info)) <
+          0)
+        return -1;
+      count++;
+    }
+  }
+
+  return count;
 }
