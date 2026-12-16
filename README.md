@@ -168,6 +168,7 @@ $ sectest
 - [Evidencia 0 — Validación de Entorno y Arranque Base (`TSK-00.1`)](docs/evidencias/evidencia-0-entorno-base.md)
 - [Análisis y Evidencias E2 — Procesos y Planificación (`TSK-02.5`)](docs/analisis/E2_PROCESOS.md)
 - [Evidencia E3 — Pruebas Funcionales de `fileinfo` (`TSK-03.2`)](docs/evidencias/evidencia-e3-fileinfo.md)
+- [Análisis y Evidencias E3 — Archivos y E/S (`TSK-03.4`)](docs/analisis/E3_ARCHIVOS_IO.md)
 - [Evidencia E4A — Auditoría de Seguridad y Suite `sectest` (`TSK-04.1`)](docs/evidencias/evidencia-e4-sectest.md)
 - [Análisis E4B — Seguridad y Sistemas Distribuidos: `xv6` vs `Linux` (`TSK-04.2`)](docs/analisis/E4_SEGURIDAD_DISTRIBUIDOS.md)
 
