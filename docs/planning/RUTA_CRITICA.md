@@ -167,7 +167,7 @@ Para evitar bloqueos de merge o dependencias mal planteadas, se auditaron los **
 
 | Archivo compartido | Issues que lo tocan | Riesgo si no se coordina | Mitigación implementada en el DAG |
 |---|---|---|---|
-| `kernel/syscall.h` | `TSK-00.3` | Colisión de números de syscall (`22` vs `22`) | **`TSK-00.3` congela `SYS_meminfo=22` y `SYS_psinfo=23` antes de `M1` y `M2`.** |
+| `kernel/syscall.h` | `TSK-00.3` | Colisión de números de syscall (incluyendo `SYS_sync = 22` en xv6 base) | **`TSK-00.3` congela `SYS_meminfo=23` y `SYS_psinfo=24` antes de `M1` y `M2`.** |
 | `kernel/sysinfo.h` | `TSK-00.3` | Desajuste de campos entre kernel y user | **`TSK-00.3` congela `struct meminfo` y `struct procinfo` en un único header.** |
 | `kernel/syscall.c` | `TSK-01.2`, `TSK-02.2` | Conflicto menor de líneas adyacentes en arreglo `syscalls[]` | Rebase rápido contra `origin/main` antes del PR (conflicto trivial de 2 líneas). |
 | `kernel/sysproc.c` | `TSK-01.2`, `TSK-02.2` | Conflicto menor al final del archivo | Cada syscall se agrega al final en función separada; rebase limpio antes del PR. |

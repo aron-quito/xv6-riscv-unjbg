@@ -78,7 +78,7 @@
     {
       "key": "M0",
       "name": "M0 — Entry Gate y Contrato Base",
-      "description": "Entry Gate (4h esfuerzo, 3h CPM): verificación de toolchain RISC-V + QEMU >= 7.2, Evidencia 0, gobernanza Git/PR en main y contrato ABI de syscalls (SYS_meminfo=22, SYS_psinfo=23, kernel/sysinfo.h)."
+      "description": "Entry Gate (4h esfuerzo, 3h CPM): verificación de toolchain RISC-V + QEMU >= 7.2, Evidencia 0, gobernanza Git/PR en main y contrato ABI de syscalls (SYS_meminfo=23, SYS_psinfo=24, kernel/sysinfo.h)."
     },
     {
       "key": "M1",

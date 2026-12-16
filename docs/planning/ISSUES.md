@@ -54,9 +54,9 @@ Cada Issue está trazada a sus **Casos de Uso (`CU-xx`)**, **Milestone (`M0`–`
   - Crear `kernel/sysinfo.h` (incluible desde kernel y espacio de usuario) definiendo:
     - `struct meminfo { uint64 page_size; uint64 free_pages; uint64 free_bytes; uint64 proc_sz; };`
     - `struct procinfo { int pid; int state; uint64 dispatches; char name[16]; };`
-  - Reservar de forma fija los números de syscall en `kernel/syscall.h`:
-    - `#define SYS_meminfo 22`
-    - `#define SYS_psinfo  23`
+  - Reservar de forma fija los números de syscall en `kernel/syscall.h` *(después de `SYS_sync = 22` existente en xv6 base)*:
+    - `#define SYS_meminfo 23`
+    - `#define SYS_psinfo  24`
   - Declarar firmas de usuario en `user/user.h`:
     - `int meminfo(struct meminfo *);`
     - `int psinfo(struct procinfo *, int);`
