@@ -186,6 +186,7 @@ $ syscount -t   # autoprueba de seguridad y consistencia monotónica
 - [Análisis E4B — Seguridad y Sistemas Distribuidos: `xv6` vs `Linux` (`TSK-04.2`)](docs/analisis/E4_SEGURIDAD_DISTRIBUIDOS.md)
 - [Evidencia Gate M4 — Compuerta de Integración Final y No Regresión (`TSK-04.3`)](docs/evidencias/evidencia-gate-m4-integracion.md)
 - [Auditoría Final del Repositorio GitHub y `README.md` (`TSK-05.1`)](docs/evidencias/evidencia-m5-auditoria-repositorio.md)
+- [Informe Técnico U02 — PDF Compilado (11 secciones, `TSK-05.2`)](docs/informe/informe_u02_xv6.pdf) ([fuente LaTeX](docs/informe/informe_u02_xv6.tex))
 - [Extensión Opcional M6 — Contador Global de Syscalls `syscount` (`TSK-06.1`)](docs/evidencias/evidencia-m6-syscount.md)
 
 ---
