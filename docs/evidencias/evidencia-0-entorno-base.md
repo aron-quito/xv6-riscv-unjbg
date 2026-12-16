@@ -43,9 +43,19 @@ make clean && make kernel/kernel fs.img
 
 ## 4. Evidencia 0 — Arranque en QEMU y Smoke Test (`CU-01`)
 
-### Captura de ejecución
+### Capturas reales de ejecución en terminal
 
-![Evidencia 0 — Smoke Test de xv6-riscv en QEMU 10.2.1](evidencia-0-smoke-qemu.png)
+1. **Arranque de `xv6-riscv` en QEMU y ejecución inicial (`ls`):**
+
+   ![Evidencia 0 (1/3) — Arranque de xv6-riscv y listado inicial](evidencia-0-01-boot-ls.png)
+
+2. **Salida de `echo Hola XV6` e inicio de `cat README`:**
+
+   ![Evidencia 0 (2/3) — Salida de echo Hola XV6 y cat README](evidencia-0-02-echo-cat-readme.png)
+
+3. **Cierre de `cat README` y retorno al shell tras `mkdir pruebas`:**
+
+   ![Evidencia 0 (3/3) — Fin de cat README y prompt del shell](evidencia-0-03-readme-fin.png)
 
 ### Transcripción íntegra de la sesión (`make qemu`, `CPUS=3`)
 
@@ -184,4 +194,4 @@ Se confirma que los 5 comandos smoke funcionan correctamente y que el directorio
 - [x] `make check-qemu-version` termina con exit code `0` (`QEMU 10.2.1 >= 7.2`).
 - [x] `make clean && make kernel/kernel fs.img` compila sin errores ni warnings bajo `-Wall -Werror`.
 - [x] Dentro de `make qemu`, los 5 comandos smoke (`ls`, `echo Hola XV6`, `cat README`, `mkdir pruebas`, `ls`) funcionan y `pruebas` aparece en el segundo `ls`.
-- [x] Captura de **Evidencia 0** archivada en `docs/evidencias/evidencia-0-smoke-qemu.png` y hash base `fa2ddcb7ca87a77af579380a6eafd5aff163b44f` documentado.
+- [x] Capturas reales de **Evidencia 0** archivadas en `docs/evidencias/` (`evidencia-0-01-boot-ls.png`, `evidencia-0-02-echo-cat-readme.png`, `evidencia-0-03-readme-fin.png`) y hash base `fa2ddcb7ca87a77af579380a6eafd5aff163b44f` documentado.
