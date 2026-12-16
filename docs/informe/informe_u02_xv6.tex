@@ -1,6 +1,6 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[12pt,a4paper]{report}
 
-% --- Compatibilidad dual XeTeX (Tectonic) / pdfLaTeX ---
+% --- COMPATIBILIDAD DUAL XeTeX (Tectonic) / pdfLaTeX ---
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[utf8]{inputenc}
@@ -10,290 +10,240 @@
   \usepackage{fontspec}
 \fi
 
-\usepackage[spanish,es-tabla,es-noquoting,es-noshorthands]{babel}
-\usepackage[a4paper,left=2.2cm,right=2.2cm,top=2.3cm,bottom=2.3cm,headheight=23pt]{geometry}
-\usepackage{xcolor}
-\usepackage{colortbl}
+% --- IDIOMA Y FORMATO BASE (estilo Sistemas Operativos/main.tex) ---
+\usepackage[spanish, es-tabla, es-noquoting, es-noshorthands]{babel}
+\usepackage[a4paper, margin=2.5cm, headheight=16pt]{geometry}
+\usepackage{parskip}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{amsmath, amssymb}
 \usepackage{graphicx}
 \usepackage{subcaption}
+\usepackage{float}
 \usepackage{booktabs}
 \usepackage{tabularx}
-\usepackage{longtable}
 \usepackage{array}
+\usepackage{colortbl}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
-\usepackage{lastpage}
 \usepackage{titlesec}
-\usepackage[titles]{tocloft}
-\setlength{\cftsecnumwidth}{2.3em}
-\setlength{\cftsubsecnumwidth}{2.9em}
-\usepackage{listings}
+\usepackage{xcolor}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
-\usepackage{amsmath,amssymb}
-\usepackage{float}
-\usepackage[hidelinks,colorlinks=true,linkcolor=unjbgSteel,urlcolor=unjbgSteel,citecolor=unjbgSteel]{hyperref}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, backgrounds}
+\usepackage{listings}
+\usepackage[hidelinks, colorlinks=true, linkcolor=unjbgBlue, urlcolor=unjbgBlue, citecolor=unjbgBlue]{hyperref}
 
-% --- Paleta institucional UNJBG / ESIS (estilo Memoria Tecnica U02) ---
-\definecolor{unjbgNavy}{RGB}{15,43,75}     % #0F2B4B
-\definecolor{unjbgSteel}{RGB}{43,91,132}   % #2B5B84
-\definecolor{unjbgMuted}{RGB}{90,101,114}  % #5A6572
-\definecolor{rowLight}{RGB}{244,246,249}   % #F4F6F9
-\definecolor{borderSoft}{RGB}{208,215,222} % #D0D7DE
-\definecolor{codeBg}{RGB}{30,36,43}        % #1E242B
-\definecolor{codeFg}{RGB}{230,237,243}     % #E6EDF3
-\definecolor{codeKw}{RGB}{121,192,255}     % #79C0FF
-\definecolor{codeStr}{RGB}{165,214,255}    % #A5D6FF
-\definecolor{codeCom}{RGB}{139,148,158}    % #8B949E
-\definecolor{badgeOk}{RGB}{22,101,52}      % Verde oscuro PASS
+% --- PALETA UNIFICADA CON Sistemas Operativos/main.tex ---
+\definecolor{unjbgBlue}{RGB}{0, 51, 128}       % equivalente a blue!60!black
+\definecolor{unjbgBlueMid}{RGB}{36, 92, 166}   % azul intermedio para graficos
+\definecolor{unjbgBlueSoft}{RGB}{238, 244, 252}% sombreado suave
+\definecolor{unjbgGray}{RGB}{95, 105, 118}     % texto secundario
+\definecolor{borderSoft}{RGB}{190, 200, 212}   % borde suave de figuras
+\definecolor{codeBg}{RGB}{246, 248, 250}       % fondo claro estilo main.tex
+\definecolor{badgeOk}{RGB}{22, 101, 52}        % verde oscuro PASS
+\definecolor{chartAccent}{RGB}{196, 69, 54}    % contraste para barras base
 
-% --- Tipografia de titulos y secciones ---
-\titleformat{\section}
-  {\Large\bfseries\color{unjbgNavy}}
-  {\thesection}{0.8em}{}
-\titleformat{\subsection}
-  {\large\bfseries\color{unjbgSteel}}
-  {\thesubsection}{0.7em}{}
-\titleformat{\subsubsection}
-  {\normalsize\bfseries\color{unjbgSteel}}
-  {\thesubsubsection}{0.6em}{}
-
-\titlespacing*{\section}{0pt}{14pt}{6pt}
-\titlespacing*{\subsection}{0pt}{10pt}{4pt}
-\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
-
-% --- Encabezados y pies de pagina ---
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{unjbgMuted}Sistemas Operativos -- Unidad II}
-\fancyhead[R]{\small\color{unjbgMuted}\texttt{xv6-riscv} UNJBG -- Memoria, Procesos, Archivos y Seguridad}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{unjbgMuted!45}\leaders\hrule height \headrulewidth\hfill}}
-
-\fancyfoot[C]{\small\color{unjbgMuted}Informe T\'ecnico de Ingenier\'ia}
-\fancyfoot[R]{\small\bfseries\color{unjbgNavy}P\'ag. \thepage\ de \pageref{LastPage}}
-\renewcommand{\footrulewidth}{0.4pt}
-\renewcommand{\footrule}{\hbox to\headwidth{\color{unjbgMuted!45}\leaders\hrule height \footrulewidth\hfill}}
-
-% --- Estilo de bloques de codigo (listings oscuros) ---
-\lstdefinestyle{xv6dark}{
+% --- ESTILO DE CODIGO (fiel a Sistemas Operativos/main.tex) ---
+\lstdefinestyle{estiloXV6}{
   language=C,
-  backgroundcolor=\color{codeBg},
-  basicstyle=\ttfamily\scriptsize\color{codeFg},
-  keywordstyle=\bfseries\color{codeKw},
-  stringstyle=\color{codeStr},
-  commentstyle=\itshape\color{codeCom},
-  numberstyle=\tiny\color{codeCom},
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{blue!75!black}\bfseries,
+  stringstyle=\color{red!70!black},
+  commentstyle=\color{gray}\itshape,
   numbers=left,
-  numbersep=7pt,
-  stepnumber=1,
+  numberstyle=\tiny\color{gray},
+  numbersep=6pt,
+  tabsize=2,
+  showspaces=false,
+  showstringspaces=false,
   breaklines=true,
   breakatwhitespace=true,
-  showstringspaces=false,
-  tabsize=2,
   frame=single,
-  rulecolor=\color{unjbgNavy},
-  xleftmargin=14pt,
+  rulecolor=\color{black!25},
+  backgroundcolor=\color{codeBg},
+  xleftmargin=12pt,
   xrightmargin=4pt,
   aboveskip=8pt,
   belowskip=8pt,
-  captionpos=t,
-  morekeywords={uint,uint8,uint16,uint32,uint64,pde_t,pagetable_t}
+  captionpos=b,
+  morekeywords={uint,uint8,uint16,uint32,uint64,pde_t,pagetable_t},
+  literate=
+    {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+    {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+    {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {Ü}{{\"U}}1
+    {¿}{{\textquestiondown}}1 {¡}{{\textexclamdown}}1
 }
-\lstset{style=xv6dark}
-\renewcommand{\lstlistingname}{Listing}
+\lstset{style=estiloXV6}
+\renewcommand{\lstlistingname}{Código}
 
-% --- Helpers para tablas y figuras ---
+% --- ENCABEZADOS Y PIES DE PAGINA (estilo main.tex) ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Universidad Nacional Jorge Basadre Grohmann}
+\fancyhead[R]{\small\color{unjbgGray}Sistemas Operativos -- Unidad II}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+% --- TITULOS DE CAPITULOS Y SECCIONES (fiel a main.tex) ---
+\titleformat{\chapter}
+  {\normalfont\LARGE\bfseries\color{unjbgBlue}}
+  {\thechapter.}{1em}{}
+\titlespacing*{\chapter}{0pt}{-10pt}{14pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{black}}
+  {\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{black}}
+  {\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+% --- HELPERS PARA TABLAS Y FIGURAS ---
 \newcommand{\thcell}[1]{\textcolor{white}{\textbf{#1}}}
-\newcommand{\theadrow}{\rowcolor{unjbgNavy}}
+\newcommand{\theadrow}{\rowcolor{unjbgBlue}}
 \newcommand{\imgframe}[2]{%
-  \fboxsep=1.5pt\fboxrule=0.5pt%
+  \setlength{\fboxsep}{2pt}%
+  \setlength{\fboxrule}{0.5pt}%
   {\color{borderSoft}\fbox{\includegraphics[#1]{#2}}}%
+}
+\newcommand{\subimgframe}[1]{%
+  \imgframe{width=\dimexpr\textwidth-5pt\relax}{#1}%
 }
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
 \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \setlength{\tabcolsep}{4pt}
-
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.22}
 \emergencystretch=2em
-\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt}
-\setlist[enumerate]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
 
-% --- Titulo de Indice ---
-\addto\captionsspanish{%
-  \renewcommand{\contentsname}{\color{unjbgNavy}\LARGE\bfseries \'Indice}%
-}
-
+% ============================================================================
 \begin{document}
 
 % ============================================================================
-% 1. PORTADA
+% PORTADA (formato Sistemas Operativos/main.tex)
 % ============================================================================
-\thispagestyle{empty}
-\refstepcounter{section}
-\addcontentsline{toc}{section}{\numberline{1}Portada}
+\begin{titlepage}
+  \centering
+  {\scshape\LARGE Universidad Nacional Jorge Basadre Grohmann \par}
+  \vspace{0.2cm}
+  {\scshape\Large Facultad de Ingeniería \par}
+  {\scshape\Large Escuela Profesional de Ingeniería en Informática y Sistemas \par}
+  \vspace{0.45cm}
 
-\begin{center}
-  \begin{minipage}[c]{0.16\textwidth}
-    \centering
-    \includegraphics[width=2.15cm]{../logos/logo-unjbg-blanco.png}
-  \end{minipage}%
-  \begin{minipage}[c]{0.66\textwidth}
-    \centering
-    {\normalsize\bfseries UNIVERSIDAD NACIONAL}\\[1pt]
-    {\normalsize\bfseries JORGE BASADRE GROHMANN}\\[3pt]
-    {\small\bfseries FACULTAD DE INGENIER\'IA}\\[2pt]
-    {\footnotesize\bfseries\color{unjbgSteel} ESCUELA PROFESIONAL DE INGENIER\'IA}\\[1pt]
-    {\footnotesize\bfseries\color{unjbgSteel} EN INFORM\'ATICA Y SISTEMAS}
-  \end{minipage}%
-  \begin{minipage}[c]{0.16\textwidth}
-    \centering
-    \includegraphics[width=2.15cm]{../logos/logo_esis.png}
-  \end{minipage}
-\end{center}
+  \includegraphics[width=3.8cm]{../logos/logo-unjbg.png}\\[0.5cm]
 
-\vspace{4pt}
-{\color{unjbgNavy}\hrule height 1.6pt}
-\vspace{12pt}
+  {\Huge\bfseries Sistemas Operativos \par}
+  \vspace{0.2cm}
+  {\LARGE\bfseries\color{unjbgBlue} Evaluación de Producto -- Unidad II \par}
+  \vspace{0.22cm}
+  {\large\bfseries Análisis, Extensión y Validación de Memoria, Planificación, Archivos y Seguridad en \texttt{xv6-riscv} \par}
 
-\begin{center}
-  {\footnotesize\color{unjbgMuted}\MakeUppercase{CURSO: SISTEMAS OPERATIVOS}}\\[3pt]
-  {\footnotesize\color{unjbgMuted}\MakeUppercase{C\'ODIGO DEL DOCUMENTO: IT-SO-XV6-2026-v1.0}}
-\end{center}
+  \vspace{0.55cm}
+  {\large\bfseries Docente: Dr. Manuel Hugo Barraza Vizcarra \par}
+  \vspace{0.45cm}
 
-\vspace{4pt}
-{\color{borderSoft}\hrule height 0.5pt}
-\vspace{28pt}
+  \begin{flushleft}
+    \textbf{Estudiantes:}\\[4pt]
+    - Cachicatari Quito, Aron Rene \hfill 2024-119011 \quad (\texttt{@aron-quito})\\
+    - Condori Caljaro, Luis Fernando \hfill 2024-119031 \quad (\texttt{@lfcondoric})\\
+    - Mamani Catacora, Johan Anibal \hfill 2024-119021 \quad (\texttt{@jsondev999})
+  \end{flushleft}
 
-\begin{center}
-  {\large\color{unjbgMuted} INFORME T\'ECNICO DE INGENIER\'IA -- UNIDAD II}\\[14pt]
-  {\fontsize{21}{26}\selectfont\bfseries AN\'ALISIS, EXTENSI\'ON Y VALIDACI\'ON DE}\\[4pt]
-  {\fontsize{21}{26}\selectfont\bfseries MEMORIA, PLANIFICACI\'ON, ARCHIVOS Y}\\[4pt]
-  {\fontsize{21}{26}\selectfont\bfseries SEGURIDAD EN \texttt{xv6-riscv}}
-\end{center}
-
-\vspace{14pt}
-\begin{center}
-  {\color{unjbgNavy}\rule{9cm}{1.2pt}}
-\end{center}
-\vspace{12pt}
-
-\begin{center}
-  {\Large\bfseries ``EVALUACI\'ON DE PRODUCTO U02 -- \texttt{xv6-riscv-unjbg}''}\\[6pt]
-  {\normalsize\itshape\color{unjbgMuted} Instrumentaci\'on de N\'ucleo RISC-V, Llamadas al Sistema, Experimentaci\'on Emp\'irica y An\'alisis Comparativo hacia Sistemas Distribuidos}
-\end{center}
-
-\vfill
-
-\begin{center}
-  \begin{minipage}[t]{0.52\textwidth}
-    \small
-    {\bfseries\color{unjbgSteel} Integrantes:}\\[6pt]
-    \textbf{Cachicatari Quito, Aron Rene}\\
-    {\footnotesize\color{unjbgMuted} 2024-119011 \quad|\quad GitHub: \texttt{@aron-quito}}\\[6pt]
-    \textbf{Condori Caljaro, Luis Fernando}\\
-    {\footnotesize\color{unjbgMuted} 2024-119031 \quad|\quad GitHub: \texttt{@lfcondoric}}\\[6pt]
-    \textbf{Mamani Catacora, Johan Anibal}\\
-    {\footnotesize\color{unjbgMuted} 2024-119021 \quad|\quad GitHub: \texttt{@jsondev999}}
-  \end{minipage}%
-  \hfill
-  \begin{minipage}[t]{0.42\textwidth}
-    \small
-    {\bfseries\color{unjbgSteel} Docente:}\\
-    Dr. Manuel Hugo Barraza Vizcarra\\[8pt]
-    {\bfseries\color{unjbgSteel} Curso:}\\
-    Sistemas Operativos\\[8pt]
-    {\bfseries\color{unjbgSteel} Ciclo y Semestre:}\\
-    Ciclo VI -- 2026-II\\[8pt]
-    {\bfseries\color{unjbgSteel} Lugar y Fecha:}\\
-    Tacna, Per\'u\\
-    16 de diciembre de 2026
-  \end{minipage}
-\end{center}
-
-\vspace{12pt}
-\clearpage
+  \vfill
+  {\large Ciclo VI -- Semestre 2026-II \par}
+  \vspace{0.1cm}
+  {\large Tacna, 16 de diciembre de 2026 \par}
+\end{titlepage}
 
 % ============================================================================
-% INDICE
+% INDICE GENERAL
 % ============================================================================
 \tableofcontents
 \clearpage
 
 % ============================================================================
-% 2. INTRODUCCION
+% CAPITULO 1: INTRODUCCION
 % ============================================================================
-\section{Introducci\'on}
+\chapter{Introducción}
 
-El estudio de los sistemas operativos requiere contrastar los modelos te\'oricos de gesti\'on de recursos con su implementaci\'on concreta en un n\'ucleo real. \textbf{\texttt{xv6-riscv}}, desarrollado por el Instituto Tecnol\'ogico de Massachusetts (MIT) como reimplementaci\'on moderna de UNIX v6 en lenguaje C para la arquitectura RISC-V de 64 bits (RV64GC), constituye una plataforma ideal al exponer en cerca de ocho mil l\'ineas de c\'odigo los mecanismos fundamentales de paginaci\'on Sv39, planificaci\'on multiprocesador, sistema de archivos con registro de escritura anticipada (WAL) y protecci\'on hardware entre modo usuario y modo supervisor.
+\section{Contexto y Alcance}
+El estudio de los sistemas operativos requiere contrastar los modelos teóricos de gestión de recursos con su implementación concreta en un núcleo real. \textbf{\texttt{xv6-riscv}}, desarrollado por el Instituto Tecnológico de Massachusetts (MIT) como reimplementación moderna de UNIX v6 en lenguaje C para la arquitectura RISC-V de 64 bits (RV64GC), constituye una plataforma ideal al exponer en cerca de ocho mil líneas de código los mecanismos fundamentales de paginación Sv39, planificación multiprocesador, sistema de archivos con registro de escritura anticipada (WAL) y protección hardware entre modo usuario y modo supervisor.
 
-El presente informe documenta el an\'alisis, dise\~no, implementaci\'on, experimentaci\'on y verificaci\'on de seguridad realizados sobre \texttt{xv6-riscv} para la Evaluaci\'on de Producto de la Unidad II de la asignatura de \textit{Sistemas Operativos}. A partir del commit oficial base del MIT (\nolinkurl{fa2ddcb7ca87a77af579380a6eafd5aff163b44f}), el equipo desarroll\'o e integr\'o cuatro entregables obligatorios y una extensi\'on opcional controlada:
+El presente informe documenta el análisis, diseño, implementación, experimentación y verificación de seguridad realizados sobre \texttt{xv6-riscv} para la Evaluación de Producto de la Unidad II de la asignatura de \textit{Sistemas Operativos}. A partir del commit oficial base del MIT (\nolinkurl{fa2ddcb7ca87a77af579380a6eafd5aff163b44f}), el equipo desarrolló e integró cuatro entregables obligatorios y una extensión opcional controlada:
 
 \begin{itemize}
-  \item \textbf{Entregable 1 (Gesti\'on e Inspecci\'on de Memoria):} conteo din\'amico de marcos f\'isicos en \texttt{kmem.freelist} mediante \texttt{kfreecount()}, llamada al sistema segura \texttt{sys\_meminfo} y herramientas de usuario \texttt{meminfo} y \texttt{memtest}.
-  \item \textbf{Entregable 2 (Planificaci\'on de Procesos):} instrumentaci\'on del Bloque de Control de Proceso (\texttt{struct proc}) con contador de despachos, llamada al sistema \texttt{sys\_psinfo}, comando \texttt{psinfo} y carga multiprocesador \texttt{cpuwork} evaluada en \texttt{CPUS=1} frente a \texttt{CPUS=3}.
-  \item \textbf{Entregable 3 (Gesti\'on de Archivos y Entrada/Salida):} utilidad \texttt{fileinfo} basada en \texttt{open()}, \texttt{fstat()} y \texttt{close()}, correcci\'on en espacio de usuario de la redirecci\'on de anexado \texttt{>>} en \texttt{user/sh.c}, programa de experimentaci\'on \texttt{iotest} para b\'uferes de \texttt{1 B}, \texttt{128 B} y \texttt{1024 B}, y an\'alisis interno de \texttt{kernel/bio.c} y \texttt{kernel/virtio\_disk.c}.
-  \item \textbf{Entregable 4 (Seguridad, Protecci\'on y Sistemas Distribuidos):} auditor\'ia transversal usuario/n\'ucleo con la suite negativa \texttt{sectest} (15 pruebas con cero \textit{panics}), junto con el cuadro comparativo \texttt{xv6} vs. \texttt{Linux} en 5 ejes hacia sistemas distribuidos.
-  \item \textbf{Cierre, Integridad y Extensi\'on Opcional:} compuerta de no regresi\'on sobre \texttt{usertests} y \texttt{crash}, flujo colaborativo en GitHub con Integraci\'on Continua (CI) y extensi\'on post-compuerta \texttt{syscount} (\texttt{M6}).
+  \item \textbf{Entregable 1 (Gestión e Inspección de Memoria):} conteo dinámico de marcos físicos en \texttt{kmem.freelist} mediante \texttt{kfreecount()}, llamada al sistema segura \texttt{sys\_meminfo} y herramientas de usuario \texttt{meminfo} y \texttt{memtest}.
+  \item \textbf{Entregable 2 (Planificación de Procesos):} instrumentación del Bloque de Control de Proceso (\texttt{struct proc}) con contador de despachos, llamada al sistema \texttt{sys\_psinfo}, comando \texttt{psinfo} y carga multiprocesador \texttt{cpuwork} evaluada en \texttt{CPUS=1} frente a \texttt{CPUS=3}.
+  \item \textbf{Entregable 3 (Gestión de Archivos y Entrada/Salida):} utilidad \texttt{fileinfo} basada en \texttt{open()}, \texttt{fstat()} y \texttt{close()}, corrección en espacio de usuario de la redirección de anexado \texttt{>>} en \texttt{user/sh.c}, programa de experimentación \texttt{iotest} para búferes de \texttt{1 B}, \texttt{128 B} y \texttt{1024 B}, y análisis interno de \texttt{kernel/bio.c} y \texttt{kernel/virtio\_disk.c}.
+  \item \textbf{Entregable 4 (Seguridad, Protección y Sistemas Distribuidos):} auditoría transversal usuario/núcleo con la suite negativa \texttt{sectest} (15 pruebas con cero \textit{panics}), junto con el cuadro comparativo \texttt{xv6} vs. \texttt{Linux} en 5 ejes hacia sistemas distribuidos.
+  \item \textbf{Cierre, Integridad y Extensión Opcional:} compuerta de no regresión sobre \texttt{usertests} y \texttt{crash}, flujo colaborativo en GitHub con Integración Continua (CI) y extensión post-compuerta \texttt{syscount} (\texttt{M6}).
 \end{itemize}
 
-% ============================================================================
-% 3. OBJETIVOS
-% ============================================================================
 \section{Objetivos}
 
 \subsection{Objetivo General}
-Analizar, modificar, extender y validar experimentalmente el n\'ucleo y el espacio de usuario de \texttt{xv6-riscv} aplicando los fundamentos de gesti\'on de memoria virtual/f\'isica, planificaci\'on de procesos en uniprocesador y multiprocesador, sistemas de archivos y cach\'e de bloques, seguridad usuario/n\'ucleo y proyecci\'on hacia sistemas distribuidos, sin alterar el comportamiento normal de los comandos ni de las pruebas de regresi\'on originales del sistema.
+Analizar, modificar, extender y validar experimentalmente el núcleo y el espacio de usuario de \texttt{xv6-riscv} aplicando los fundamentos de gestión de memoria virtual/física, planificación de procesos en uniprocesador y multiprocesador, sistemas de archivos y caché de bloques, seguridad usuario/núcleo y proyección hacia sistemas distribuidos, sin alterar el comportamiento normal de los comandos ni de las pruebas de regresión originales del sistema.
 
-\subsection{Objetivos Espec\'ificos}
+\subsection{Objetivos Específicos}
 \begin{enumerate}
-  \item \textbf{Inspeccionar din\'amicamente la memoria (\texttt{E1}):} implementar \texttt{kfreecount()}, la syscall \texttt{sys\_meminfo}, el comando \texttt{meminfo} y el banco de pruebas \texttt{memtest} para medir asignaci\'on, escritura multip\'agina y liberaci\'on real de marcos f\'isicos en Sv39.
-  \item \textbf{Instrumentar y evaluar la planificaci\'on (\texttt{E2}):} incorporar el contador de despachos en \texttt{struct proc} y \texttt{scheduler()}, exponer la tabla de procesos de forma segura mediante \texttt{sys\_psinfo} y \texttt{psinfo}, y comparar el rendimiento de \texttt{cpuwork} entre \texttt{CPUS=1} y \texttt{CPUS=3}.
-  \item \textbf{Analizar archivos, enlaces y rendimiento de E/S (\texttt{E3}):} implementar \texttt{fileinfo} para inspeccionar inodos, enlaces f\'isicos y bloques, ejecutar \texttt{iotest} con b\'uferes de \texttt{1 B}, \texttt{128 B} y \texttt{1024 B}, e identificar la pol\'itica LRU de \texttt{bcache} y el mecanismo VirtIO de disco.
-  \item \textbf{Garantizar seguridad y analizar sistemas distribuidos (\texttt{E4}):} validar fronteras de memoria y exclusi\'on mutua (\texttt{spinlock}) mediante la bater\'ia negativa \texttt{sectest}, y comparar \texttt{xv6-riscv} frente a \texttt{Linux} en cinco dimensiones distribuidas.
-  \item \textbf{Asegurar trazabilidad colaborativa e integridad:} mantener un flujo de ramas y Pull Requests bajo \textit{Conventional Commits} entre los 3 integrantes, con validaci\'on continua en GitHub Actions y cero regresiones en \texttt{usertests} y \texttt{crash}.
+  \item \textbf{Inspeccionar dinámicamente la memoria (\texttt{E1}):} implementar \texttt{kfreecount()}, la syscall \texttt{sys\_meminfo}, el comando \texttt{meminfo} y el banco de pruebas \texttt{memtest} para medir asignación, escritura multipágina y liberación real de marcos físicos en Sv39.
+  \item \textbf{Instrumentar y evaluar la planificación (\texttt{E2}):} incorporar el contador de despachos en \texttt{struct proc} y \texttt{scheduler()}, exponer la tabla de procesos de forma segura mediante \texttt{sys\_psinfo} y \texttt{psinfo}, y comparar el rendimiento de \texttt{cpuwork} entre \texttt{CPUS=1} y \texttt{CPUS=3}.
+  \item \textbf{Analizar archivos, enlaces y rendimiento de E/S (\texttt{E3}):} implementar \texttt{fileinfo} para inspeccionar inodos, enlaces físicos y bloques, ejecutar \texttt{iotest} con búferes de \texttt{1 B}, \texttt{128 B} y \texttt{1024 B}, e identificar la política LRU de \texttt{bcache} y el mecanismo VirtIO de disco.
+  \item \textbf{Garantizar seguridad y analizar sistemas distribuidos (\texttt{E4}):} validar fronteras de memoria y exclusión mutua (\texttt{spinlock}) mediante la batería negativa \texttt{sectest}, y comparar \texttt{xv6-riscv} frente a \texttt{Linux} en cinco dimensiones distribuidas.
+  \item \textbf{Asegurar trazabilidad colaborativa e integridad:} mantener un flujo de ramas y Pull Requests bajo \textit{Conventional Commits} entre los 3 integrantes, con validación continua en GitHub Actions y cero regresiones en \texttt{usertests} y \texttt{crash}.
 \end{enumerate}
 
 % ============================================================================
-% 4. DESCRIPCION DEL ENTORNO DE DESARROLLO
+% CAPITULO 2: ENTORNO DE DESARROLLO
 % ============================================================================
-\section{Descripci\'on del Entorno de Desarrollo}
+\chapter{Descripción del Entorno de Desarrollo}
 
-El proyecto se desarroll\'o sobre la arquitectura emulada \textbf{RISC-V 64 (\texttt{RV64GC})} utilizando la m\'aquina virtual \texttt{virt} de QEMU con \texttt{128 MiB} de RAM f\'isica (\texttt{PHYSTOP = KERNBASE + 128 MiB}), paginaci\'on de tres niveles \textbf{Sv39} (\texttt{PGSIZE = 4096} bytes), disco virtual VirtIO MMIO (\texttt{fs.img} ampliado de \texttt{2000} a \texttt{4000} bloques de \texttt{1024} bytes en \texttt{kernel/param.h} para alojar todos los binarios U02 y las pruebas de recuperaci\'on \texttt{crash}) y entre \texttt{1} y \texttt{3} n\'ucleos virtuales (\textit{harts}).
+El proyecto se desarrolló sobre la arquitectura emulada \textbf{RISC-V 64 (\texttt{RV64GC})} utilizando la máquina virtual \texttt{virt} de QEMU con \texttt{128 MiB} de RAM física (\texttt{PHYSTOP = KERNBASE + 128 MiB}), paginación de tres niveles \textbf{Sv39} (\texttt{PGSIZE = 4096} bytes), disco virtual VirtIO MMIO (\texttt{fs.img} ampliado de \texttt{2000} a \texttt{4000} bloques de \texttt{1024} bytes en \texttt{kernel/param.h} para alojar todos los binarios U02 y las pruebas de recuperación \texttt{crash}) y entre \texttt{1} y \texttt{3} núcleos virtuales (\textit{harts}).
 
 \begin{itemize}
   \item \textbf{Repositorio de trabajo:} \url{https://github.com/aron-quito/xv6-riscv-unjbg.git} (rama principal \texttt{main}).
-  \item \textbf{Commit base oficial de \texttt{mit-pdos/xv6-riscv}:} \nolinkurl{fa2ddcb7ca87a77af579380a6eafd5aff163b44f} (\textit{usertests: bound the zero-length pipe read regression test}).
+  \item \textbf{Commit base oficial de \texttt{mit-pdos/xv6-riscv}:}\\ {\small\nolinkurl{fa2ddcb7ca87a77af579380a6eafd5aff163b44f}} (\textit{usertests: bound the zero-length pipe read regression test}).
 \end{itemize}
 
-La Tabla~\ref{tab:entornos} consolida las estaciones de trabajo de los integrantes y el entorno de Integraci\'on Continua en GitHub Actions (\texttt{.github/workflows/ci-u02.yml}).
+La Tabla~\ref{tab:entornos} consolida las estaciones de trabajo de los integrantes y el entorno de Integración Continua en GitHub Actions (\texttt{.github/workflows/ci-u02.yml}).
 
 \begin{table}[H]
 \centering
-\caption{Entornos de desarrollo locales y entorno de Integraci\'on Continua verificados.}
+\caption{Entornos de desarrollo locales y entorno de Integración Continua verificados.}
 \label{tab:entornos}
-\small
-\begin{tabularx}{\textwidth}{L{3.1cm} L{3.3cm} L{4.0cm} Y}
+\footnotesize
+\begin{tabularx}{\textwidth}{L{3.2cm} L{3.2cm} L{4.1cm} Y}
 \toprule
 \theadrow \thcell{Entorno / Rol} & \thcell{Sistema Operativo} & \thcell{Compilador y QEMU} & \thcell{Herramientas Auxiliares} \\
 \midrule
-Estaci\'on Integrante 1 (\texttt{@aron-quito}) & Debian 11 (\texttt{bullseye}, \texttt{aarch64} en UTM) & \texttt{riscv64-linux-gnu-gcc 10.2.1}, xPack QEMU \texttt{9.2.4} & \texttt{git 2.30.2}, \texttt{gdb-multiarch 10.1}, \texttt{bc} \\
-\rowcolor{rowLight}
-Estaci\'on Integrante 2 (\texttt{@lfcondoric}) & Ubuntu 26.04.1 LTS (\texttt{aarch64}) & \texttt{riscv64-linux-gnu-gcc 15.2.0}, QEMU \texttt{10.2.1} & \texttt{git 2.53.0}, \texttt{gdb-multiarch 17.1}, \texttt{clang-format 21.1.8} \\
-Estaci\'on Integrante 3 (\texttt{@jsondev999}) & Ubuntu 26.04 LTS (\texttt{x86\_64} en VirtualBox) & \texttt{riscv64-linux-gnu-gcc}, QEMU \texttt{10.2.1} & \texttt{clang-format}, \texttt{gh 2.107.0}, \texttt{tectonic 0.17.0} \\
-\rowcolor{rowLight}
+Estación Integrante 1 (\texttt{@aron-quito}) & Debian 11 (\texttt{bullseye}, \texttt{aarch64} en UTM) & \texttt{riscv64-linux-gnu-gcc 10.2.1}, xPack QEMU \texttt{9.2.4} & \texttt{git 2.30.2}, \texttt{gdb-multiarch 10.1}, \texttt{bc} \\
+\rowcolor{unjbgBlueSoft}
+Estación Integrante 2 (\texttt{@lfcondoric}) & Ubuntu 26.04.1 LTS (\texttt{aarch64}) & \texttt{riscv64-linux-gnu-gcc 15.2.0}, QEMU \texttt{10.2.1} & \texttt{git 2.53.0}, \texttt{gdb-multiarch 17.1}, \texttt{clang-format 21.1.8} \\
+Estación Integrante 3 (\texttt{@jsondev999}) & Ubuntu 26.04 LTS (\texttt{x86\_64} en VirtualBox) & \texttt{riscv64-linux-gnu-gcc}, QEMU \texttt{10.2.1} & \texttt{clang-format}, \texttt{gh 2.107.0}, \texttt{tectonic 0.17.0} \\
+\rowcolor{unjbgBlueSoft}
 GitHub Actions CI (\texttt{ci-u02.yml}) & \texttt{ubuntu-26.04} (runner oficial) & \texttt{gcc-riscv64-linux-gnu}, \texttt{qemu-system-riscv} ($\ge 7.2$) & \texttt{clang-format}, \texttt{python3}, \texttt{bc}, \texttt{test-xv6.py} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{Compilaci\'on, Ejecuci\'on y Verificaci\'on}
-Las banderas de compilaci\'on del \texttt{Makefile} incluyen \texttt{-Wall -Werror -O -std=gnu99 -march=rv64gc -mcmodel=medany -ffreestanding -nostdlib}, garantizando compilaci\'on limpia sin advertencias. Los comandos est\'andar empleados son:
+\section{Compilación, Ejecución y Verificación}
+Las banderas de compilación del \texttt{Makefile} incluyen \texttt{-Wall -Werror -O -std=gnu99 -march=rv64gc -mcmodel=medany -ffreestanding -nostdlib}, garantizando compilación limpia sin advertencias. Los comandos estándar empleados son:
 
-\begin{lstlisting}[caption={Comandos de compilaci\'on, formato, ejecuci\'on en QEMU y suites de prueba.},language=bash]
+\begin{lstlisting}[language=bash, caption={Comandos de compilación, formato, ejecución en QEMU y suites de prueba.}]
 # Verificar formato segun .clang-format y compilar nucleo + sistema de archivos
 make fmt && git diff --exit-code
 make clean && make kernel/kernel fs.img
@@ -308,90 +258,95 @@ python3 scripts/test-u02.py --cpus 1,3
 ./test-xv6.py crash
 \end{lstlisting}
 
-La Figura~\ref{fig:arq_xv6} resume la arquitectura extendida de \texttt{xv6-riscv-unjbg}, separando las herramientas de espacio de usuario de los m\'odulos instrumentados en el n\'ucleo a trav\'es de la frontera \texttt{ecall}/\texttt{copyout()}.
+\section{Arquitectura Integrada del Sistema}
+La Figura~\ref{fig:arq_xv6} resume la arquitectura extendida de \texttt{xv6-riscv-unjbg}, separando las herramientas de espacio de usuario de los módulos instrumentados en el núcleo a través de la frontera \texttt{ecall}/\texttt{copyout()}.
 
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[
   font=\footnotesize,
-  box/.style={draw=unjbgSteel,rounded corners=3pt,fill=rowLight,align=center,inner sep=5pt,minimum height=1.05cm},
-  kbox/.style={draw=unjbgNavy,rounded corners=3pt,fill=unjbgNavy!8,align=center,inner sep=5pt,minimum height=1.05cm},
-  hwbox/.style={draw=unjbgMuted,rounded corners=3pt,fill=unjbgMuted!12,align=center,inner sep=4pt,minimum height=0.8cm},
-  arr/.style={-{Stealth[length=2.2mm]},thick,draw=unjbgSteel}
+  ubox/.style={draw=unjbgBlueMid, line width=0.8pt, rounded corners=4pt, fill=unjbgBlueSoft, align=center, inner sep=5pt, text width=3.25cm, minimum height=1.55cm},
+  kbox/.style={draw=unjbgBlue, line width=0.9pt, rounded corners=4pt, fill=unjbgBlue!8, align=center, inner sep=5pt, text width=3.25cm, minimum height=2.55cm},
+  hwbox/.style={draw=unjbgGray, line width=0.8pt, rounded corners=4pt, fill=black!5, align=center, inner sep=6pt, text width=14.9cm, minimum height=1.05cm},
+  arr/.style={-{Stealth[length=2.4mm]}, thick, draw=unjbgBlueMid},
+  arrhw/.style={-{Stealth[length=2.4mm]}, thick, draw=unjbgBlue}
 ]
-  % Usuario
-  \node[box,text width=3.1cm] (u1) {\textbf{E1: Memoria}\\\texttt{meminfo}, \texttt{memtest}};
-  \node[box,text width=3.2cm,right=0.45cm of u1] (u2) {\textbf{E2: Procesos}\\\texttt{psinfo}, \texttt{cpuwork}};
-  \node[box,text width=3.2cm,right=0.45cm of u2] (u3) {\textbf{E3: Archivos y E/S}\\\texttt{fileinfo}, \texttt{iotest}, \texttt{sh(>>)}};
-  \node[box,text width=3.2cm,right=0.45cm of u3] (u4) {\textbf{E4 / M6}\\\texttt{sectest}, \texttt{syscount}};
+  % Fila Usuario (espaciado exacto y altura uniforme)
+  \node[ubox] (u1) at (0, 0) {\textbf{E1: Memoria}\\[2pt]\texttt{meminfo}\\\texttt{memtest}};
+  \node[ubox] (u2) at (3.9, 0) {\textbf{E2: Procesos}\\[2pt]\texttt{psinfo}\\\texttt{cpuwork}};
+  \node[ubox] (u3) at (7.8, 0) {\textbf{E3: Archivos/E/S}\\[2pt]\texttt{fileinfo}, \texttt{iotest}\\\texttt{sh (\textgreater\textgreater)}};
+  \node[ubox] (u4) at (11.7, 0) {\textbf{E4 / M6}\\[2pt]\texttt{sectest}\\\texttt{syscount}};
 
-  % Frontera
-  \draw[dashed,thick,unjbgNavy] ($(u1.south west)+(-0.2,-0.45)$) -- ($(u4.south east)+(0.2,-0.45)$)
-    node[pos=0.5,fill=white,inner sep=3pt,font=\scriptsize\bfseries\color{unjbgNavy}]
-    {Frontera RISC-V Modo U / Modo S: \texttt{ecall} + \texttt{argaddr}/\texttt{argint} + \texttt{copyout()} (\texttt{kernel/sysinfo.h})};
+  % Fila Kernel (altura uniforme para alineacion perfecta)
+  \node[kbox] (k1) at (0, -3.55) {\textbf{Gestión Física}\\[2pt]\texttt{kalloc.c}:\\\texttt{kfreecount()}\\\texttt{kmem.lock}\\\texttt{sys\_meminfo}};
+  \node[kbox] (k2) at (3.9, -3.55) {\textbf{Planificador}\\[2pt]\texttt{proc.c}:\\\texttt{dispatches}\\\texttt{p->lock}\\\texttt{get\_psinfo()}};
+  \node[kbox] (k3) at (7.8, -3.55) {\textbf{Sistema de Archivos}\\[2pt]\texttt{fs.c}, \texttt{log.c}\\\texttt{bio.c} (LRU)\\\texttt{virtio\_disk.c}};
+  \node[kbox] (k4) at (11.7, -3.55) {\textbf{Despacho Syscalls}\\[2pt]\texttt{syscall.c}:\\\texttt{SYS\_meminfo=23}\\\texttt{SYS\_psinfo=24}\\\texttt{SYS\_syscount=25}};
 
-  % Kernel
-  \node[kbox,text width=3.1cm,below=0.9cm of u1] (k1) {\textbf{Gesti\'on F\'isica}\\\texttt{kalloc.c}: \texttt{kfreecount()}\\\texttt{kmem.lock} + \texttt{sys\_meminfo}};
-  \node[kbox,text width=3.2cm,below=0.9cm of u2] (k2) {\textbf{Planificador}\\\texttt{proc.c}: \texttt{dispatches}\\\texttt{p->lock} + \texttt{get\_psinfo}};
-  \node[kbox,text width=3.2cm,below=0.9cm of u3] (k3) {\textbf{Sistema de Archivos}\\\texttt{fs.c}, \texttt{log.c}, \texttt{bio.c} (LRU)\\\texttt{virtio\_disk.c}};
-  \node[kbox,text width=3.2cm,below=0.9cm of u4] (k4) {\textbf{Despacho Syscalls}\\\texttt{syscall.c}: \texttt{SYS\_meminfo=23}\\\texttt{SYS\_psinfo=24}, \texttt{SYS\_syscount=25}};
+  % Fila Hardware QEMU (con separacion clara para las flechas)
+  \node[hwbox] (hw) at (5.85, -6.25)
+    {\textbf{Plataforma Emulada QEMU \texttt{virt} (RV64GC)}\\[2pt]
+    1--3 \textit{harts} RISC-V $\;\cdot\;$ MMU Sv39 (4 KiB) $\;\cdot\;$ 128 MiB RAM $\;\cdot\;$ Disco VirtIO (\texttt{fs.img}, 4000 bloques)};
 
-  % Hardware QEMU
-  \node[hwbox,text width=14.1cm,below=0.55cm of $(k2.south)!0.5!(k3.south)$] (hw)
-    {\textbf{Plataforma Emulada QEMU \texttt{virt} (RV64GC)}: 1--3 \textit{harts} RISC-V $\cdot$ MMU Sv39 (4 KiB) $\cdot$ 128 MiB RAM $\cdot$ Disco VirtIO (\texttt{fs.img}, 4000 bloques)};
+  % Flechas dibujadas detras de la frontera
+  \begin{pgfonlayer}{background}
+    \draw[arr] (u1.south) -- (k1.north);
+    \draw[arr] (u2.south) -- (k2.north);
+    \draw[arr] (u3.south) -- (k3.north);
+    \draw[arr] (u4.south) -- (k4.north);
+  \end{pgfonlayer}
 
-  \draw[arr] (u1) -- (k1);
-  \draw[arr] (u2) -- (k2);
-  \draw[arr] (u3) -- (k3);
-  \draw[arr] (u4) -- (k4);
-  \draw[arr] (k1.south) -- (k1.south|-hw.north);
-  \draw[arr] (k2.south) -- (k2.south|-hw.north);
-  \draw[arr] (k3.south) -- (k3.south|-hw.north);
-  \draw[arr] (k4.south) -- (k4.south|-hw.north);
+  % Frontera Modo U / Modo S encima de las flechas (cero solapamiento de texto)
+  \draw[dashed, line width=1pt, unjbgBlue] (-1.85, -1.52) -- (13.55, -1.52);
+  \node[fill=white, draw=unjbgBlue!40, rounded corners=3pt, inner xsep=8pt, inner ysep=3pt, font=\scriptsize\bfseries\color{unjbgBlue}]
+    at (5.85, -1.52) {Frontera RISC-V Modo U / Modo S: \texttt{ecall} + \texttt{argaddr}/\texttt{argint} + \texttt{copyout()} (\texttt{kernel/sysinfo.h})};
+
+  % Flechas Kernel -> Hardware
+  \draw[arrhw] (k1.south) -- (k1.south |- hw.north);
+  \draw[arrhw] (k2.south) -- (k2.south |- hw.north);
+  \draw[arrhw] (k3.south) -- (k3.south |- hw.north);
+  \draw[arrhw] (k4.south) -- (k4.south |- hw.north);
 \end{tikzpicture}
-\caption{Arquitectura integrada de los m\'odulos implementados en usuario y n\'ucleo sobre \texttt{xv6-riscv-unjbg}.}
+\caption{Arquitectura integrada de los módulos implementados en espacio de usuario y núcleo sobre \texttt{xv6-riscv-unjbg}.}
 \label{fig:arq_xv6}
 \end{figure}
 
 % ============================================================================
-% 5. DESCRIPCION DE LAS FUNCIONALIDADES IMPLEMENTADAS
+% CAPITULO 3: DISENO E IMPLEMENTACION DE FUNCIONALIDADES
 % ============================================================================
-\section{Descripci\'on de las Funcionalidades Implementadas}
+\chapter{Diseño e Implementación de Funcionalidades}
 
-Para permitir el desarrollo paralelo entre los tres integrantes sin conflictos de identificadores ni estructuras, en la fase inicial (\texttt{TSK-00.3}) se congel\'o el contrato ABI compartido en \texttt{kernel/sysinfo.h}, \texttt{kernel/syscall.h} y \texttt{user/user.h}. Cabe destacar que durante la inspecci\'on inicial se detect\'o que la versi\'on base del repositorio ya asignaba el n\'umero \texttt{22} a \texttt{SYS\_sync}, por lo que se reservaron los n\'umeros \textbf{\texttt{SYS\_meminfo = 23}} y \textbf{\texttt{SYS\_psinfo = 24}} (y posteriormente \textbf{\texttt{SYS\_syscount = 25}} para la extensi\'on opcional \texttt{M6}).
+\section{Resumen de Funcionalidades Implementadas}
+Para permitir el desarrollo paralelo entre los tres integrantes sin conflictos de identificadores ni estructuras, en la fase inicial (\texttt{TSK-00.3}) se congeló el contrato ABI compartido en \texttt{kernel/sysinfo.h}, \texttt{kernel/syscall.h} y \texttt{user/user.h}. Durante la inspección inicial se detectó que la versión base del repositorio ya asignaba el número \texttt{22} a \texttt{SYS\_sync}, por lo que se reservaron los números \textbf{\texttt{SYS\_meminfo = 23}} y \textbf{\texttt{SYS\_psinfo = 24}} (y posteriormente \textbf{\texttt{SYS\_syscount = 25}} para la extensión opcional \texttt{M6}).
 
 \begin{table}[H]
 \centering
 \caption{Resumen consolidado de funcionalidades, syscalls y comandos implementados en \texttt{xv6-riscv-unjbg}.}
 \label{tab:funcionalidades}
-\small
-\begin{tabularx}{\textwidth}{L{2.0cm} L{2.4cm} L{3.4cm} Y}
+\footnotesize
+\begin{tabularx}{\textwidth}{L{2.0cm} L{2.4cm} L{3.3cm} Y}
 \toprule
 \theadrow \thcell{Entregable} & \thcell{Comando / API} & \thcell{Archivos Modificados} & \thcell{Funcionalidad Implementada} \\
 \midrule
 \textbf{M0} Contrato ABI & \texttt{sysinfo.h}, \texttt{SYS\_*} & \texttt{kernel/sysinfo.h}, \texttt{kernel/syscall.h}, \texttt{user/user.h} & Define \texttt{struct meminfo}, \texttt{struct procinfo} y reserva fija de syscalls \texttt{23} y \texttt{24} tras \texttt{SYS\_sync=22}. \\
-\rowcolor{rowLight}
-\textbf{E1} Memoria & \texttt{sys\_meminfo}, \texttt{meminfo}, \texttt{memtest} & \texttt{kernel/kalloc.c}, \texttt{kernel/sysproc.c}, \texttt{user/meminfo.c}, \texttt{user/memtest.c} & Conteo din\'amico de marcos libres en \texttt{kmem.freelist} bajo \texttt{kmem.lock}; consulta de \texttt{PGSIZE}, RAM libre y \texttt{p->sz}; prueba completa \texttt{sbrk()}, escritura multip\'agina y recuperaci\'on. \\
-\textbf{E2} Procesos & \texttt{sys\_psinfo}, \texttt{psinfo}, \texttt{cpuwork} & \texttt{kernel/proc.h}, \texttt{kernel/proc.c}, \texttt{user/psinfo.c}, \texttt{user/cpuwork.c} & Contador \texttt{dispatches} en BCP incrementado en \texttt{scheduler()}; listado de PID, nombre, estado y despachos; carga SMP de 3 hijos \textit{CPU-bound} con medici\'on \texttt{uptime()}. \\
-\rowcolor{rowLight}
-\textbf{E3} Archivos y E/S & \texttt{fileinfo}, \texttt{sh(>>)}, \texttt{iotest} & \texttt{user/fileinfo.c}, \texttt{user/sh.c}, \texttt{user/iotest.c} & Metadatos de inodo (\texttt{open}/\texttt{fstat}/\texttt{close}) y bloques \texttt{ceil(size/1024)}; avance a EOF en \texttt{>>} mediante \texttt{seek\_eof()}; benchmark de E/S con b\'uferes \texttt{1 B}, \texttt{128 B} y \texttt{1024 B}. \\
+\rowcolor{unjbgBlueSoft}
+\textbf{E1} Memoria & \texttt{sys\_meminfo}, \texttt{meminfo}, \texttt{memtest} & \texttt{kernel/kalloc.c}, \texttt{kernel/sysproc.c}, \texttt{user/meminfo.c}, \texttt{user/memtest.c} & Conteo dinámico de marcos libres en \texttt{kmem.freelist} bajo \texttt{kmem.lock}; consulta de \texttt{PGSIZE}, RAM libre y \texttt{p->sz}; prueba completa \texttt{sbrk()}, escritura multipágina y recuperación. \\
+\textbf{E2} Procesos & \texttt{sys\_psinfo}, \texttt{psinfo}, \texttt{cpuwork} & \texttt{kernel/proc.h}, \texttt{kernel/proc.c}, \texttt{user/psinfo.c}, \texttt{user/cpuwork.c} & Contador \texttt{dispatches} en BCP incrementado en \texttt{scheduler()}; listado de PID, nombre, estado y despachos; carga SMP de 3 hijos \textit{CPU-bound} con medición \texttt{uptime()}. \\
+\rowcolor{unjbgBlueSoft}
+\textbf{E3} Archivos y E/S & \texttt{fileinfo}, \texttt{sh(>>)}, \texttt{iotest} & \texttt{user/fileinfo.c}, \texttt{user/sh.c}, \texttt{user/iotest.c} & Metadatos de inodo (\texttt{open}/\texttt{fstat}/\texttt{close}) y bloques \texttt{ceil(size/1024)}; avance a EOF en \texttt{>>} mediante \texttt{seek\_eof()}; benchmark de E/S con búferes \texttt{1 B}, \texttt{128 B} y \texttt{1024 B}. \\
 \textbf{E4A} Seguridad & \texttt{sectest} & \texttt{kernel/sysproc.c}, \texttt{kernel/proc.c}, \texttt{user/sectest.c} & Endurecimiento de cotas \texttt{[1, p->sz - sizeof]} antes de \texttt{copyout()} y suite negativa de 15 pruebas (punteros nulos, kernel, solo lectura, truncados, canario y salud post-ataque). \\
-\rowcolor{rowLight}
-\textbf{E4B} Distribuidos & An\'alisis \texttt{xv6} vs. \texttt{Linux} & \texttt{docs/analisis/} \texttt{E4\_SEGURIDAD\_} \texttt{DISTRIBUIDOS.md} & Comparativa en 5 dimensiones (IPC, red, distribuido, control de acceso y seguridad) y 8 componentes requeridos para operar como nodo distribuido. \\
+\rowcolor{unjbgBlueSoft}
+\textbf{E4B} Distribuidos & Análisis \texttt{xv6} vs. \texttt{Linux} & \texttt{docs/analisis/} \texttt{E4\_SEGURIDAD\_} \texttt{DISTRIBUIDOS.md} & Comparativa en 5 dimensiones (IPC, red, distribuido, control de acceso y seguridad) y 8 componentes requeridos para operar como nodo distribuido. \\
 \textbf{M6} Opcional & \texttt{sys\_syscount}, \texttt{syscount} & \texttt{kernel/syscall.c}, \texttt{kernel/main.c}, \texttt{user/syscount.c} & Contador global de invocaciones por syscall (\texttt{1..25}) protegido con \texttt{spinlock}, soporte \texttt{syscount -a} y autoprueba \texttt{syscount -t} (\texttt{5/5 PASS}). \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-% ============================================================================
-% 6. FRAGMENTOS RELEVANTES DEL CODIGO FUENTE Y SU EXPLICACION
-% ============================================================================
-\section{Fragmentos Relevantes del C\'odigo Fuente y su Explicaci\'on}
-
-A continuaci\'on se presentan los fragmentos clave implementados en el n\'ucleo y espacio de usuario, conservando su formato verificado con \texttt{clang-format}.
+\section{Fragmentos Relevantes del Código Fuente y su Explicación}
+A continuación se presentan los fragmentos clave implementados en el núcleo y espacio de usuario, conservando su formato verificado con \texttt{clang-format}.
 
 \subsection{Contrato ABI Compartido (\texttt{kernel/sysinfo.h})}
-\begin{lstlisting}[caption={Definici\'on de estructuras compartidas en \texttt{kernel/sysinfo.h}.}]
+\begin{lstlisting}[caption={Definición de estructuras compartidas en \texttt{kernel/sysinfo.h}.}]
 struct meminfo {
   uint64 page_size;  // Page/frame size in bytes (PGSIZE)
   uint64 free_pages; // Number of free physical frames in kmem.freelist
@@ -406,10 +361,10 @@ struct procinfo {
   char name[16];     // Process name
 };
 \end{lstlisting}
-\textbf{Explicaci\'on:} Al centralizar \texttt{struct meminfo} y \texttt{struct procinfo} en un \'unico archivo de cabecera incluible tanto desde \texttt{kernel/} como desde \texttt{user/}, el n\'ucleo y las aplicaciones comparten exactamente el mismo tama\~no (\texttt{32} bytes cada estructura) y alineaci\'on de campos en RV64, evitando desajustes en \texttt{copyout()}.
+\textbf{Explicación:} Al centralizar \texttt{struct meminfo} y \texttt{struct procinfo} en un único archivo de cabecera incluible tanto desde \texttt{kernel/} como desde \texttt{user/}, el núcleo y las aplicaciones comparten exactamente el mismo tamaño (\texttt{32} bytes cada estructura) y alineación de campos en RV64, evitando desajustes en \texttt{copyout()}.
 
 \subsection{Conteo Seguro de Marcos Libres y Syscall \texttt{sys\_meminfo} (E1)}
-\begin{lstlisting}[caption={Funci\'on \texttt{kfreecount()} en \texttt{kernel/kalloc.c} y \texttt{sys\_meminfo()} en \texttt{kernel/sysproc.c}.}]
+\begin{lstlisting}[caption={Función \texttt{kfreecount()} en \texttt{kernel/kalloc.c} y \texttt{sys\_meminfo()} en \texttt{kernel/sysproc.c}.}]
 uint64
 kfreecount(void)
 {
@@ -447,9 +402,9 @@ sys_meminfo(void)
   return 0;
 }
 \end{lstlisting}
-\textbf{Explicaci\'on:} \texttt{kfreecount()} adquiere el \texttt{spinlock} \texttt{kmem.lock}, recorre en tiempo real la lista enlazada de marcos f\'isicos disponibles y libera el cerrojo antes de retornar, asegurando consistencia en SMP (\texttt{CPUS=3}). En \texttt{sys\_meminfo()}, se validan punteros nulos, l\'imites contra \texttt{p->sz} y desbordamiento aritm\'etico antes de transferir mediante \texttt{copyout()} sin sostener ning\'un cerrojo.
+\textbf{Explicación:} \texttt{kfreecount()} adquiere el \texttt{spinlock} \texttt{kmem.lock}, recorre en tiempo real la lista enlazada de marcos físicos disponibles y libera el cerrojo antes de retornar, asegurando consistencia en SMP (\texttt{CPUS=3}). En \texttt{sys\_meminfo()}, se validan punteros nulos, límites contra \texttt{p->sz} y desbordamiento aritmético antes de transferir mediante \texttt{copyout()} sin sostener ningún cerrojo.
 
-\subsection{Instrumentaci\'on del Planificador y \texttt{get\_psinfo()} (E2)}
+\subsection{Instrumentación del Planificador y \texttt{get\_psinfo()} (E2)}
 \begin{lstlisting}[caption={Incremento de \texttt{dispatches} en \texttt{scheduler()} y lectura segura en \texttt{kernel/proc.c}.}]
 // Dentro de scheduler() en kernel/proc.c:
 if (p->state == RUNNABLE) {
@@ -500,10 +455,10 @@ get_psinfo(uint64 user_addr, int max_procs)
   return count;
 }
 \end{lstlisting}
-\textbf{Explicaci\'on:} Cada selecci\'on de un proceso \texttt{RUNNABLE} por parte de \texttt{scheduler()} incrementa \texttt{p->dispatches} manteniendo \texttt{p->lock}. En \texttt{get\_psinfo()}, una regla cr\'itica de dise\~no de xv6 es copiar los campos al b\'ufer local \texttt{info} (previamente limpiado con \texttt{memset} para no filtrar bytes de relleno del stack de kernel) y \textbf{liberar \texttt{p->lock} antes de invocar \texttt{copyout()}}, evitando as\'i bloqueos o \textit{panics} si \texttt{copyout()} debe recorrer tablas de p\'aginas o fallar ante direcciones inv\'alidas.
+\textbf{Explicación:} Cada selección de un proceso \texttt{RUNNABLE} por parte de \texttt{scheduler()} incrementa \texttt{p->dispatches} manteniendo \texttt{p->lock}. En \texttt{get\_psinfo()}, una regla crítica de diseño de xv6 es copiar los campos al búfer local \texttt{info} (previamente limpiado con \texttt{memset} para no filtrar bytes de relleno del stack de kernel) y \textbf{liberar \texttt{p->lock} antes de invocar \texttt{copyout()}}, evitando así bloqueos o \textit{panics} si \texttt{copyout()} debe recorrer tablas de páginas o fallar ante direcciones inválidas.
 
-\subsection{Inspecci\'on de Archivos, Anexado \texttt{>>} y Benchmark de E/S (E3)}
-\begin{lstlisting}[caption={C\'alculo de bloques en \texttt{user/fileinfo.c} y avance a EOF para \texttt{>>} en \texttt{user/sh.c}.}]
+\subsection{Inspección de Archivos, Anexado \texttt{>>} y Benchmark de E/S (E3)}
+\begin{lstlisting}[caption={Cálculo de bloques en \texttt{user/fileinfo.c} y avance a EOF para \texttt{>>} en \texttt{user/sh.c}.}]
 // Fragmento de user/fileinfo.c:
 fd = open(argv[1], O_RDONLY);
 if (fd < 0) {
@@ -531,9 +486,9 @@ seek_eof(int fd)
   }
 }
 \end{lstlisting}
-\textbf{Explicaci\'on:} \texttt{fileinfo} utiliza exclusivamente las syscalls nativas \texttt{open()}, \texttt{fstat()} y \texttt{close()} para consultar el inodo y estimar los bloques ocupados mediante divisi\'on entera por exceso. Adicionalmente, durante las pruebas de integraci\'on en CI se detect\'o que el shell original de xv6 (\texttt{user/sh.c}) abr\'ia la redirecci\'on \texttt{>>} con \texttt{O\_WRONLY | O\_CREATE} desde el desplazamiento \texttt{0} (sobrescribiendo el inicio en lugar de anexar). Se corrigi\'o abriendo con \texttt{O\_RDWR | O\_CREATE} y avanzando mediante \texttt{seek\_eof()} solo cuando \texttt{fstat()} confirma \texttt{T\_FILE}, sin modificar el n\'ucleo.
+\textbf{Explicación:} \texttt{fileinfo} utiliza exclusivamente las syscalls nativas \texttt{open()}, \texttt{fstat()} y \texttt{close()} para consultar el inodo y estimar los bloques ocupados mediante división entera por exceso. Adicionalmente, durante las pruebas de integración en CI se detectó que el shell original de xv6 (\texttt{user/sh.c}) abría la redirección \texttt{>>} con \texttt{O\_WRONLY | O\_CREATE} desde el desplazamiento \texttt{0} (sobrescribiendo el inicio en lugar de anexar). Se corrigió abriendo con \texttt{O\_RDWR | O\_CREATE} y avanzando mediante \texttt{seek\_eof()} solo cuando \texttt{fstat()} confirma \texttt{T\_FILE}, sin modificar el núcleo.
 
-\begin{lstlisting}[caption={Medici\'on por tama\~no de b\'ufer en \texttt{user/iotest.c}.}]
+\begin{lstlisting}[caption={Medición por tamaño de búfer en \texttt{user/iotest.c}.}]
 t0 = uptime();
 for (int r = 0; r < reps; r++) {
   int fd = open(TMPFILE, O_CREATE | O_WRONLY | O_TRUNC);
@@ -551,10 +506,10 @@ for (int r = 0; r < reps; r++) {
 }
 write_ticks = uptime() - t0;
 \end{lstlisting}
-\textbf{Explicaci\'on:} \texttt{iotest} mantiene sus b\'uferes \texttt{wbuf} y \texttt{rbuf} de \texttt{1024 B} en el segmento \texttt{.bss} (\texttt{static}) para no desbordar la pila de usuario de 1 p\'agina (\texttt{4096 B}), contabiliza cada llamada exacta a \texttt{write()} y \texttt{read()} sobre la misma carga (\texttt{1024 B} por defecto, configurable hasta \texttt{256 KiB} mediante \texttt{iotest [kib] [reps]}) y elimina \texttt{iotest.tmp} con \texttt{unlink()}.
+\textbf{Explicación:} \texttt{iotest} mantiene sus búferes \texttt{wbuf} y \texttt{rbuf} de \texttt{1024 B} en el segmento \texttt{.bss} (\texttt{static}) para no desbordar la pila de usuario de 1 página (\texttt{4096 B}), contabiliza cada llamada exacta a \texttt{write()} y \texttt{read()} sobre la misma carga (\texttt{1024 B} por defecto, configurable hasta \texttt{256 KiB} mediante \texttt{iotest [kib] [reps]}) y elimina \texttt{iotest.tmp} con \texttt{unlink()}.
 
-\subsection{Validaci\'on Negativa \texttt{sectest} (E4A) y Contador \texttt{syscount} (M6)}
-\begin{lstlisting}[caption={Pruebas de frontera usuario/n\'ucleo con canario en \texttt{user/sectest.c} y registro en \texttt{kernel/syscall.c}.}]
+\subsection{Validación Negativa \texttt{sectest} (E4A) y Contador \texttt{syscount} (M6)}
+\begin{lstlisting}[caption={Pruebas de frontera usuario/núcleo con canario en \texttt{user/sectest.c} y registro en \texttt{kernel/syscall.c}.}]
 // En user/sectest.c:
 check(5, "meminfo(sbrk(0)-4) [bufer truncado fuera de p->sz] -> -1",
       meminfo((struct meminfo *)(top - 4)) == -1);
@@ -574,142 +529,180 @@ if (num > 0 && num < NELEM(syscalls) && syscalls[num]) {
   p->trapframe->a0 = syscalls[num]();
 }
 \end{lstlisting}
-\textbf{Explicaci\'on:} \texttt{sectest} somete ambas syscalls a punteros nulos, direcciones del n\'ucleo, p\'aginas de c\'odigo de solo lectura, b\'uferes truncados en el l\'imite superior \texttt{sbrk(0) - 4} y desbordamiento sobre un valor canario \texttt{0xdeadbeefcafebabe}. Por su parte, la extensi\'on \texttt{syscount} (\texttt{M6}) registra cada despacho v\'alido usando un \texttt{spinlock} hoja de vida m\'inima antes de ejecutar la syscall.
+\textbf{Explicación:} \texttt{sectest} somete ambas syscalls a punteros nulos, direcciones del núcleo, páginas de código de solo lectura, búferes truncados en el límite superior \texttt{sbrk(0) - 4} y desbordamiento sobre un valor canario \texttt{0xdeadbeefcafebabe}. Por su parte, la extensión \texttt{syscount} (\texttt{M6}) registra cada despacho válido usando un \texttt{spinlock} hoja de vida mínima antes de ejecutar la syscall.
 
 % ============================================================================
-% 7. PRUEBAS DE FUNCIONAMIENTO Y EVIDENCIAS
+% CAPITULO 4: PRUEBAS DE FUNCIONAMIENTO Y EVIDENCIAS
 % ============================================================================
-\clearpage
-\section{Pruebas de Funcionamiento y Evidencias}
+\chapter{Pruebas de Funcionamiento y Evidencias}
 
-\subsection{Fase Previa -- Evidencia 0: Compilaci\'on y Arranque Base (\texttt{TSK-00.1})}
-Antes de introducir modificaciones, se verific\'o el entorno RISC-V y la ejecuci\'on en \texttt{make qemu} de los cinco comandos base obligatorios (\texttt{ls}, \texttt{echo Hola XV6}, \texttt{cat README}, \texttt{mkdir pruebas} y segundo \texttt{ls}), como muestra la Figura~\ref{fig:ev0}.
+\section{Fase Previa -- Evidencia 0: Compilación y Arranque Base (\texttt{TSK-00.1})}
+Antes de introducir modificaciones, se verificó el entorno RISC-V y la ejecución en \texttt{make qemu} de los cinco comandos base obligatorios (\texttt{ls}, \texttt{echo Hola XV6}, \texttt{cat README}, \texttt{mkdir pruebas} y segundo \texttt{ls}), como muestran las Figuras~\ref{fig:ev0_a} y~\ref{fig:ev0_b}.
 
 \begin{figure}[H]
   \centering
   \begin{subfigure}[t]{0.48\textwidth}
     \centering
-    \imgframe{width=\textwidth,height=4.3cm,keepaspectratio}{../evidencias/evidencia-0-01-boot-ls.png}
+    \subimgframe{../evidencias/evidencia-0-01-boot-ls.png}
     \caption{Arranque de \texttt{xv6} y listado inicial (\texttt{ls}).}
   \end{subfigure}\hfill
   \begin{subfigure}[t]{0.48\textwidth}
     \centering
-    \imgframe{width=\textwidth,height=4.3cm,keepaspectratio}{../evidencias/evidencia-0-02-echo-cat-readme.png}
+    \subimgframe{../evidencias/evidencia-0-02-echo-cat-readme.png}
     \caption{Ejecución de \texttt{echo Hola XV6} y \texttt{cat README}.}
-  \end{subfigure}\\[6pt]
-  \begin{subfigure}[t]{0.48\textwidth}
-    \centering
-    \imgframe{width=\textwidth,height=4.3cm,keepaspectratio}{../evidencias/evidencia-0-03-readme-fin.png}
-    \caption{Cierre de \texttt{cat README} y retorno a \texttt{\$}.}
-  \end{subfigure}\hfill
-  \begin{subfigure}[t]{0.48\textwidth}
-    \centering
-    \imgframe{width=\textwidth,height=4.3cm,keepaspectratio}{../evidencias/evidencia-0-04-mkdir-ls.png}
-    \caption{Creaci\'on de \texttt{pruebas} (\texttt{1 24 32}) y segundo \texttt{ls}.}
   \end{subfigure}
-  \caption{Evidencia 0 (Pre-implementaci\'on): verificaci\'on de arranque y comandos base de \texttt{xv6-riscv}.}
-  \label{fig:ev0}
+  \caption{Evidencia 0 (Parte 1): arranque de \texttt{xv6-riscv}, listado inicial y lectura de \texttt{README}.}
+  \label{fig:ev0_a}
 \end{figure}
-
-\subsection{Entregable 1 -- Inspecci\'on de Memoria (\texttt{meminfo} y \texttt{memtest})}
-Se ejecutaron \texttt{meminfo} y \texttt{memtest} con 16, 32 y 512 p\'aginas en \texttt{CPUS=1} y \texttt{CPUS=3} (Figura~\ref{fig:ev1}). La Tabla~\ref{tab:e1_mem} demuestra la reducci\'on exacta de marcos libres tras \texttt{sbrk()} y escritura, la asignaci\'on del marco de tabla de p\'aginas L0 Sv39 al cruzar 2 MiB en \texttt{memtest 512} (\texttt{513} marcos consumidos), y la recuperaci\'on total a \texttt{32535} marcos (\texttt{130140 KiB}) al salir del proceso.
 
 \begin{figure}[H]
   \centering
-  \begin{subfigure}[t]{0.32\textwidth}
+  \begin{subfigure}[t]{0.82\textwidth}
     \centering
-    \imgframe{width=\textwidth,height=6.2cm,keepaspectratio}{../evidencias/evidencia-e1-01-meminfo-memtest16.png}
-    \caption{\texttt{CPUS=1}: \texttt{meminfo} y \texttt{memtest} (16 p\'ags).}
-  \end{subfigure}\hfill
-  \begin{subfigure}[t]{0.32\textwidth}
+    \subimgframe{../evidencias/evidencia-0-03-readme-fin.png}
+    \caption{Cierre de \texttt{cat README} y retorno al prompt \texttt{\$}.}
+  \end{subfigure}\\[10pt]
+  \begin{subfigure}[t]{0.68\textwidth}
     \centering
-    \imgframe{width=\textwidth,height=6.2cm,keepaspectratio}{../evidencias/evidencia-e1-02-memtest32-memtest512.png}
-    \caption{\texttt{CPUS=1}: \texttt{memtest 32} y \texttt{512} (L0 Sv39).}
-  \end{subfigure}\hfill
-  \begin{subfigure}[t]{0.32\textwidth}
-    \centering
-    \imgframe{width=\textwidth,height=6.2cm,keepaspectratio}{../evidencias/evidencia-e1-03-cpus3-concurrencia.png}
-    \caption{\texttt{CPUS=3}: consistencia bajo SMP.}
+    \subimgframe{../evidencias/evidencia-0-04-mkdir-ls.png}
+    \caption{Creación del directorio \texttt{pruebas} (\texttt{1 24 32}) y verificación con segundo \texttt{ls}.}
   \end{subfigure}
-  \caption{Evidencias de Entregable 1: ejecuci\'on de \texttt{meminfo} y \texttt{memtest} en \texttt{CPUS=1} y \texttt{CPUS=3}.}
-  \label{fig:ev1}
+  \caption{Evidencia 0 (Parte 2): finalización de \texttt{cat README} y creación del directorio \texttt{pruebas}.}
+  \label{fig:ev0_b}
+\end{figure}
+
+\clearpage
+\section{Entregable 1 -- Inspección de Memoria (\texttt{meminfo} y \texttt{memtest})}
+Se ejecutaron \texttt{meminfo} y \texttt{memtest} con 16, 32 y 512 páginas en \texttt{CPUS=1} y \texttt{CPUS=3} (Figuras~\ref{fig:ev1_a} y~\ref{fig:ev1_b}). La Tabla~\ref{tab:e1_mem} demuestra la reducción exacta de marcos libres tras \texttt{sbrk()} y escritura, la asignación del marco de tabla de páginas L0 Sv39 al cruzar 2 MiB en \texttt{memtest 512} (\texttt{513} marcos consumidos), y la recuperación total a \texttt{32535} marcos (\texttt{130140 KiB}) al salir del proceso.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.64\textwidth}
+    \centering
+    \subimgframe{../evidencias/evidencia-e1-real-01-meminfo-inicial.png}
+    \caption{Estado inicial en shell (\texttt{\$ meminfo}): \texttt{32535} marcos libres (\texttt{130140 KiB}).}
+  \end{subfigure}\\[10pt]
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \subimgframe{../evidencias/evidencia-e1-real-02-memtest16.png}
+    \caption{\texttt{CPUS=1}: \texttt{memtest} (16 páginas, \texttt{65536 B}).}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \subimgframe{../evidencias/evidencia-e1-real-03-memtest32.png}
+    \caption{\texttt{CPUS=1}: \texttt{memtest 32} (32 páginas, \texttt{131072 B}).}
+  \end{subfigure}
+  \caption{Evidencias reales de Entregable 1 (Parte 1): línea base \texttt{meminfo} y pruebas \texttt{memtest} de 16 y 32 páginas.}
+  \label{fig:ev1_a}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \subimgframe{../evidencias/evidencia-e1-real-04-memtest512.png}
+    \caption{\texttt{CPUS=1}: \texttt{memtest 512} (\texttt{513} marcos consumidos, +1 tabla L0 Sv39).}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \subimgframe{../evidencias/evidencia-e1-real-06-cpus3-memtest16.png}
+    \caption{\texttt{CPUS=3}: ejecución SMP de \texttt{memtest} (16 páginas, \texttt{MEMTEST OK}).}
+  \end{subfigure}\\[10pt]
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \subimgframe{../evidencias/evidencia-e1-real-05-meminfo-post.png}
+    \caption{Post-salida \texttt{CPUS=1}: recuperación completa a \texttt{32535} marcos (0 fugas).}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \subimgframe{../evidencias/evidencia-e1-real-07-cpus3-meminfo.png}
+    \caption{Post-salida \texttt{CPUS=3}: consistencia intacta (\texttt{32535} marcos, \texttt{130140 KiB}).}
+  \end{subfigure}
+  \caption{Evidencias reales de Entregable 1 (Parte 2): cruce de frontera Sv39 (\texttt{memtest 512}), ejecución SMP (\texttt{CPUS=3}) y verificación post-salida sin fugas.}
+  \label{fig:ev1_b}
 \end{figure}
 
 \begin{table}[H]
 \centering
-\caption{Tabla comparativa de memoria antes, durante y despu\'es de reservar, escribir y liberar (\texttt{CPUS=1} y \texttt{CPUS=3}).}
+\caption{Tabla comparativa de memoria antes, durante y después de reservar, escribir y liberar (\texttt{CPUS=1} y \texttt{CPUS=3}).}
 \label{tab:e1_mem}
-\small
-\begin{tabularx}{\textwidth}{L{4.5cm} R{1.4cm} R{1.8cm} R{2.0cm} R{2.1cm} Y}
+\footnotesize
+\begin{tabularx}{\textwidth}{L{4.6cm} R{1.4cm} R{1.7cm} R{2.1cm} R{2.1cm} Y}
 \toprule
-\theadrow \thcell{Escenario / Fase} & \thcell{P\'agina} & \thcell{Marcos Libres} & \thcell{RAM Libre} & \thcell{\texttt{proc\_sz}} & \thcell{Variaci\'on} \\
+\theadrow \thcell{Escenario / Fase} & \thcell{Página} & \thcell{Marcos Libres} & \thcell{RAM Libre} & \thcell{\texttt{proc\_sz}} & \thcell{Variación} \\
 \midrule
 Baseline en shell (\texttt{\$ meminfo}) & 4096 B & 32535 & 130140 KiB & 16384 B & Referencia base \\
-\rowcolor{rowLight}
-\texttt{memtest} (16 p\'ags) -- Paso 1 & 4096 B & 32534 & 130136 KiB & 20480 B & $-1$ p\'ag binario \\
-\texttt{memtest} (16 p\'ags) -- Paso 4 & 4096 B & \textbf{32518} & 130072 KiB & \textbf{86016 B} & \textbf{$-16$ marcos} \\
-\rowcolor{rowLight}
-\texttt{memtest} (16 p\'ags) -- Paso 5 & 4096 B & \textbf{32534} & 130136 KiB & 20480 B & $+16$ recuperados \\
+\rowcolor{unjbgBlueSoft}
+\texttt{memtest} (16 págs) -- Paso 1 & 4096 B & 32534 & 130136 KiB & 20480 B & $-1$ pág binario \\
+\texttt{memtest} (16 págs) -- Paso 4 & 4096 B & \textbf{32518} & 130072 KiB & \textbf{86016 B} & \textbf{$-16$ marcos} \\
+\rowcolor{unjbgBlueSoft}
+\texttt{memtest} (16 págs) -- Paso 5 & 4096 B & \textbf{32534} & 130136 KiB & 20480 B & $+16$ recuperados \\
 Post-salida (\texttt{\$ meminfo}) & 4096 B & \textbf{32535} & 130140 KiB & 16384 B & \textbf{0 fugas} \\
-\rowcolor{rowLight}
+\rowcolor{unjbgBlueSoft}
 \texttt{memtest 32} -- Paso 4 & 4096 B & \textbf{32502} & 130008 KiB & \textbf{151552 B} & \textbf{$-32$ marcos} \\
 \texttt{memtest 32} -- Paso 5 & 4096 B & 32534 & 130136 KiB & 20480 B & $+32$ recuperados \\
-\rowcolor{rowLight}
+\rowcolor{unjbgBlueSoft}
 \texttt{memtest 512} -- Paso 4 & 4096 B & \textbf{32021} & 128084 KiB & \textbf{2117632 B} & \textbf{$-513$ marcos} (+L0) \\
 \texttt{memtest 512} -- Paso 5 & 4096 B & 32533 & 130132 KiB & 20480 B & $+512$ (L0 viva) \\
-\rowcolor{rowLight}
+\rowcolor{unjbgBlueSoft}
 Post-salida (\texttt{freewalk()}) & 4096 B & \textbf{32535} & 130140 KiB & 16384 B & Marco L0 liberado \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \clearpage
-\subsection{Entregable 2 -- Inspecci\'on y Planificaci\'on de Procesos (\texttt{psinfo} y \texttt{cpuwork})}
-Se ejecutaron tres repeticiones de \texttt{cpuwork} (3 hijos de $6\times 10^8$ iteraciones cada uno) en \texttt{make qemu CPUS=1} y \texttt{make qemu CPUS=3} (Figura~\ref{fig:ev2}). Las Tablas~\ref{tab:e2_det} y~\ref{tab:e2_prom} reflejan una aceleraci\'on promedio de \textbf{2.52$\times$} al pasar de 1 a 3 procesadores.
+\section{Entregable 2 -- Inspección y Planificación de Procesos (\texttt{psinfo} y \texttt{cpuwork})}
+Se ejecutaron tres repeticiones de \texttt{cpuwork} (3 hijos de $6\times 10^8$ iteraciones cada uno) en \texttt{make qemu CPUS=1} y \texttt{make qemu CPUS=3} (Figuras~\ref{fig:ev2_a} y~\ref{fig:ev2_b}). Las Tablas~\ref{tab:e2_det} y~\ref{tab:e2_prom}, junto con la Figura~\ref{fig:chart_e2}, reflejan una aceleración promedio de \textbf{2.52$\times$} al pasar de 1 a 3 procesadores.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.96\textwidth}
+    \centering
+    \subimgframe{../evidencias/evidencia-e2-cpus1-01-psinfo-rep1.png}
+    \caption{\texttt{CPUS=1}: \texttt{psinfo} inicial y Repetición 1 (\texttt{22 ticks}, 1 \texttt{RUNNING} y 3 \texttt{RUNNABLE}).}
+  \end{subfigure}\\[10pt]
+  \begin{subfigure}[t]{0.96\textwidth}
+    \centering
+    \subimgframe{../evidencias/evidencia-e2-cpus3-01-psinfo-rep1.png}
+    \caption{\texttt{CPUS=3}: \texttt{psinfo} inicial y Repetición 1 (\texttt{9 ticks}, 3 \texttt{RUNNING} simultáneos).}
+  \end{subfigure}
+  \caption{Evidencias de Entregable 2 (Parte 1): arranque, \texttt{psinfo} inicial y primera repetición de \texttt{cpuwork} en \texttt{CPUS=1} y \texttt{CPUS=3}.}
+  \label{fig:ev2_a}
+\end{figure}
 
 \begin{figure}[H]
   \centering
   \begin{subfigure}[t]{0.48\textwidth}
     \centering
-    \imgframe{width=\textwidth,height=4.2cm,keepaspectratio}{../evidencias/evidencia-e2-cpus1-01-psinfo-rep1.png}
-    \caption{\texttt{CPUS=1}: \texttt{psinfo} inicial y Rep 1.}
+    \subimgframe{../evidencias/evidencia-e2-cpus1-02-rep2-rep3.png}
+    \caption{\texttt{CPUS=1}: Repeticiones 2 y 3 (\texttt{23} y \texttt{23 ticks}).}
   \end{subfigure}\hfill
   \begin{subfigure}[t]{0.48\textwidth}
     \centering
-    \imgframe{width=\textwidth,height=4.2cm,keepaspectratio}{../evidencias/evidencia-e2-cpus1-02-rep2-rep3.png}
-    \caption{\texttt{CPUS=1}: Repeticiones 2 y 3.}
-  \end{subfigure}\\[6pt]
-  \begin{subfigure}[t]{0.48\textwidth}
-    \centering
-    \imgframe{width=\textwidth,height=4.2cm,keepaspectratio}{../evidencias/evidencia-e2-cpus3-01-psinfo-rep1.png}
-    \caption{\texttt{CPUS=3}: \texttt{psinfo} inicial y Rep 1.}
-  \end{subfigure}\hfill
-  \begin{subfigure}[t]{0.48\textwidth}
-    \centering
-    \imgframe{width=\textwidth,height=4.2cm,keepaspectratio}{../evidencias/evidencia-e2-cpus3-02-rep2-rep3.png}
-    \caption{\texttt{CPUS=3}: Repeticiones 2 y 3.}
+    \subimgframe{../evidencias/evidencia-e2-cpus3-02-rep2-rep3.png}
+    \caption{\texttt{CPUS=3}: Repeticiones 2 y 3 (\texttt{9} y \texttt{9 ticks}).}
   \end{subfigure}
-  \caption{Evidencias de Entregable 2: ejecuci\'on de \texttt{psinfo} y \texttt{cpuwork} en \texttt{CPUS=1} y \texttt{CPUS=3} (3 repeticiones).}
-  \label{fig:ev2}
+  \caption{Evidencias de Entregable 2 (Parte 2): segunda y tercera repetición de \texttt{cpuwork} en \texttt{CPUS=1} y \texttt{CPUS=3}.}
+  \label{fig:ev2_b}
 \end{figure}
 
 \begin{table}[H]
 \centering
-\caption{Detalle por repetici\'on de \texttt{cpuwork} en \texttt{CPUS=1} frente a \texttt{CPUS=3}.}
+\caption{Detalle por repetición de \texttt{cpuwork} en \texttt{CPUS=1} frente a \texttt{CPUS=3}.}
 \label{tab:e2_det}
-\small
-\begin{tabularx}{\textwidth}{L{1.4cm} C{0.9cm} C{1.4cm} Y C{1.3cm} C{1.9cm} C{0.8cm} R{1.0cm}}
+\footnotesize
+\begin{tabularx}{\textwidth}{L{1.4cm} C{1.0cm} C{1.5cm} Y C{1.4cm} C{1.9cm} C{0.8cm} R{1.0cm}}
 \toprule
-\theadrow \thcell{Config.} & \thcell{Rep.} & \thcell{PIDs} & \thcell{Estados en instant\'anea} & \thcell{\texttt{RUNNING}} & \thcell{Despachos hijos} & \thcell{\texttt{sh}} & \thcell{Ticks} \\
+\theadrow \thcell{Config.} & \thcell{Rep.} & \thcell{PIDs} & \thcell{Estados en instantánea} & \thcell{\texttt{RUNNING}} & \thcell{Despachos hijos} & \thcell{\texttt{sh}} & \thcell{Ticks} \\
 \midrule
 \texttt{CPUS=1} & Rep 1 & 5, 6, 7 & 1 \texttt{RUNNING}, 3 \texttt{RUNNABLE} & 1 & 2, 2, 2 (6) & 15 & \textbf{22} \\
-\rowcolor{rowLight}
+\rowcolor{unjbgBlueSoft}
 \texttt{CPUS=1} & Rep 2 & 9, 10, 11 & 1 \texttt{RUNNING}, 3 \texttt{RUNNABLE} & 1 & 2, 2, 2 (6) & 17 & \textbf{23} \\
 \texttt{CPUS=1} & Rep 3 & 13, 14, 15 & 1 \texttt{RUNNING}, 3 \texttt{RUNNABLE} & 1 & 2, 2, 2 (6) & 19 & \textbf{23} \\
-\rowcolor{rowLight}
+\rowcolor{unjbgBlueSoft}
 \texttt{CPUS=3} & Rep 1 & 5, 6, 7 & 3 \texttt{RUNNING}, 1 \texttt{RUNNABLE} & \textbf{3} & 6, 4, 5 (15) & 15 & \textbf{9} \\
 \texttt{CPUS=3} & Rep 2 & 9, 10, 11 & 3 \texttt{RUNNING}, 1 \texttt{RUNNABLE} & \textbf{3} & 6, 5, 4 (15) & 17 & \textbf{9} \\
-\rowcolor{rowLight}
+\rowcolor{unjbgBlueSoft}
 \texttt{CPUS=3} & Rep 3 & 13, 14, 15 & 3 \texttt{RUNNING}, 1 \texttt{RUNNABLE} & \textbf{3} & 6, 5, 5 (16) & 19 & \textbf{9} \\
 \bottomrule
 \end{tabularx}
@@ -719,35 +712,91 @@ Se ejecutaron tres repeticiones de \texttt{cpuwork} (3 hijos de $6\times 10^8$ i
 \centering
 \caption{Tabla comparativa consolidada (promedios) entre \texttt{CPUS=1} y \texttt{CPUS=3}.}
 \label{tab:e2_prom}
-\small
-\begin{tabularx}{\textwidth}{L{5.0cm} R{2.7cm} R{2.7cm} Y}
+\footnotesize
+\begin{tabularx}{\textwidth}{L{5.2cm} R{2.7cm} R{2.7cm} Y}
 \toprule
-\theadrow \thcell{M\'etrica Evaluada} & \thcell{\texttt{CPUS=1} (prom.)} & \thcell{\texttt{CPUS=3} (prom.)} & \thcell{Variaci\'on / Aceleraci\'on} \\
+\theadrow \thcell{Métrica Evaluada} & \thcell{\texttt{CPUS=1} (prom.)} & \thcell{\texttt{CPUS=3} (prom.)} & \thcell{Variación / Aceleración} \\
 \midrule
-Tiempo total de ejecuci\'on (\texttt{uptime()}) & \textbf{22.67 ticks} & \textbf{9.00 ticks} & \textbf{Speedup 2.52$\times$} ($-60.3\%$) \\
-\rowcolor{rowLight}
+Tiempo total de ejecución (\texttt{uptime()}) & \textbf{22.67 ticks} & \textbf{9.00 ticks} & \textbf{Speedup 2.52$\times$} ($-60.3\%$) \\
+\rowcolor{unjbgBlueSoft}
 Eficiencia paralela (\textit{Speedup} / 3) & 100.0\% (base) & \textbf{84.0\%} & Alta escalabilidad SMP \\
-Procesos \texttt{RUNNING} simult\'aneos & 1 & \textbf{3} & \textbf{3$\times$} paralelismo real \\
-\rowcolor{rowLight}
+Procesos \texttt{RUNNING} simultáneos & 1 & \textbf{3} & \textbf{3$\times$} paralelismo real \\
+\rowcolor{unjbgBlueSoft}
 Despachos por hijo en \texttt{pause(5)} & 2.00 & \textbf{5.11} & $+155.6\%$ turnos en 5 ticks \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{Entregable 3 -- Gesti\'on de Archivos y Entrada/Salida (\texttt{fileinfo} e \texttt{iotest})}
-Se validaron las 6 pruebas funcionales obligatorias de \texttt{fileinfo} (Figura~\ref{fig:ev3_file}) y las 3 repeticiones de \texttt{iotest} seguidas de \texttt{ls} (Figura~\ref{fig:ev3_io}), resumidas en las Tablas~\ref{tab:e3_file}, \ref{tab:e3_io_det} y \ref{tab:e3_io_prom}.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+  % Escala: 1 tick = 0.29 cm (25 ticks = 7.25 cm)
+  % Ejes y rejilla
+  \foreach \x in {0, 5, 10, 15, 20, 25} {
+    \draw[black!12] (\x*0.29, 0) -- (\x*0.29, 4.65);
+    \node[below, font=\scriptsize, color=unjbgGray] at (\x*0.29, -0.05) {\x};
+  }
+  \draw[thick, black!60] (0, 0) -- (7.6, 0);
+  \draw[thick, black!60] (0, 0) -- (0, 4.65);
+  \node[below=14pt, font=\scriptsize\bfseries] at (3.65, 0) {Tiempo de ejecución (\texttt{ticks} de \texttt{uptime()}, menor es mejor)};
+
+  % Grupo Promedio
+  \fill[chartAccent!85] (0, 3.95) rectangle (22.67*0.29, 4.35);
+  \node[right, font=\scriptsize\bfseries, color=chartAccent!90!black] at (22.67*0.29+0.12, 4.15) {22.67 ticks};
+  \fill[unjbgBlue!85] (0, 3.50) rectangle (9.00*0.29, 3.90);
+  \node[right, font=\scriptsize\bfseries, color=unjbgBlue] at (9.00*0.29+0.12, 3.70) {9.00 ticks (\textbf{2.52$\times$})};
+  \node[left, font=\footnotesize\bfseries] at (-0.15, 3.92) {Promedio};
+
+  % Grupo Rep 3
+  \fill[chartAccent!65] (0, 2.80) rectangle (23*0.29, 3.15);
+  \node[right, font=\scriptsize] at (23*0.29+0.12, 2.97) {23};
+  \fill[unjbgBlue!65] (0, 2.40) rectangle (9*0.29, 2.75);
+  \node[right, font=\scriptsize] at (9*0.29+0.12, 2.57) {9};
+  \node[left, font=\footnotesize] at (-0.15, 2.77) {Rep. 3};
+
+  % Grupo Rep 2
+  \fill[chartAccent!65] (0, 1.65) rectangle (23*0.29, 2.00);
+  \node[right, font=\scriptsize] at (23*0.29+0.12, 1.82) {23};
+  \fill[unjbgBlue!65] (0, 1.25) rectangle (9*0.29, 1.60);
+  \node[right, font=\scriptsize] at (9*0.29+0.12, 1.42) {9};
+  \node[left, font=\footnotesize] at (-0.15, 1.62) {Rep. 2};
+
+  % Grupo Rep 1
+  \fill[chartAccent!65] (0, 0.50) rectangle (22*0.29, 0.85);
+  \node[right, font=\scriptsize] at (22*0.29+0.12, 0.67) {22};
+  \fill[unjbgBlue!65] (0, 0.10) rectangle (9*0.29, 0.45);
+  \node[right, font=\scriptsize] at (9*0.29+0.12, 0.27) {9};
+  \node[left, font=\footnotesize] at (-0.15, 0.47) {Rep. 1};
+
+  % Leyenda (bien separada de las etiquetas)
+  \fill[chartAccent!85] (9.1, 3.85) rectangle (9.5, 4.15);
+  \node[right, font=\scriptsize] at (9.6, 4.00) {\texttt{CPUS=1} (uniprocesador)};
+  \fill[unjbgBlue!85] (9.1, 3.30) rectangle (9.5, 3.60);
+  \node[right, font=\scriptsize] at (9.6, 3.45) {\texttt{CPUS=3} (SMP 3 \textit{harts})};
+
+  % Cuadro resumen
+  \node[draw=unjbgBlue!50, fill=unjbgBlueSoft, rounded corners=3pt, align=left, font=\scriptsize, inner sep=6pt]
+    at (10.85, 1.85) {\textbf{Escalabilidad SMP}\\Speedup: \textbf{2.52$\times$}\\Reducción: \textbf{$-60.3\%$}\\Eficiencia: \textbf{84.0\%}};
+\end{tikzpicture}
+\caption{Comparativa gráfica del tiempo de ejecución de \texttt{cpuwork} en \texttt{CPUS=1} frente a \texttt{CPUS=3}.}
+\label{fig:chart_e2}
+\end{figure}
+
+\clearpage
+\section{Entregable 3 -- Gestión de Archivos y Entrada/Salida (\texttt{fileinfo} e \texttt{iotest})}
+Se validaron las 6 pruebas funcionales obligatorias de \texttt{fileinfo} (Figura~\ref{fig:ev3_file}) y las 3 repeticiones de \texttt{iotest} seguidas de \texttt{ls} (Figuras~\ref{fig:ev3_io_reps} y~\ref{fig:ev3_io_ls}), resumidas en las Tablas~\ref{tab:e3_file}, \ref{tab:e3_io_det} y \ref{tab:e3_io_prom} y en el gráfico comparativo de la Figura~\ref{fig:chart_e3}.
 
 \begin{figure}[H]
   \centering
   \begin{subfigure}[t]{0.48\textwidth}
     \centering
-    \imgframe{width=\textwidth,height=4.8cm,keepaspectratio}{../evidencias/evidencia-e3-01-fileinfo-crear-anexar.png}
-    \caption{Creaci\'on (\texttt{19 B}) y anexado con \texttt{>>} (\texttt{29 B}).}
+    \subimgframe{../evidencias/evidencia-e3-01-fileinfo-crear-anexar.png}
+    \caption{Creación (\texttt{19 B}) y anexado con \texttt{>>} (\texttt{29 B}).}
   \end{subfigure}\hfill
   \begin{subfigure}[t]{0.48\textwidth}
     \centering
-    \imgframe{width=\textwidth,height=4.8cm,keepaspectratio}{../evidencias/evidencia-e3-02-fileinfo-enlaces-error.png}
-    \caption{Enlaces f\'isicos (\texttt{ln}/\texttt{rm}: \texttt{2} $\rightarrow$ \texttt{1}) y error limpio.}
+    \subimgframe{../evidencias/evidencia-e3-02-fileinfo-enlaces-error.png}
+    \caption{Enlaces físicos (\texttt{ln}/\texttt{rm}: \texttt{2} $\rightarrow$ \texttt{1}) y error limpio.}
   \end{subfigure}
   \caption{Evidencias de Entregable 3 (\texttt{fileinfo}): ciclo completo de metadatos, inodo compartido \texttt{25} y manejo de errores.}
   \label{fig:ev3_file}
@@ -755,37 +804,35 @@ Se validaron las 6 pruebas funcionales obligatorias de \texttt{fileinfo} (Figura
 
 \begin{figure}[H]
   \centering
-  \begin{subfigure}[t]{0.48\textwidth}
-    \centering
-    \imgframe{width=\textwidth,height=4.8cm,keepaspectratio}{../evidencias/evidencia-e3-03-iotest-3reps.png}
-    \caption{Tres repeticiones consecutivas de \texttt{iotest}.}
-  \end{subfigure}\hfill
-  \begin{subfigure}[t]{0.48\textwidth}
-    \centering
-    \imgframe{width=\textwidth,height=4.8cm,keepaspectratio}{../evidencias/evidencia-e3-04-iotest-ls.png}
-    \caption{Verificaci\'on posterior con \texttt{ls} (sin \texttt{iotest.tmp}).}
-  \end{subfigure}
-  \caption{Evidencias de Entregable 3 (\texttt{iotest}): benchmark de b\'uferes \texttt{1 B}, \texttt{128 B} y \texttt{1024 B} en \texttt{CPUS=3}.}
-  \label{fig:ev3_io}
+  \imgframe{width=0.78\textwidth}{../evidencias/evidencia-e3-03-iotest-3reps.png}
+  \caption{Evidencia de Entregable 3 (\texttt{iotest}): tres repeticiones consecutivas con búferes de \texttt{1 B}, \texttt{128 B} y \texttt{1024 B} en \texttt{CPUS=3}.}
+  \label{fig:ev3_io_reps}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \imgframe{width=0.52\textwidth}{../evidencias/evidencia-e3-04-iotest-ls.png}
+  \caption{Verificación posterior con \texttt{ls} confirmando la eliminación limpia del archivo temporal \texttt{iotest.tmp}.}
+  \label{fig:ev3_io_ls}
 \end{figure}
 
 \begin{table}[H]
 \centering
-\caption{Verificaci\'on de las 6 pruebas funcionales obligatorias de \texttt{fileinfo}.}
+\caption{Verificación de las 6 pruebas funcionales obligatorias de \texttt{fileinfo}.}
 \label{tab:e3_file}
-\small
-\begin{tabularx}{\textwidth}{C{0.6cm} L{4.9cm} Y C{1.3cm}}
+\footnotesize
+\begin{tabularx}{\textwidth}{C{0.6cm} L{5.0cm} Y C{1.3cm}}
 \toprule
-\theadrow \thcell{\#} & \thcell{Operaci\'on ejecutada} & \thcell{Resultado observado en QEMU} & \thcell{Estado} \\
+\theadrow \thcell{\#} & \thcell{Operación ejecutada} & \thcell{Resultado observado en QEMU} & \thcell{Estado} \\
 \midrule
 1 & \texttt{echo Sistemas Operativo > datos.txt} + \texttt{fileinfo datos.txt} & \texttt{Archivo regular}, \texttt{Inodo 25}, \texttt{Tamano 19 bytes}, \texttt{Enlaces 1}, \texttt{Bloques 1 (estimado)} & \textcolor{badgeOk}{\textbf{PASS}} \\
-\rowcolor{rowLight}
+\rowcolor{unjbgBlueSoft}
 2 & \texttt{echo Unidad II >> datos.txt} + \texttt{fileinfo datos.txt} & \texttt{Inodo 25}, \texttt{Tamano 29 bytes} ($+10$ B con \texttt{>>}), \texttt{Enlaces 1} & \textcolor{badgeOk}{\textbf{PASS}} \\
-3 & \texttt{ln datos.txt copia.txt} & Enlace f\'isico creado hacia el mismo inodo \texttt{25} & \textcolor{badgeOk}{\textbf{PASS}} \\
-\rowcolor{rowLight}
+3 & \texttt{ln datos.txt copia.txt} & Enlace físico creado hacia el mismo inodo \texttt{25} & \textcolor{badgeOk}{\textbf{PASS}} \\
+\rowcolor{unjbgBlueSoft}
 4 & \texttt{fileinfo datos.txt} y \texttt{fileinfo copia.txt} & Ambos reportan \texttt{Inodo 25}, \texttt{29 bytes} y \texttt{Enlaces 2} & \textcolor{badgeOk}{\textbf{PASS}} \\
 5 & \texttt{rm copia.txt} + \texttt{fileinfo datos.txt} & Preserva archivo (\texttt{Inodo 25}, \texttt{29 bytes}) y reduce \texttt{Enlaces 1} & \textcolor{badgeOk}{\textbf{PASS}} \\
-\rowcolor{rowLight}
+\rowcolor{unjbgBlueSoft}
 6 & \texttt{fileinfo inexistente.txt} & Imprime error limpio en \texttt{stderr} (\texttt{exit(1)}), sin \texttt{panic} & \textcolor{badgeOk}{\textbf{PASS}} \\
 \bottomrule
 \end{tabularx}
@@ -793,15 +840,15 @@ Se validaron las 6 pruebas funcionales obligatorias de \texttt{fileinfo} (Figura
 
 \begin{table}[H]
 \centering
-\caption{Resultados por repetici\'on de \texttt{iotest} en \texttt{make qemu CPUS=3} (carga = \texttt{1024 bytes} por fase).}
+\caption{Resultados por repetición de \texttt{iotest} en \texttt{make qemu CPUS=3} (carga = \texttt{1024 bytes} por fase).}
 \label{tab:e3_io_det}
-\small
-\begin{tabularx}{\textwidth}{R{1.4cm} C{2.0cm} R{1.4cm} R{1.6cm} Y R{1.5cm} R{1.9cm}}
+\footnotesize
+\begin{tabularx}{\textwidth}{R{1.4cm} C{2.1cm} R{1.4cm} R{1.6cm} Y R{1.5cm} R{2.0cm}}
 \toprule
-\theadrow \thcell{B\'ufer} & \thcell{Rep.} & \thcell{Bytes} & \thcell{\texttt{write()}} & \thcell{Ticks Esc.} & \thcell{\texttt{read()}} & \thcell{Ticks Lect.} \\
+\theadrow \thcell{Búfer} & \thcell{Rep.} & \thcell{Bytes} & \thcell{\texttt{write()}} & \thcell{Ticks Esc.} & \thcell{\texttt{read()}} & \thcell{Ticks Lect.} \\
 \midrule
 1 B & Rep 1 / 2 / 3 & 1024 & 1024 & 140 / 140 / 141 & 1024 & 1 / 1 / 0 \\
-\rowcolor{rowLight}
+\rowcolor{unjbgBlueSoft}
 128 B & Rep 1 / 2 / 3 & 1024 & 8 & 2 / 2 / 2 & 8 & 0 / 0 / 0 \\
 1024 B & Rep 1 / 2 / 3 & 1024 & 1 & 1 / 0 / 0 & 1 & 0 / 0 / 0 \\
 \bottomrule
@@ -812,33 +859,65 @@ Se validaron las 6 pruebas funcionales obligatorias de \texttt{fileinfo} (Figura
 \centering
 \caption{Tabla comparativa consolidada de E/S (promedios de 3 repeticiones).}
 \label{tab:e3_io_prom}
-\small
+\footnotesize
 \begin{tabularx}{\textwidth}{R{1.4cm} R{1.5cm} R{1.4cm} L{2.7cm} R{2.2cm} R{1.9cm} Y}
 \toprule
-\theadrow \thcell{B\'ufer} & \thcell{\texttt{write()}} & \thcell{\texttt{read()}} & \thcell{Reducci\'on Syscalls} & \thcell{Prom. Esc.} & \thcell{Prom. Lect.} & \thcell{Aceleraci\'on} \\
+\theadrow \thcell{Búfer} & \thcell{\texttt{write()}} & \thcell{\texttt{read()}} & \thcell{Reducción Syscalls} & \thcell{Prom. Esc.} & \thcell{Prom. Lect.} & \thcell{Aceleración} \\
 \midrule
 \textbf{1 B} & 1024 & 1024 & 1$\times$ (base) & \textbf{140.33 ticks} & \textbf{0.67 ticks} & Base (100\%) \\
-\rowcolor{rowLight}
+\rowcolor{unjbgBlueSoft}
 \textbf{128 B} & 8 & 8 & \textbf{128$\times$ menos} & \textbf{2.00 ticks} & \textbf{0.00 ticks} & \textbf{70.2$\times$} ($-98.6\%$) \\
 \textbf{1024 B} & 1 & 1 & \textbf{1024$\times$ menos} & \textbf{0.33 ticks} & \textbf{0.00 ticks} & \textbf{$\sim$421$\times$} ($-99.8\%$) \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{Entregable 4A -- Validaci\'on Negativa de Seguridad (\texttt{sectest})}
-Se someti\'o el n\'ucleo a las 15 pruebas negativas y de integridad post-ataque de \texttt{sectest} en \texttt{CPUS=1} y \texttt{CPUS=3} (Figura~\ref{fig:ev4}), obteniendo \textbf{\texttt{15/15 PASS}} con \textbf{0 errores y 0 \textit{panics}} (Tabla~\ref{tab:e4_sec}).
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+  % Escala: 150 ticks = 9.0 cm => 1 tick = 0.06 cm
+  \foreach \x in {0, 30, 60, 90, 120, 150} {
+    \draw[black!12] (\x*0.06, 0) -- (\x*0.06, 3.0);
+    \node[below, font=\scriptsize, color=unjbgGray] at (\x*0.06, -0.05) {\x};
+  }
+  \draw[thick, black!60] (0, 0) -- (9.3, 0);
+  \draw[thick, black!60] (0, 0) -- (0, 3.0);
+  \node[below=14pt, font=\scriptsize\bfseries] at (4.5, 0) {Tiempo promedio de escritura de 1024 bytes (\texttt{ticks}, menor es mejor)};
+
+  % 1 B: 140.33 ticks -> 8.42 cm
+  \fill[chartAccent!85] (0, 2.20) rectangle (8.42, 2.75);
+  \node[left, font=\footnotesize\bfseries] at (-0.15, 2.47) {Búfer 1 B};
+  \node[right, font=\scriptsize\bfseries, color=chartAccent!90!black] at (8.52, 2.47) {140.33 ticks (1024 syscalls)};
+
+  % 128 B: 2.00 ticks -> min visible 0.16 cm
+  \fill[unjbgBlueMid!85] (0, 1.25) rectangle (0.18, 1.80);
+  \node[left, font=\footnotesize\bfseries] at (-0.15, 1.52) {Búfer 128 B};
+  \node[right, font=\scriptsize\bfseries, color=unjbgBlueMid] at (0.30, 1.52) {2.00 ticks (8 syscalls -- \textbf{70.2$\times$ más rápido}, $-98.6\%$)};
+
+  % 1024 B: 0.33 ticks -> min visible 0.08 cm
+  \fill[badgeOk!85] (0, 0.30) rectangle (0.09, 0.85);
+  \node[left, font=\footnotesize\bfseries] at (-0.15, 0.57) {Búfer 1024 B};
+  \node[right, font=\scriptsize\bfseries, color=badgeOk] at (0.22, 0.57) {0.33 ticks (1 syscall -- \textbf{$\sim$421$\times$ más rápido}, $-99.8\%$)};
+\end{tikzpicture}
+\caption{Impacto del tamaño de búfer de usuario sobre el tiempo de escritura en \texttt{iotest} (\texttt{CPUS=3}).}
+\label{fig:chart_e3}
+\end{figure}
+
+\clearpage
+\section{Entregable 4A -- Validación Negativa de Seguridad (\texttt{sectest})}
+Se sometió el núcleo a las 15 pruebas negativas y de integridad post-ataque de \texttt{sectest} en \texttt{CPUS=1} y \texttt{CPUS=3} (Figura~\ref{fig:ev4}), obteniendo \textbf{\texttt{15/15 PASS}} con \textbf{0 errores y 0 \textit{panics}} (Tabla~\ref{tab:e4_sec}).
 
 \begin{figure}[H]
   \centering
-  \begin{subfigure}[t]{0.48\textwidth}
+  \begin{subfigure}[t]{0.96\textwidth}
     \centering
-    \imgframe{width=\textwidth,height=4.8cm,keepaspectratio}{../evidencias/evidencia-e4-sectest-cpus1.jpg}
-    \caption{\texttt{sectest} en \texttt{CPUS=1}: \texttt{15/15 PASS}.}
-  \end{subfigure}\hfill
-  \begin{subfigure}[t]{0.48\textwidth}
+    \subimgframe{../evidencias/evidencia-e4-sectest-cpus1.jpg}
+    \caption{\texttt{sectest} en \texttt{CPUS=1}: \texttt{15/15 PASS} (0 errores, 0 \textit{panics}).}
+  \end{subfigure}\\[10pt]
+  \begin{subfigure}[t]{0.96\textwidth}
     \centering
-    \imgframe{width=\textwidth,height=4.8cm,keepaspectratio}{../evidencias/evidencia-e4-sectest-cpus3.jpg}
-    \caption{\texttt{sectest} en \texttt{CPUS=3}: \texttt{15/15 PASS}.}
+    \subimgframe{../evidencias/evidencia-e4-sectest-cpus3.jpg}
+    \caption{\texttt{sectest} en \texttt{CPUS=3}: \texttt{15/15 PASS} (integridad SMP verificada).}
   \end{subfigure}
   \caption{Evidencias de Entregable 4A: pruebas negativas de seguridad sobre \texttt{meminfo()} y \texttt{psinfo()}.}
   \label{fig:ev4}
@@ -846,139 +925,166 @@ Se someti\'o el n\'ucleo a las 15 pruebas negativas y de integridad post-ataque 
 
 \begin{table}[H]
 \centering
-\caption{Resumen de la bater\'ia de 15 pruebas negativas ejecutadas por \texttt{user/sectest.c}.}
+\caption{Resumen de la batería de 15 pruebas negativas ejecutadas por \texttt{user/sectest.c}.}
 \label{tab:e4_sec}
-\small
-\begin{tabularx}{\textwidth}{C{0.9cm} Y L{3.5cm} C{1.7cm} C{1.7cm}}
+\footnotesize
+\begin{tabularx}{\textwidth}{C{1.0cm} Y L{3.6cm} C{1.8cm} C{1.8cm}}
 \toprule
 \theadrow \thcell{ID} & \thcell{Caso de prueba negativa} & \thcell{Comportamiento esperado} & \thcell{\texttt{CPUS=1}} & \thcell{\texttt{CPUS=3}} \\
 \midrule
 01--05 & \texttt{meminfo}: \texttt{0}, \texttt{0xffff...}, \texttt{0x80000000}, \texttt{main} (RO), \texttt{sbrk(0)-4} & Retorno \texttt{-1}, sin \texttt{panic} & \textcolor{badgeOk}{\textbf{PASS (5/5)}} & \textcolor{badgeOk}{\textbf{PASS (5/5)}} \\
-\rowcolor{rowLight}
+\rowcolor{unjbgBlueSoft}
 06--12 & \texttt{psinfo}: \texttt{0}, \texttt{0xdeadbeef0000}, \texttt{0xffff...f0}, \texttt{main}, \texttt{0}, \texttt{-5}, \texttt{sbrk(0)-4} & Retorno \texttt{-1}, locks liberados & \textcolor{badgeOk}{\textbf{PASS (7/7)}} & \textcolor{badgeOk}{\textbf{PASS (7/7)}} \\
 13 & \texttt{psinfo(\&guard.one, 1)} con canario \texttt{0xdeadbeefcafebabe} & Retorno \texttt{1}, canario intacto & \textcolor{badgeOk}{\textbf{PASS}} & \textcolor{badgeOk}{\textbf{PASS}} \\
-\rowcolor{rowLight}
-14--15 & Salud post-ataque: \texttt{meminfo(\&ok)} y \texttt{psinfo(buf, NPROC)} & \texttt{0} y $\ge 3$ procesos v\'alidos & \textcolor{badgeOk}{\textbf{PASS (2/2)}} & \textcolor{badgeOk}{\textbf{PASS (2/2)}} \\
+\rowcolor{unjbgBlueSoft}
+14--15 & Salud post-ataque: \texttt{meminfo(\&ok)} y \texttt{psinfo(buf, NPROC)} & \texttt{0} y $\ge 3$ procesos válidos & \textcolor{badgeOk}{\textbf{PASS (2/2)}} & \textcolor{badgeOk}{\textbf{PASS (2/2)}} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{Compuerta de Integraci\'on (Gate M4) y Extensi\'on Opcional \texttt{syscount} (M6)}
-Con todos los entregables fusionados en \texttt{main}, se ejecut\'o la compuerta final de integraci\'on (\texttt{TSK-04.3}) y posteriormente la extensi\'on opcional \texttt{syscount} (\texttt{TSK-06.1}), mostradas en la Figura~\ref{fig:ev_gate}. Tanto la suite progresiva \texttt{scripts/test-u02.py --cpus 1,3} (\textbf{\texttt{16/16 PASS}}), como la suite oficial \texttt{./test-xv6.py usertests} completa (\texttt{ALL TESTS PASSED} en 3\,m\,20\,s) y \texttt{./test-xv6.py crash} (\texttt{3/3 OK}) superaron la validaci\'on local y el workflow CI de GitHub Actions (\href{https://github.com/aron-quito/xv6-riscv-unjbg/actions/runs/49732426215}{Run \#49732426215}, 4/4 jobs en verde).
+\clearpage
+\section{Compuerta de Integración (Gate M4) y Extensión Opcional \texttt{syscount} (M6)}
+Con todos los entregables fusionados en \texttt{main}, se ejecutó la compuerta final de integración (\texttt{TSK-04.3}) y posteriormente la extensión opcional \texttt{syscount} (\texttt{TSK-06.1}), mostradas en las Figuras~\ref{fig:ev_gate_m4_a}, \ref{fig:ev_gate_m4_b} y~\ref{fig:ev_m6}. Tanto la suite progresiva \texttt{scripts/test-u02.py -\/-cpus 1,3} (\textbf{\texttt{16/16 PASS}}), como la suite oficial \texttt{./test-xv6.py usertests} completa (\texttt{ALL TESTS PASSED} en 3\,m\,20\,s) y \texttt{./test-xv6.py crash} (\texttt{3/3 OK}) superaron la validación local y el workflow CI de GitHub Actions (\href{https://github.com/aron-quito/xv6-riscv-unjbg/actions/runs/49732426215}{Run \#49732426215}, 4/4 jobs en verde).
 
 \begin{figure}[H]
   \centering
-  \begin{subfigure}[t]{0.52\textwidth}
+  \begin{subfigure}[t]{0.42\textwidth}
     \centering
-    \imgframe{width=\textwidth,height=4.8cm,keepaspectratio}{../evidencias/evidencia-gate-m4-suite.png}
-    \caption{Gate M4: \texttt{16/16 PASS}, \texttt{usertests} y \texttt{crash}.}
+    \subimgframe{../evidencias/evidencia-gate-m4-real-01-u02-suite.png}
+    \caption{Suite integrada \texttt{test-u02.py} (\texttt{16/16 PASS} en \texttt{CPUS=1} y \texttt{CPUS=3}).}
   \end{subfigure}\hfill
-  \begin{subfigure}[t]{0.45\textwidth}
+  \begin{subfigure}[t]{0.55\textwidth}
     \centering
-    \imgframe{width=\textwidth,height=4.8cm,keepaspectratio}{../evidencias/evidencia-m6-syscount.png}
-    \caption{Extensi\'on M6: \texttt{syscount} y \texttt{syscount -t} (\texttt{5/5 PASS}).}
+    \subimgframe{../evidencias/evidencia-gate-m4-real-02-usertests.png}
+    \caption{Regresión oficial \texttt{./test-xv6.py -q usertests} (\texttt{ALL TESTS PASSED}).}
   \end{subfigure}
-  \caption{Evidencias de Gate M4 (integraci\'on y no regresi\'on) y extensi\'on opcional M6 (\texttt{syscount}).}
-  \label{fig:ev_gate}
+  \caption{Evidencias reales de Gate M4 (Parte 1): suite progresiva U02 y pruebas oficiales \texttt{usertests}.}
+  \label{fig:ev_gate_m4_a}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \imgframe{width=0.94\textwidth}{../evidencias/evidencia-gate-m4-real-03-crash.jpg}
+  \caption{Evidencia real de Gate M4 (Parte 2): recuperación ante fallos del sistema de archivos (\texttt{./test-xv6.py crash}, \texttt{3/3 OK}).}
+  \label{fig:ev_gate_m4_b}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \imgframe{width=0.84\textwidth}{../evidencias/evidencia-m6-real-syscount.png}
+  \caption{Evidencia real de Extensión Opcional M6: ejecución de \texttt{syscount} y autoprueba \texttt{syscount -t} (\texttt{5/5 PASS}).}
+  \label{fig:ev_m6}
 \end{figure}
 
 % ============================================================================
-% 8. ANALISIS Y DISCUSION DE LOS RESULTADOS
+% CAPITULO 5: ANALISIS Y DISCUSION DE LOS RESULTADOS
 % ============================================================================
-\clearpage
-\section{An\'alisis y Discusi\'on de los Resultados}
+\chapter{Análisis y Discusión de los Resultados}
 
-\subsection{An\'alisis de Gesti\'on de Memoria (Entregable 1)}
+\section{Análisis de Gestión de Memoria (Entregable 1)}
 \begin{enumerate}
-  \item \textbf{P\'agina frente a marco de p\'agina:} Una \textit{p\'agina} es la unidad l\'ogica de \texttt{PGSIZE = 4096} bytes del espacio de direcciones virtuales privado de cada proceso (\texttt{[0, p->sz)}), mientras que un \textit{marco de p\'agina} es el bloque f\'isico real de \texttt{4096} bytes en RAM entre \texttt{end} y \texttt{PHYSTOP} (\texttt{kernel/memlayout.h}). La MMU Sv39 traduce n\'umeros de p\'agina virtual (VPN) a n\'umeros de marco f\'isico (PPN) mediante tablas de 3 niveles (L2 $\rightarrow$ L1 $\rightarrow$ L0) en \texttt{kernel/vm.c}.
-  \item \textbf{Administraci\'on f\'isica en \texttt{xv6}:} En \texttt{kernel/kalloc.c}, \texttt{kinit()} recorre la RAM disponible con \texttt{freerange()} llamando a \texttt{kfree()}. En lugar de un mapa de bits externo, \texttt{xv6} incrusta \texttt{struct run \{ struct run *next; \}} dentro de los primeros 8 bytes de cada marco libre, conformando la pila LIFO \texttt{kmem.freelist} con complejidad $O(1)$ y cero sobrecosto adicional, protegida por \texttt{kmem.lock} y rellenada con patrones \texttt{1} (al liberar) y \texttt{5} (al asignar) para detectar fallos de uso tras liberaci\'on.
-  \item \textbf{Por qu\'e \texttt{p->sz} difiere de la memoria f\'isica asignada:} (a) Las tablas de p\'aginas Sv39 consumen marcos adicionales, demostrado emp\'iricamente en \texttt{memtest 512} donde 512 p\'aginas virtuales consumieron \textbf{513 marcos} (+1 tabla L0 al cruzar 2 MiB); (b) todo proceso posee p\'aginas de sistema fuera de \texttt{p->sz} (\texttt{TRAPFRAME}, \texttt{KSTACK} y \texttt{TRAMPOLINE}); (c) \texttt{sbrklazy()} (\texttt{SBRK\_LAZY}) incrementa \texttt{p->sz} sin asignar marcos hasta que ocurre un fallo en \texttt{vmfault()}; y (d) \texttt{free()} en \texttt{user/umalloc.c} retiene bloques en espacio de usuario sin invocar \texttt{sbrk(-n)}.
-  \item \textbf{Ausencia de \textit{swapping}:} \texttt{xv6} no implementa intercambio de p\'aginas ni algoritmos de reemplazo (como \textit{Clock} o MGLRU en Linux). El disco \texttt{fs.img} sirve solo al sistema de archivos; si \texttt{kmem.freelist} se agota, \texttt{kalloc()} retorna \texttt{0} y la asignaci\'on falla sin respaldo secundario.
+  \item \textbf{Página frente a marco de página:} Una \textit{página} es la unidad lógica de \texttt{PGSIZE = 4096} bytes del espacio de direcciones virtuales privado de cada proceso (\texttt{[0, p->sz)}), mientras que un \textit{marco de página} es el bloque físico real de \texttt{4096} bytes en RAM entre \texttt{end} y \texttt{PHYSTOP} (\texttt{kernel/memlayout.h}). La MMU Sv39 traduce números de página virtual (VPN) a números de marco físico (PPN) mediante tablas de 3 niveles (L2 $\rightarrow$ L1 $\rightarrow$ L0) en \texttt{kernel/vm.c}.
+  \item \textbf{Administración física en \texttt{xv6}:} En \texttt{kernel/kalloc.c}, \texttt{kinit()} recorre la RAM disponible con \texttt{freerange()} llamando a \texttt{kfree()}. En lugar de un mapa de bits externo, \texttt{xv6} incrusta \texttt{struct run \{ struct run *next; \}} dentro de los primeros 8 bytes de cada marco libre, conformando la pila LIFO \texttt{kmem.freelist} con complejidad $O(1)$ y cero sobrecosto adicional, protegida por \texttt{kmem.lock} y rellenada con patrones \texttt{1} (al liberar) y \texttt{5} (al asignar) para detectar fallos de uso tras liberación.
+  \item \textbf{Por qué \texttt{p->sz} difiere de la memoria física asignada:} (a) Las tablas de páginas Sv39 consumen marcos adicionales, demostrado empíricamente en \texttt{memtest 512} donde 512 páginas virtuales consumieron \textbf{513 marcos} (+1 tabla L0 al cruzar 2 MiB); (b) todo proceso posee páginas de sistema fuera de \texttt{p->sz} (\texttt{TRAPFRAME}, \texttt{KSTACK} y \texttt{TRAMPOLINE}); (c) \texttt{sbrklazy()} (\texttt{SBRK\_LAZY}) incrementa \texttt{p->sz} sin asignar marcos hasta que ocurre un fallo en \texttt{vmfault()}; y (d) \texttt{free()} en \texttt{user/umalloc.c} retiene bloques en espacio de usuario sin invocar \texttt{sbrk(-n)}.
+  \item \textbf{Ausencia de \textit{swapping}:} \texttt{xv6} no implementa intercambio de páginas ni algoritmos de reemplazo (como \textit{Clock} o MGLRU en Linux). El disco \texttt{fs.img} sirve solo al sistema de archivos; si \texttt{kmem.freelist} se agota, \texttt{kalloc()} retorna \texttt{0} y la asignación falla sin respaldo secundario.
 \end{enumerate}
 
-\subsection{An\'alisis de Planificaci\'on de Procesos (Entregable 2)}
+\section{Análisis de Planificación de Procesos (Entregable 2)}
 \begin{enumerate}
-  \item \textbf{Pol\'itica Round Robin en \texttt{xv6}:} En \texttt{kernel/proc.c}, cada CPU ejecuta \texttt{scheduler()} barriendo circularmente el arreglo est\'atico \texttt{proc[NPROC]} ($NPROC = 64$) y despachando al primer proceso \texttt{RUNNABLE}. El temporizador RISC-V (\texttt{clockintr()} en \texttt{kernel/trap.c}, cada $\sim 10^6$ ciclos) dispara la apropiaci\'on llamando a \texttt{yield()}, devolviendo el proceso a \texttt{RUNNABLE}. A diferencia de un Round Robin con cola FIFO expl\'icita, \texttt{xv6} realiza b\'usqueda lineal $O(\text{NPROC})$ sin prioridades.
-  \item \textbf{Estados \texttt{RUNNABLE}, \texttt{RUNNING} y \texttt{SLEEPING}:} \texttt{RUNNING} indica ejecuci\'on activa sobre un \textit{hart} (\texttt{c->proc == p}); \texttt{RUNNABLE} indica disponibilidad en espera de turno; \texttt{SLEEPING} representa bloqueo en un canal \texttt{p->chan != 0} (como \texttt{init} en \texttt{wait()} o \texttt{sh} esperando a \texttt{cpuwork}), quedando excluido del planificador hasta que \texttt{wakeup(chan)} lo reactive.
-  \item \textbf{Comparativa \texttt{CPUS=1} vs. \texttt{CPUS=3}:} En \texttt{CPUS=1} el invariante $\text{RUNNING} \le 1$ serializa los 3 hijos en \texttt{22.67} ticks promedio (\texttt{2, 2, 2} despachos por hijo). En \texttt{CPUS=3}, los 3 \textit{harts} ejecutan simult\'aneamente a los 3 hijos (\textbf{3 \texttt{RUNNING}} a la vez), bajando a \textbf{9.00 ticks} (\textbf{2.52$\times$} de aceleraci\'on, 84\% de eficiencia). La diferencia frente al ideal 3.00$\times$ obedece a la fracci\'on secuencial (\texttt{fork}, \texttt{psinfo}, impresi\'on UART), cuantizaci\'on de 1 tick y contenci\'on en \texttt{spinlocks}.
-  \item \textbf{Diferencia frente a planificaci\'on en tiempo real (RTOS):} Algoritmos como \textbf{RMS} (\textit{Rate Monotonic}) y \textbf{EDF} (\textit{Earliest Deadline First}) optimizan el cumplimiento de plazos (\textit{deadlines}), ofrecen latencia acotada $O(1)$ e incorporan herencia/techo de prioridad para evitar inversi\'on de prioridades; \texttt{xv6} carece de prioridades, plazos y cotas WCET.
+  \item \textbf{Política Round Robin en \texttt{xv6}:} En \texttt{kernel/proc.c}, cada CPU ejecuta \texttt{scheduler()} barriendo circularmente el arreglo estático \texttt{proc[NPROC]} ($NPROC = 64$) y despachando al primer proceso \texttt{RUNNABLE}. El temporizador RISC-V (\texttt{clockintr()} en \texttt{kernel/trap.c}, cada $\sim 10^6$ ciclos) dispara la apropiación llamando a \texttt{yield()}, devolviendo el proceso a \texttt{RUNNABLE}. A diferencia de un Round Robin con cola FIFO explícita, \texttt{xv6} realiza búsqueda lineal $O(\text{NPROC})$ sin prioridades.
+  \item \textbf{Estados \texttt{RUNNABLE}, \texttt{RUNNING} y \texttt{SLEEPING}:} \texttt{RUNNING} indica ejecución activa sobre un \textit{hart} (\texttt{c->proc == p}); \texttt{RUNNABLE} indica disponibilidad en espera de turno; \texttt{SLEEPING} representa bloqueo en un canal \texttt{p->chan != 0} (como \texttt{init} en \texttt{wait()} o \texttt{sh} esperando a \texttt{cpuwork}), quedando excluido del planificador hasta que \texttt{wakeup(chan)} lo reactive.
+  \item \textbf{Comparativa \texttt{CPUS=1} vs. \texttt{CPUS=3}:} En \texttt{CPUS=1} el invariante $\text{RUNNING} \le 1$ serializa los 3 hijos en \texttt{22.67} ticks promedio (\texttt{2, 2, 2} despachos por hijo). En \texttt{CPUS=3}, los 3 \textit{harts} ejecutan simultáneamente a los 3 hijos (\textbf{3 \texttt{RUNNING}} a la vez), bajando a \textbf{9.00 ticks} (\textbf{2.52$\times$} de aceleración, 84\% de eficiencia). La diferencia frente al ideal 3.00$\times$ obedece a la fracción secuencial (\texttt{fork}, \texttt{psinfo}, impresión UART), cuantización de 1 tick y contención en \texttt{spinlocks}.
+  \item \textbf{Diferencia frente a planificación en tiempo real (RTOS):} Algoritmos como \textbf{RMS} (\textit{Rate Monotonic}) y \textbf{EDF} (\textit{Earliest Deadline First}) optimizan el cumplimiento de plazos (\textit{deadlines}), ofrecen latencia acotada $O(1)$ e incorporan herencia/techo de prioridad para evitar inversión de prioridades; \texttt{xv6} carece de prioridades, plazos y cotas WCET.
 \end{enumerate}
 
-\subsection{An\'alisis de Archivos, Cach\'e de Bloques y E/S (Entregable 3)}
+\section{Análisis de Archivos, Caché de Bloques y E/S (Entregable 3)}
 \begin{enumerate}
-  \item \textbf{Inodos (\texttt{struct dinode} y \texttt{struct inode}):} Un inodo almacena metadatos e \'indices de datos (\texttt{type}, \texttt{major}, \texttt{minor}, \texttt{nlink}, \texttt{size} y \texttt{addrs[13]} con \texttt{12} bloques directos m\'as \texttt{1} bloque indirecto simple de \texttt{256} entradas, m\'aximo \texttt{268 KiB} en \texttt{kernel/fs.h}). En memoria (\texttt{kernel/file.h}), \texttt{struct inode} agrega \texttt{dev}, \texttt{inum}, \texttt{ref}, \texttt{sleeplock} y \texttt{valid}. El nombre del archivo no reside en el inodo, sino en \texttt{struct dirent} (\texttt{inum} + \texttt{name[14]}).
-  \item \textbf{Relaci\'on archivo--enlaces--bloques:} Como ilustra la Figura~\ref{fig:inodos}, un enlace f\'isico (\texttt{ln datos.txt copia.txt}) crea una segunda entrada \texttt{dirent} hacia el mismo inodo \texttt{25} incrementando \texttt{nlink} (\texttt{1} $\rightarrow$ \texttt{2}); al borrar con \texttt{rm copia.txt}, \texttt{nlink} vuelve a \texttt{1} sin perder datos (el inodo y sus bloques solo se liberan cuando \texttt{nlink == 0} y \texttt{ref == 0}). La unidad m\'inima de asignaci\'on en disco es \texttt{BSIZE = 1024} bytes.
-  \item \textbf{Comparaci\'on de b\'uferes \texttt{1 B}, \texttt{128 B} y \texttt{1024 B}:} El costo de \texttt{140.33} ticks en \texttt{1 B} frente a \texttt{2.00} ticks (\texttt{128 B}) y \texttt{0.33} ticks (\texttt{1024 B}) se explica doblemente: (i) reducir de \texttt{1024} a \texttt{8} y \texttt{1} syscalls elimina transiciones \texttt{ecall}; y (ii) en \texttt{kernel/file.c}, cada \texttt{write()} abre y cierra una transacci\'on \texttt{begin\_op()/end\_op()} que ejecuta un \texttt{commit()} completo del log (\texttt{kernel/log.c}). En lectura, los bloques permanecen calientes en RAM dentro de \texttt{bcache}, logrando \texttt{0.00} ticks en \texttt{128 B} y \texttt{1024 B}.
-  \item \textbf{B\'ufer de usuario vs. cach\'e de bloques del SO:} El b\'ufer de usuario (\texttt{wbuf}/\texttt{rbuf}) es privado del proceso y agrupa bytes para disminuir llamadas al sistema; la cach\'e de bloques (\texttt{bcache} en \texttt{kernel/bio.c}) reside en memoria del n\'ucleo (\texttt{NBUF = 30} bloques de \texttt{1024 B}), es compartida por todo el sistema bajo \texttt{bcache.lock} y \texttt{sleeplock}, y reduce accesos f\'isicos al disco.
-  \item \textbf{Pol\'itica LRU en \texttt{kernel/bio.c} y disco \texttt{virtio\_disk.c}:} \texttt{bcache} enlaza los \texttt{30} \texttt{struct buf} en una lista doblemente enlazada circular donde \texttt{head.next} es el bloque m\'as recientemente usado (\textbf{MRU}) y \texttt{head.prev} el menos recientemente usado (\textbf{LRU}). En un fallo de cach\'e (\texttt{bget()}), explora desde \texttt{head.prev} hacia atr\'as buscando el primer b\'ufer con \texttt{refcnt == 0}; al liberarlo con \texttt{brelse()}, lo reinserta al frente (\texttt{head.next}), materializando la pol\'itica te\'orica \textbf{LRU} por localidad temporal. Solo si \texttt{b->valid == 0} en \texttt{bread()} o al confirmar en \texttt{bwrite()}, \texttt{virtio\_disk\_rw()} arma una cadena de 3 descriptores VirtIO y suspende al proceso con \texttt{sleep()} hasta la interrupci\'on \texttt{virtio\_disk\_intr()}.
+  \item \textbf{Inodos (\texttt{struct dinode} y \texttt{struct inode}):} Un inodo almacena metadatos e índices de datos (\texttt{type}, \texttt{major}, \texttt{minor}, \texttt{nlink}, \texttt{size} y \texttt{addrs[13]} con \texttt{12} bloques directos más \texttt{1} bloque indirecto simple de \texttt{256} entradas, máximo \texttt{268 KiB} en \texttt{kernel/fs.h}). En memoria (\texttt{kernel/file.h}), \texttt{struct inode} agrega \texttt{dev}, \texttt{inum}, \texttt{ref}, \texttt{sleeplock} y \texttt{valid}. El nombre del archivo no reside en el inodo, sino en \texttt{struct dirent} (\texttt{inum} + \texttt{name[14]}).
+  \item \textbf{Relación archivo--enlaces--bloques:} Como ilustra la Figura~\ref{fig:inodos}, un enlace físico (\texttt{ln datos.txt copia.txt}) crea una segunda entrada \texttt{dirent} hacia el mismo inodo \texttt{25} incrementando \texttt{nlink} (\texttt{1} $\rightarrow$ \texttt{2}); al borrar con \texttt{rm copia.txt}, \texttt{nlink} vuelve a \texttt{1} sin perder datos (el inodo y sus bloques solo se liberan cuando \texttt{nlink == 0} y \texttt{ref == 0}). La unidad mínima de asignación en disco es \texttt{BSIZE = 1024} bytes.
+  \item \textbf{Comparación de búferes \texttt{1 B}, \texttt{128 B} y \texttt{1024 B}:} El costo de \texttt{140.33} ticks en \texttt{1 B} frente a \texttt{2.00} ticks (\texttt{128 B}) y \texttt{0.33} ticks (\texttt{1024 B}) se explica doblemente: (i) reducir de \texttt{1024} a \texttt{8} y \texttt{1} syscalls elimina transiciones \texttt{ecall}; y (ii) en \texttt{kernel/file.c}, cada \texttt{write()} abre y cierra una transacción \texttt{begin\_op()/end\_op()} que ejecuta un \texttt{commit()} completo del log (\texttt{kernel/log.c}). En lectura, los bloques permanecen calientes en RAM dentro de \texttt{bcache}, logrando \texttt{0.00} ticks en \texttt{128 B} y \texttt{1024 B}.
+  \item \textbf{Búfer de usuario vs. caché de bloques del SO:} El búfer de usuario (\texttt{wbuf}/\texttt{rbuf}) es privado del proceso y agrupa bytes para disminuir llamadas al sistema; la caché de bloques (\texttt{bcache} en \texttt{kernel/bio.c}) reside en memoria del núcleo (\texttt{NBUF = 30} bloques de \texttt{1024 B}), es compartida por todo el sistema bajo \texttt{bcache.lock} y \texttt{sleeplock}, y reduce accesos físicos al disco.
+  \item \textbf{Política LRU en \texttt{kernel/bio.c} y disco \texttt{virtio\_disk.c}:} \texttt{bcache} enlaza los \texttt{30} \texttt{struct buf} en una lista doblemente enlazada circular donde \texttt{head.next} es el bloque más recientemente usado (\textbf{MRU}) y \texttt{head.prev} el menos recientemente usado (\textbf{LRU}). En un fallo de caché (\texttt{bget()}), explora desde \texttt{head.prev} hacia atrás buscando el primer búfer con \texttt{refcnt == 0}; al liberarlo con \texttt{brelse()}, lo reinserta al frente (\texttt{head.next}), materializando la política teórica \textbf{LRU} por localidad temporal. Solo si \texttt{b->valid == 0} en \texttt{bread()} o al confirmar en \texttt{bwrite()}, \texttt{virtio\_disk\_rw()} arma una cadena de 3 descriptores VirtIO y suspende al proceso con \texttt{sleep()} hasta la interrupción \texttt{virtio\_disk\_intr()}.
 \end{enumerate}
 
 \begin{figure}[H]
 \centering
-\resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
-  font=\scriptsize,
-  box/.style={draw=unjbgSteel,rounded corners=2pt,fill=rowLight,align=left,inner sep=5pt},
-  arr/.style={-{Stealth[length=2mm]},thick,draw=unjbgNavy}
+  font=\footnotesize,
+  dbox/.style={draw=unjbgBlueMid, line width=0.8pt, rounded corners=4pt, fill=unjbgBlueSoft, align=left, inner sep=6pt, text width=4.2cm},
+  ibox/.style={draw=unjbgBlue, line width=1pt, rounded corners=4pt, fill=unjbgBlue!8, align=left, inner sep=6pt, text width=4.1cm},
+  bbox/.style={draw=unjbgGray, line width=0.8pt, rounded corners=4pt, fill=black!4, align=left, inner sep=6pt, text width=4.6cm},
+  arr/.style={-{Stealth[length=2.4mm]}, thick, draw=unjbgBlue}
 ]
-  \node[box] (d1) {\textbf{Directorio (\texttt{struct dirent})}\\\texttt{"datos.txt"} $\rightarrow$ \texttt{inum = 25}};
-  \node[box,below=0.3cm of d1] (d2) {\textbf{Enlace F\'isico (\texttt{struct dirent})}\\\texttt{"copia.txt"} $\rightarrow$ \texttt{inum = 25}};
-  \node[box,draw=unjbgNavy,fill=unjbgNavy!8,right=0.9cm of $(d1.east)!0.5!(d2.east)$] (ino)
-    {\textbf{Inodo \texttt{25} (\texttt{struct dinode})}\\\texttt{type = T\_FILE}, \texttt{nlink = 2}\\\texttt{size = 29 bytes}\\\texttt{addrs[0]} $\rightarrow$ bloque de datos};
-  \node[box,right=0.9cm of ino] (blk)
-    {\textbf{Bloque de Datos (\texttt{BSIZE = 1024 B})}\\Contenido: \texttt{"Sistemas Operativo\textbackslash nUnidad II\textbackslash n"}\\Ocupaci\'on: $\lceil 29 / 1024 \rceil = 1$ bloque};
-  \draw[arr] (d1.east) -- (ino.west);
-  \draw[arr] (d2.east) -- (ino.west);
+  \node[dbox] (d1) at (0, 1.05) {\textbf{Directorio (\texttt{dirent})}\\\texttt{"datos.txt"} $\rightarrow$ \texttt{inum = 25}};
+  \node[dbox] (d2) at (0, -1.05) {\textbf{Enlace Físico (\texttt{dirent})}\\\texttt{"copia.txt"} $\rightarrow$ \texttt{inum = 25}};
+
+  \node[ibox] (ino) at (5.35, 0)
+    {\textbf{Inodo \texttt{25} (\texttt{struct dinode})}\\[2pt]
+    \texttt{type = T\_FILE}\\
+    \texttt{nlink = 2}\\
+    \texttt{size = 29 bytes}\\
+    \texttt{addrs[0]} $\rightarrow$ bloque de datos};
+
+  \node[bbox] (blk) at (11.15, 0)
+    {\textbf{Bloque de Datos (\texttt{1024 B})}\\[2pt]
+    Contenido:\\
+    \texttt{"Sistemas Operativo\textbackslash n"}\\
+    \texttt{"Unidad II\textbackslash n"}\\
+    Ocupación: $\lceil 29 / 1024 \rceil = 1$ bloque};
+
+  \draw[arr] (d1.east) -- ++(0.45,0) |- ([yshift=0.35cm]ino.west);
+  \draw[arr] (d2.east) -- ++(0.45,0) |- ([yshift=-0.35cm]ino.west);
   \draw[arr] (ino.east) -- (blk.west);
-\end{tikzpicture}%
-}
-\caption{Relaci\'on verificada en E3 entre entradas de directorio, inodo compartiendo \texttt{nlink=2} y bloque f\'isico.}
+\end{tikzpicture}
+\caption{Relación verificada en E3 entre entradas de directorio, inodo compartido (\texttt{nlink=2}) y bloque físico.}
 \label{fig:inodos}
 \end{figure}
 
-\subsection{Seguridad y An\'alisis Comparativo hacia Sistemas Distribuidos (Entregable 4)}
-La auditor\'ia y la suite \texttt{sectest} confirmaron que la frontera usuario/n\'ucleo (Modo U/S + paginaci\'on Sv39 + \texttt{copyout()} con validaci\'on previa y liberaci\'on temprana de \texttt{spinlocks}) impide accesos ilegales o corrupci\'on del n\'ucleo. Sin embargo, al proyectar \texttt{xv6-riscv} frente a \texttt{Linux} como nodo de un sistema distribuido (Tabla~\ref{tab:e4_dist}), se evidencian brechas estructurales deliberadas por su dise\~no pedag\'ogico.
+\section{Seguridad y Análisis Comparativo hacia Sistemas Distribuidos (Entregable 4)}
+La auditoría y la suite \texttt{sectest} confirmaron que la frontera usuario/núcleo (Modo U/S + paginación Sv39 + \texttt{copyout()} con validación previa y liberación temprana de \texttt{spinlocks}) impide accesos ilegales o corrupción del núcleo. Sin embargo, al proyectar \texttt{xv6-riscv} frente a \texttt{Linux} como nodo de un sistema distribuido (Tabla~\ref{tab:e4_dist}), se evidencian brechas estructurales deliberadas por su diseño pedagógico.
 
 \begin{table}[H]
 \centering
 \caption{Cuadro comparativo \texttt{xv6-riscv} vs. \texttt{Linux} en las 5 dimensiones hacia sistemas distribuidos.}
 \label{tab:e4_dist}
-\small
-\begin{tabularx}{\textwidth}{L{2.2cm} L{4.3cm} L{4.3cm} Y}
+\footnotesize
+\begin{tabularx}{\textwidth}{L{2.3cm} L{4.4cm} L{4.4cm} Y}
 \toprule
-\theadrow \thcell{Dimensi\'on} & \thcell{\texttt{xv6-riscv} (c\'odigo real)} & \thcell{\texttt{Linux} (producci\'on)} & \thcell{Brecha Principal} \\
+\theadrow \thcell{Dimensión} & \thcell{\texttt{xv6-riscv} (código real)} & \thcell{\texttt{Linux} (producción)} & \thcell{Brecha Principal} \\
 \midrule
-\textbf{1. IPC} & Solo \textit{pipes} an\'onimos (\texttt{PIPESIZE = 512 B} en \texttt{pipe.c}), archivos locales y flag \texttt{p->killed}. & Pipes, FIFOs, \texttt{AF\_UNIX}, memoria compartida, colas, \texttt{futex}, se\~nales POSIX, \texttt{io\_uring}. & Solo comunica procesos locales emparentados. \\
-\rowcolor{rowLight}
-\textbf{2. Redes} & \textbf{Inexistente:} \texttt{memlayout.h} solo mapea \texttt{UART0} y \texttt{VIRTIO0}; \texttt{file.h} carece de \texttt{FD\_SOCKET}. & Drivers (\texttt{virtio-net}), pila L2--L4 (TCP/IP, UDP), API sockets BSD, \texttt{epoll}, \texttt{nftables}. & Nodo aislado sin transmisi\'on entre m\'aquinas. \\
+\textbf{1. IPC} & Solo \textit{pipes} anónimos (\texttt{PIPESIZE = 512 B} en \texttt{pipe.c}), archivos locales y flag \texttt{p->killed}. & Pipes, FIFOs, \texttt{AF\_UNIX}, memoria compartida, colas, \texttt{futex}, señales POSIX, \texttt{io\_uring}. & Solo comunica procesos locales emparentados. \\
+\rowcolor{unjbgBlueSoft}
+\textbf{2. Redes} & \textbf{Inexistente:} \texttt{memlayout.h} solo mapea \texttt{UART0} y \texttt{VIRTIO0}; \texttt{file.h} carece de \texttt{FD\_SOCKET}. & Drivers (\texttt{virtio-net}), pila L2--L4 (TCP/IP, UDP), API sockets BSD, \texttt{epoll}, \texttt{nftables}. & Nodo aislado sin transmisión entre máquinas. \\
 \textbf{3. Proc. Distribuido} & Solo SMP compartido (\texttt{NCPU=8}, \texttt{128 MiB}, reloj local \texttt{ticks}). & Contenedores, Kubernetes/Slurm, NFS/CephFS, MPI, RPC/gRPC, NTP/PTP. & Sin direccionamiento ni estado replicado multinodo. \\
-\rowcolor{rowLight}
+\rowcolor{unjbgBlueSoft}
 \textbf{4. Control Acceso} & Aislamiento Sv39 por proceso, sin \texttt{uid}/\texttt{gid} ni permisos \texttt{rwx} ni cuotas. & Multiusuario (\texttt{uid}/\texttt{gid}), permisos POSIX, ACLs, Capabilities, \texttt{cgroups v2}, \textit{namespaces}. & Cualquier proceso puede agotar \texttt{NPROC=64} o borrar archivos. \\
-\textbf{5. Seguridad} & Modo U/S, \texttt{PTE\_U/W}, \texttt{copyin}/\texttt{copyout}; compila con \texttt{-fno-stack-protector}, sin ASLR ni cifrado. & ASLR, NX/W\textasciicircum{}X, canarios, SELinux/AppArmor, \texttt{seccomp-bpf}, TLS/WireGuard, \textit{auditd}. & Sin autenticaci\'on, confidencialidad ni defensa de red. \\
+\textbf{5. Seguridad} & Modo U/S, \texttt{PTE\_U/W}, \texttt{copyin}/\texttt{copyout}; compila con \texttt{-fno-stack-protector}, sin ASLR ni cifrado. & ASLR, NX/W\textasciicircum{}X, canarios, SELinux/AppArmor, \texttt{seccomp-bpf}, TLS/WireGuard, \textit{auditd}. & Sin autenticación, confidencialidad ni defensa de red. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\textbf{Funcionalidades requeridas para operar en un sistema distribuido:} (1) controlador de interfaz de red (p. ej. \texttt{virtio-net} + IRQ en \texttt{plic.c}); (2) pila TCP/IP y API de sockets (\texttt{FD\_SOCKET}); (3) identidad multiusuario (\texttt{uid}/\texttt{gid}, permisos \texttt{rwx}) y criptograf\'ia de transporte (TLS/mTLS); (4) primitivas RPC/mensajer\'ia y serializaci\'on; (5) sincronizaci\'on f\'isica NTP/PTP y relojes l\'ogicos; (6) almacenamiento replicado con consenso (Raft/Paxos) superando \texttt{FSSIZE}; (7) detectores de fallos, \textit{heartbeats} y tolerancia a particiones (CAP); y (8) cuotas de recursos y observabilidad remota.
+\textbf{Funcionalidades requeridas para operar en un sistema distribuido:} (1) controlador de interfaz de red (p. ej. \texttt{virtio-net} + IRQ en \texttt{plic.c}); (2) pila TCP/IP y API de sockets (\texttt{FD\_SOCKET}); (3) identidad multiusuario (\texttt{uid}/\texttt{gid}, permisos \texttt{rwx}) y criptografía de transporte (TLS/mTLS); (4) primitivas RPC/mensajería y serialización; (5) sincronización física NTP/PTP y relojes lógicos; (6) almacenamiento replicado con consenso (Raft/Paxos) superando \texttt{FSSIZE}; (7) detectores de fallos, \textit{heartbeats} y tolerancia a particiones (CAP); y (8) cuotas de recursos y observabilidad remota.
 
 % ============================================================================
-% 9. CONCLUSIONES
+% CAPITULO 6: CONCLUSIONES
 % ============================================================================
-\section{Conclusiones}
+\chapter{Conclusiones}
 
 \begin{enumerate}
-  \item \textbf{Integridad y extensibilidad de \texttt{xv6-riscv}:} Todas las extensiones implementadas (\texttt{meminfo}, \texttt{memtest}, \texttt{psinfo}, \texttt{cpuwork}, \texttt{fileinfo}, \texttt{iotest}, \texttt{sectest}, la correcci\'on de \texttt{>>} en \texttt{sh.c} y la extensi\'on opcional \texttt{syscount}) se integraron preservando el 100\% de los comandos originales y superando \texttt{usertests} completo y \texttt{crash} (\texttt{3/3 OK}).
-  \item \textbf{Memoria virtual frente a f\'isica (E1):} Los experimentos demostraron la recuperaci\'on completa de marcos f\'isicos sin fugas (\texttt{32535} marcos) y evidenciaron en \texttt{memtest 512} el consumo real de 1 marco adicional para la tabla de p\'aginas hoja L0 Sv39 al cruzar la frontera de \texttt{2 MiB}.
-  \item \textbf{Paralelismo SMP en planificaci\'on (E2):} La instrumentaci\'on de \texttt{scheduler()} comprob\'o la pol\'itica Round Robin no priorizada de \texttt{xv6} y midi\'o un \textit{speedup} real de \textbf{2.52$\times$} (de \texttt{22.67} a \texttt{9.00} ticks) al escalar de \texttt{CPUS=1} a \texttt{CPUS=3} con 3 procesos simult\'aneos en estado \texttt{RUNNING}.
-  \item \textbf{Impacto de b\'uferes y cach\'e LRU (E3):} \texttt{fileinfo} verific\'o la separaci\'on entre entradas de directorio e inodos (\texttt{nlink}: \texttt{1 $\rightarrow$ 2 $\rightarrow$ 1}), mientras \texttt{iotest} demostr\'o que usar b\'uferes de \texttt{1024 B} reduce \texttt{1024$\times$} las syscalls y acelera la escritura $\sim$\textbf{421$\times$} (\texttt{140.33 $\rightarrow$ 0.33} ticks) al evitar 1024 transacciones WAL individuales y aprovechar los aciertos en la cach\'e LRU \texttt{bcache}.
-  \item \textbf{Seguridad y brecha distribuida (E4):} Las 15 pruebas negativas de \texttt{sectest} validaron en \texttt{CPUS=1} y \texttt{CPUS=3} la protecci\'on mediante \texttt{copyout()}, cotas contra \texttt{p->sz} y liberaci\'on estricta de \texttt{spinlocks}; asimismo, el an\'alisis comparativo estableci\'o la hoja de ruta t\'ecnica (NIC, TCP/IP, credenciales, TLS, RPC y consenso) necesaria para transformar \texttt{xv6} en un nodo distribuido.
-  \item \textbf{Ingenier\'ia colaborativa:} El uso disciplinado de GitHub (ramas por issue, \textit{Conventional Commits}, revisi\'on cruzada de PRs e Integraci\'on Continua) junto con la trazabilidad CPM en Linear permiti\'o coordinar eficientemente el trabajo de los 3 integrantes.
+  \item \textbf{Integridad y extensibilidad de \texttt{xv6-riscv}:} Todas las extensiones implementadas (\texttt{meminfo}, \texttt{memtest}, \texttt{psinfo}, \texttt{cpuwork}, \texttt{fileinfo}, \texttt{iotest}, \texttt{sectest}, la corrección de \texttt{>>} en \texttt{sh.c} y la extensión opcional \texttt{syscount}) se integraron preservando el 100\% de los comandos originales y superando \texttt{usertests} completo y \texttt{crash} (\texttt{3/3 OK}).
+  \item \textbf{Memoria virtual frente a física (E1):} Los experimentos demostraron la recuperación completa de marcos físicos sin fugas (\texttt{32535} marcos) y evidenciaron en \texttt{memtest 512} el consumo real de 1 marco adicional para la tabla de páginas hoja L0 Sv39 al cruzar la frontera de \texttt{2 MiB}.
+  \item \textbf{Paralelismo SMP en planificación (E2):} La instrumentación de \texttt{scheduler()} comprobó la política Round Robin no priorizada de \texttt{xv6} y midió un \textit{speedup} real de \textbf{2.52$\times$} (de \texttt{22.67} a \texttt{9.00} ticks) al escalar de \texttt{CPUS=1} a \texttt{CPUS=3} con 3 procesos simultáneos en estado \texttt{RUNNING}.
+  \item \textbf{Impacto de búferes y caché LRU (E3):} \texttt{fileinfo} verificó la separación entre entradas de directorio e inodos (\texttt{nlink}: \texttt{1 $\rightarrow$ 2 $\rightarrow$ 1}), mientras \texttt{iotest} demostró que usar búferes de \texttt{1024 B} reduce \texttt{1024$\times$} las syscalls y acelera la escritura $\sim$\textbf{421$\times$} (\texttt{140.33 $\rightarrow$ 0.33} ticks) al evitar 1024 transacciones WAL individuales y aprovechar los aciertos en la caché LRU \texttt{bcache}.
+  \item \textbf{Seguridad y brecha distribuida (E4):} Las 15 pruebas negativas de \texttt{sectest} validaron en \texttt{CPUS=1} y \texttt{CPUS=3} la protección mediante \texttt{copyout()}, cotas contra \texttt{p->sz} y liberación estricta de \texttt{spinlocks}; asimismo, el análisis comparativo estableció la hoja de ruta técnica (NIC, TCP/IP, credenciales, TLS, RPC y consenso) necesaria para transformar \texttt{xv6} en un nodo distribuido.
+  \item \textbf{Ingeniería colaborativa:} El uso disciplinado de GitHub (ramas por issue, \textit{Conventional Commits}, revisión cruzada de PRs e Integración Continua) junto con la trazabilidad CPM en Linear permitió coordinar eficientemente el trabajo de los 3 integrantes.
 \end{enumerate}
 
 % ============================================================================
-% 10. REFERENCIAS BIBLIOGRAFICAS
+% CAPITULO 7: REFERENCIAS Y REPOSITORIO GITHUB
 % ============================================================================
-\section{Referencias Bibliogr\'aficas}
+\chapter{Referencias Bibliográficas y Repositorio GitHub}
+
+\section{Referencias Bibliográficas}
 
 \newcommand{\bibentry}[1]{\noindent\hangindent=1.5em\hangafter=1 #1\par\vspace{4pt}}
 
@@ -994,51 +1100,42 @@ La auditor\'ia y la suite \texttt{sectest} confirmaron que la frontera usuario/n
 
 \bibentry{RISC-V International. (2024). \textit{The RISC-V Instruction Set Manual, Volume II: Privileged Architecture} (Sv39 Page-Based Virtual-Memory System). \url{https://riscv.org/technical/specifications/}}
 
-\bibentry{Stallings, W. (2015). \textit{Sistemas operativos: aspectos internos y principios de dise\~no} (7.\textsuperscript{a} ed.). Pearson Educaci\'on.}
+\bibentry{Stallings, W. (2015). \textit{Sistemas operativos: aspectos internos y principios de diseño} (7.\textsuperscript{a} ed.). Pearson Educación.}
 
 \bibentry{Tanenbaum, A. S., \& Bos, H. (2023). \textit{Modern Operating Systems} (5.\textsuperscript{a} ed.). Pearson.}
 
-% ============================================================================
-% 11. ENLACE AL REPOSITORIO GITHUB
-% ============================================================================
 \section{Enlace al Repositorio GitHub}
 
-El c\'odigo fuente completo de \texttt{xv6-riscv-unjbg}, los programas de prueba y experimentaci\'on (\texttt{meminfo}, \texttt{memtest}, \texttt{psinfo}, \texttt{cpuwork}, \texttt{fileinfo}, \texttt{iotest}, \texttt{sectest} y la extensi\'on \texttt{syscount}), las evidencias visuales, los documentos de an\'alisis y la fuente \LaTeX{} de este informe se encuentran disponibles p\'ublicamente para revisi\'on docente en:
+El código fuente completo de \texttt{xv6-riscv-unjbg}, los programas de prueba y experimentación (\texttt{meminfo}, \texttt{memtest}, \texttt{psinfo}, \texttt{cpuwork}, \texttt{fileinfo}, \texttt{iotest}, \texttt{sectest} y la extensión \texttt{syscount}), las evidencias visuales, los documentos de análisis y la fuente \LaTeX{} de este informe se encuentran disponibles públicamente para revisión docente en:
 
 \begin{center}
-  \fboxsep=8pt\fboxrule=0.8pt
-  {\color{unjbgNavy}\fbox{\parbox{0.92\textwidth}{\centering
+  \setlength{\fboxsep}{8pt}%
+  \setlength{\fboxrule}{0.8pt}%
+  {\color{unjbgBlue}\fbox{\parbox{0.92\textwidth}{\centering
     \textbf{Repositorio GitHub Oficial del Proyecto}\\[4pt]
     \large\url{https://github.com/aron-quito/xv6-riscv-unjbg}\\[4pt]
-    \small\color{unjbgMuted} Rama principal: \texttt{main} \quad|\quad Commit base MIT: \nolinkurl{fa2ddcb7ca87a77af579380a6eafd5aff163b44f} \quad|\quad Visibilidad: \texttt{PUBLIC}
+    \small\color{unjbgGray} Rama principal: \texttt{main} \quad|\quad Commit base MIT: \nolinkurl{fa2ddcb7ca87a77af579380a6eafd5aff163b44f} \quad|\quad Visibilidad: \texttt{PUBLIC}
   }}}
 \end{center}
 
-\subsection{Trazabilidad de Participaci\'on y Auditor\'ia del Repositorio (\texttt{TSK-05.1})}
-La Tabla~\ref{tab:git_team} sintetiza la participaci\'on verificada en el historial de \texttt{main} tras superar la auditor\'ia final de integridad (\texttt{TSK-05.1}): archivos originales \texttt{LICENSE} y \texttt{README} del MIT intactos (\texttt{0} bytes alterados), cero artefactos binarios o temporales rastreados y \texttt{64/64} enlaces internos v\'alidos en la documentaci\'on.
+\subsection{Trazabilidad de Participación y Auditoría del Repositorio (\texttt{TSK-05.1})}
+La Tabla~\ref{tab:git_team} sintetiza la participación verificada en el historial de \texttt{main} tras superar la auditoría final de integridad (\texttt{TSK-05.1}): archivos originales \texttt{LICENSE} y \texttt{README} del MIT intactos (\texttt{0} bytes alterados), cero artefactos binarios o temporales rastreados y \texttt{64/64} enlaces internos válidos en la documentación.
 
 \begin{table}[H]
 \centering
-\caption{Participaci\'on verificada de los integrantes en el repositorio GitHub (\texttt{git shortlog --no-merges}).}
+\caption{Participación verificada de los integrantes en el repositorio GitHub (\texttt{git shortlog --no-merges}).}
 \label{tab:git_team}
-\small
-\begin{tabularx}{\textwidth}{L{4.3cm} L{2.6cm} C{1.5cm} Y}
+\footnotesize
+\begin{tabularx}{\textwidth}{L{4.4cm} L{2.6cm} C{1.5cm} Y}
 \toprule
-\theadrow \thcell{Integrante} & \thcell{Usuario GitHub} & \thcell{Commits} & \thcell{\'Areas Principales Aportadas} \\
+\theadrow \thcell{Integrante} & \thcell{Usuario GitHub} & \thcell{Commits} & \thcell{Áreas Principales Aportadas} \\
 \midrule
-Cachicatari Quito, Aron Rene & \texttt{@aron-quito} & 19 & Gobernanza/CI/Linear (\texttt{M0}), ABI, Memoria completa (\texttt{M1}), Seguridad/Gate (\texttt{M4}), Auditor\'ia (\texttt{M5}) \\
-\rowcolor{rowLight}
-Condori Caljaro, Luis Fernando & \texttt{@lfcondoric} & 19 & Evidencia 0 (\texttt{M0}), Procesos y Planificaci\'on (\texttt{M2}), Extensi\'on opcional \texttt{syscount} (\texttt{M6}) \\
-Mamani Catacora, Johan Anibal & \texttt{@jsondev999} & 8+ & Archivos y E/S (\texttt{M3}), An\'alisis Distribuidos (\texttt{E4B}), Informe T\'ecnico PDF (\texttt{TSK-05.2}) \\
+Cachicatari Quito, Aron Rene & \texttt{@aron-quito} & 19 & Gobernanza/CI/Linear (\texttt{M0}), ABI, Memoria completa (\texttt{M1}), Seguridad/Gate (\texttt{M4}), Auditoría (\texttt{M5}) \\
+\rowcolor{unjbgBlueSoft}
+Condori Caljaro, Luis Fernando & \texttt{@lfcondoric} & 19 & Evidencia 0 (\texttt{M0}), Procesos y Planificación (\texttt{M2}), Extensión opcional \texttt{syscount} (\texttt{M6}) \\
+Mamani Catacora, Johan Anibal & \texttt{@jsondev999} & 8+ & Archivos y E/S (\texttt{M3}), Análisis Distribuidos (\texttt{E4B}), Informe Técnico PDF (\texttt{TSK-05.2}) \\
 \bottomrule
 \end{tabularx}
 \end{table}
-
-\vspace{14pt}
-\begin{center}
-  {\color{unjbgNavy!40}\hrule height 0.6pt}
-  \vspace{6pt}
-  {\footnotesize\color{unjbgMuted} Fin del Informe T\'ecnico de Ingenier\'ia \;\textbar\; Sistemas Operativos -- Unidad II \;\textbar\; \texttt{xv6-riscv-unjbg} \;\textbar\; Diciembre, 2026}
-\end{center}
 
 \end{document}
