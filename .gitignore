@@ -1,3 +1,4 @@
+# xv6-riscv build artifacts (MIT base)
 *~
 _*
 *.o
@@ -10,3 +11,25 @@ _*
 /user/usys.S
 .gdbinit
 TAGS
+
+# Test runners & local logs
+test-xv6.out
+*.log
+
+# Python (__pycache__ from test-xv6.py / scripts/test-u02.py)
+__pycache__/
+*.py[cod]
+
+# Editors, IDEs & C/C++ language servers
+.vscode/
+.idea/
+*.swp
+*.swo
+*.orig
+.cache/
+compile_commands.json
+
+# Operating systems (macOS / Windows / WSL)
+.DS_Store
+._*
+Thumbs.db
