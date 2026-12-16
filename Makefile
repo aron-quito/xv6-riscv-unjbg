@@ -146,6 +146,7 @@ UPROGS=\
 	$U/_mkdir\
 	$U/_psinfo\
 	$U/_rm\
+	$U/_sectest\
 	$U/_sh\
 	$U/_stressfs\
 	$U/_usertests\
