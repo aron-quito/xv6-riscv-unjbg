@@ -154,6 +154,14 @@ $ iotest
 $ sectest
 ```
 
+### 5. Extensión opcional: contador de llamadas al sistema (`M6` / `TSK-06.1`)
+*(Implementada tras cerrar al 100% los entregables obligatorios y el Gate `M4`.)*
+```sh
+$ syscount      # syscalls con invocaciones > 0
+$ syscount -a   # todas las syscalls registradas (1..25)
+$ syscount -t   # autoprueba de seguridad y consistencia monotónica
+```
+
 ---
 
 ## Documentación y Planificación del Proyecto
@@ -173,6 +181,7 @@ $ sectest
 - [Evidencia E4A — Auditoría de Seguridad y Suite `sectest` (`TSK-04.1`)](docs/evidencias/evidencia-e4-sectest.md)
 - [Análisis E4B — Seguridad y Sistemas Distribuidos: `xv6` vs `Linux` (`TSK-04.2`)](docs/analisis/E4_SEGURIDAD_DISTRIBUIDOS.md)
 - [Evidencia Gate M4 — Compuerta de Integración Final y No Regresión (`TSK-04.3`)](docs/evidencias/evidencia-gate-m4-integracion.md)
+- [Extensión Opcional M6 — Contador Global de Syscalls `syscount` (`TSK-06.1`)](docs/evidencias/evidencia-m6-syscount.md)
 
 ---
 
