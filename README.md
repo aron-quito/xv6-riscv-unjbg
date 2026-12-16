@@ -172,6 +172,7 @@ $ sectest
 - [Análisis y Evidencias E3 — Archivos y E/S (`TSK-03.4`)](docs/analisis/E3_ARCHIVOS_IO.md)
 - [Evidencia E4A — Auditoría de Seguridad y Suite `sectest` (`TSK-04.1`)](docs/evidencias/evidencia-e4-sectest.md)
 - [Análisis E4B — Seguridad y Sistemas Distribuidos: `xv6` vs `Linux` (`TSK-04.2`)](docs/analisis/E4_SEGURIDAD_DISTRIBUIDOS.md)
+- [Evidencia Gate M4 — Compuerta de Integración Final y No Regresión (`TSK-04.3`)](docs/evidencias/evidencia-gate-m4-integracion.md)
 
 ---
 
