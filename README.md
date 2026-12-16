@@ -4,6 +4,7 @@ Extensiones en núcleo (`kernel/`) y espacio de usuario (`user/`) sobre **xv6-ri
 
 - **Universidad:** Universidad Nacional Jorge Basadre Grohmann (UNJBG) — Facultad de Ingeniería
 - **Escuela Profesional:** Ingeniería en Informática y Sistemas
+- **Repositorio GitHub (público):** `https://github.com/aron-quito/xv6-riscv-unjbg`
 - **Rama principal:** `main`
 - **Commit base oficial de `mit-pdos/xv6-riscv`:** `fa2ddcb7ca87a77af579380a6eafd5aff163b44f`
 
@@ -15,24 +16,25 @@ Extensiones en núcleo (`kernel/`) y espacio de usuario (`user/`) sobre **xv6-ri
 
 | Rol | Integrante | GitHub | Responsabilidad Principal |
 |---|---|---|---|
-| Integrante 1 | Aron Rene Cachicatari Quito | [@aron-quito](https://github.com/aron-quito) | Gestión de memoria (`meminfo`, `memtest`), apoyo en `psinfo` |
-| Integrante 2 | Luis Fernando Condori Caljaro | [@lfcondoric](https://github.com/lfcondoric) | Planificación de procesos (`psinfo`, `cpuwork`), apoyo en `meminfo` |
-| Integrante 3 | Johan Anibal Mamani Catacora | [@jsondev999](https://github.com/jsondev999) | Archivos y E/S (`fileinfo`, `iotest`), análisis de sistemas distribuidos |
+| Integrante 1 | Aron Rene Cachicatari Quito | [@aron-quito](https://github.com/aron-quito) | Gestión de memoria (`meminfo`, `memtest`), apoyo en `psinfo` y auditoría de seguridad (`sectest`) |
+| Integrante 2 | Luis Fernando Condori Caljaro | [@lfcondoric](https://github.com/lfcondoric) | Planificación de procesos (`psinfo`, `cpuwork`), Evidencia 0 y extensión opcional (`syscount`) |
+| Integrante 3 | Johan Anibal Mamani Catacora | [@jsondev999](https://github.com/jsondev999) | Archivos y E/S (`fileinfo`, `iotest`), análisis de `bio.c` y sistemas distribuidos |
 
 ---
 
 ## Descripción y Alcance del Proyecto
 
-El proyecto analiza y extiende `xv6-riscv` sin afectar los comandos ni servicios originales del sistema operativo, implementando herramientas de inspección, experimentación y validación de seguridad en 4 entregables obligatorios:
+El proyecto analiza y extiende `xv6-riscv` sin afectar los comandos ni servicios originales del sistema operativo, implementando herramientas de inspección, experimentación y validación de seguridad en 4 entregables obligatorios, más una extensión opcional post-compuerta:
 
 | Entregable | Milestone | Comandos / Artefactos |
 |---|---|---|
 | **Fase Previa** | `M0` | Verificación de toolchain + `QEMU >= 7.2`, Evidencia 0, convenciones, CI y contrato ABI (`SYS_meminfo`, `SYS_psinfo`) |
-| **E1 — Memoria** | `M1` | `kfreecount()`, syscall `sys_meminfo`, `meminfo`, `memtest` + tabla y análisis |
+| **E1 — Memoria** | `M1` | `kfreecount()`, syscall `sys_meminfo`, `meminfo`, `memtest` + tabla comparativa y análisis teórico |
 | **E2 — Procesos y Planificación** | `M2` | Contador de despachos en `struct proc` / `scheduler()`, syscall `sys_psinfo`, `psinfo`, `cpuwork` (`CPUS=1` vs `CPUS=3`) + análisis |
 | **E3 — Archivos y E/S** | `M3` | `fileinfo` (`open`/`fstat`/`close`), 6 pruebas (`ln`/`rm`/inexistente), `iotest` (búferes `1 B`, `128 B`, `1024 B`) + análisis de `bio.c` |
 | **E4 — Seguridad y Distribuidos** | `M4` | Validación defensiva (`argaddr`/`copyout`/`spinlock`), pruebas negativas `sectest` (0 `panic`), comparativa `xv6` vs `Linux` + Gate `usertests`/`crash` |
-| **Cierre** | `M5` | Informe técnico PDF (11 secciones), auditoría GitHub y sustentación oral (<= 10 slides, 15 min) |
+| **Cierre** | `M5` | Auditoría final del repositorio GitHub/`README.md`, Informe técnico PDF (11 secciones) y sustentación oral (`<= 10` slides, 15 min) |
+| **Extensión Opcional** | `M6` | Contador global de llamadas al sistema: syscall `sys_syscount` (`SYS_syscount = 25`) y comando `syscount` (`-a`, `-t`) |
 
 ---
 
@@ -76,7 +78,7 @@ make clean && make kernel/kernel fs.img
 # Ejecutar xv6 en QEMU (por defecto CPUS=3)
 make qemu
 
-# Ejecutar con 1 o 3 procesadores virtuales (experimentos E2)
+# Ejecutar con 1 o 3 procesadores virtuales (experimentos E1 y E2)
 make qemu CPUS=1
 make qemu CPUS=3
 ```
@@ -99,7 +101,7 @@ ls
 # 1. Formato de código C (.clang-format)
 make fmt && git diff --exit-code
 
-# 2. Suite progresiva U02 (base + comandos implementados en CPUS=1 y CPUS=3)
+# 2. Suite integrada U02 (base + comandos implementados en CPUS=1 y CPUS=3)
 python3 scripts/test-u02.py --cpus 1,3
 
 # 3. Suite de regresión oficial del MIT
@@ -110,29 +112,31 @@ python3 scripts/test-u02.py --cpus 1,3
 
 ---
 
-## Comandos Planificados y Ejemplos de Uso Referenciales
+## Comandos Implementados y Ejemplos de Uso
 
-*(Se irán habilitando progresivamente conforme se integren los Milestones `M1`–`M4` vía Pull Request hacia `main`).*
+Todos los comandos siguientes están integrados en `main` (`UPROGS` del `Makefile`) y verificados en `CPUS=1` y `CPUS=3`:
 
 ### 1. Inspección y prueba de memoria (`M1`)
 ```sh
 $ meminfo
 INFORMACION DE MEMORIA
 Tamano de pagina     : 4096 bytes
-Marcos libres        : 30000
-Memoria fisica libre : 120000 KiB
-Memoria del proceso  : 20480 bytes
+Marcos libres        : 32535
+Memoria fisica libre : 130140 KiB
+Memoria del proceso  : 16384 bytes
 
-$ memtest
+$ memtest        # 16 paginas (64 KiB) por defecto
+$ memtest 32     # 32 paginas (128 KiB)
+$ memtest 512    # 512 paginas (2 MiB, cruce de tabla L0 Sv39)
 ```
 
 ### 2. Inspección y planificación de procesos (`M2`)
 ```sh
 $ psinfo
-PID  NOMBRE    ESTADO    DESPACHOS
-1    init      SLEEPING  12
-2    sh        SLEEPING  28
-3    cpuwork   RUNNABLE  35
+PID  NOMBRE      ESTADO    DESPACHOS
+1    init        SLEEPING  4
+2    sh          SLEEPING  12
+3    psinfo      RUNNING   1
 
 $ cpuwork
 ```
@@ -155,7 +159,7 @@ $ sectest
 ```
 
 ### 5. Extensión opcional: contador de llamadas al sistema (`M6` / `TSK-06.1`)
-*(Implementada tras cerrar al 100% los entregables obligatorios y el Gate `M4`.)*
+*(Implementada tras cerrar al 100 % los entregables obligatorios y el Gate `M4`.)*
 ```sh
 $ syscount      # syscalls con invocaciones > 0
 $ syscount -a   # todas las syscalls registradas (1..25)
@@ -181,6 +185,7 @@ $ syscount -t   # autoprueba de seguridad y consistencia monotónica
 - [Evidencia E4A — Auditoría de Seguridad y Suite `sectest` (`TSK-04.1`)](docs/evidencias/evidencia-e4-sectest.md)
 - [Análisis E4B — Seguridad y Sistemas Distribuidos: `xv6` vs `Linux` (`TSK-04.2`)](docs/analisis/E4_SEGURIDAD_DISTRIBUIDOS.md)
 - [Evidencia Gate M4 — Compuerta de Integración Final y No Regresión (`TSK-04.3`)](docs/evidencias/evidencia-gate-m4-integracion.md)
+- [Auditoría Final del Repositorio GitHub y `README.md` (`TSK-05.1`)](docs/evidencias/evidencia-m5-auditoria-repositorio.md)
 - [Extensión Opcional M6 — Contador Global de Syscalls `syscount` (`TSK-06.1`)](docs/evidencias/evidencia-m6-syscount.md)
 
 ---
