@@ -29,7 +29,7 @@ Los Milestones agrupan las 23 Issues obligatorias (+ 1 opcional) en hitos verifi
   - `make check-qemu-version`, `make kernel/kernel fs.img` y smoke test de `make qemu` validados con **Evidencia 0**.
   - Commit base `fa2ddcb7ca87a77af579380a6eafd5aff163b44f` registrado.
   - Convenciones, plantilla de PR y planificación fusionadas en `main`.
-  - Contrato ABI de `SYS_meminfo` (22) y `SYS_psinfo` (23) fusionado en `main`.
+  - Contrato ABI de `SYS_meminfo` (23) y `SYS_psinfo` (24) fusionado en `main` (respetando `SYS_sync = 22` en xv6 base).
 
 ### `M1` — Entregable 1: Gestión e Inspección de Memoria
 - **Propósito:** Implementar consulta dinámica de memoria física/virtual (`kfreecount`, `sys_meminfo`, `meminfo`), validar comportamiento con `memtest` y producir tabla comparativa + análisis teórico.

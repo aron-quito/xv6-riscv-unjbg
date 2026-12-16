@@ -80,7 +80,7 @@
     "project": "xv6-riscv UNJBG — SO U02",
     "milestone": "M0 — Entry Gate y Contrato Base",
     "title": "[TSK-00.3] Definir contrato ABI de syscalls y structs compartidos (meminfo y psinfo)",
-    "description": "**Orden CPM:** #3 · **Responsable:** Integrante 1 + 2 · **Estimación:** `1h` · **CPM:** `ES=2h` · `EF=3h` · `LS=2h` · `LF=3h` · **Holgura:** `0h` · **Ruta Crítica:** SÍ\n\n**Casos de Uso:** `CU-02`, `CU-04`, `CU-08` · **Rama sugerida:** `feat/03-syscall-abi-contract`\n\n**Blocked by:** `TSK-00.1`, `TSK-00.2` · **Blocks:** `TSK-01.1`, `TSK-02.1`\n\n**Definition of Done / Pruebas para pasar:**\n\n- [ ] `kernel/sysinfo.h` define `struct meminfo` y `struct procinfo` compatibles con kernel y user.\n- [ ] `kernel/syscall.h` reserva `SYS_meminfo=22` y `SYS_psinfo=23`; `user/user.h` declara sus firmas.\n- [ ] `make fmt && git diff --exit-code` y `make kernel/kernel fs.img` en verde y fusionado en `main`.",
+    "description": "**Orden CPM:** #3 · **Responsable:** Integrante 1 + 2 · **Estimación:** `1h` · **CPM:** `ES=2h` · `EF=3h` · `LS=2h` · `LF=3h` · **Holgura:** `0h` · **Ruta Crítica:** SÍ\n\n**Casos de Uso:** `CU-02`, `CU-04`, `CU-08` · **Rama sugerida:** `feat/03-syscall-abi-contract`\n\n**Blocked by:** `TSK-00.1`, `TSK-00.2` · **Blocks:** `TSK-01.1`, `TSK-02.1`\n\n**Definition of Done / Pruebas para pasar:**\n\n- [ ] `kernel/sysinfo.h` define `struct meminfo` y `struct procinfo` compatibles con kernel y user.\n- [ ] `kernel/syscall.h` reserva `SYS_meminfo=23` y `SYS_psinfo=24` (después de `SYS_sync=22`); `user/user.h` declara sus firmas.\n- [ ] `make fmt && git diff --exit-code` y `make kernel/kernel fs.img` en verde y fusionado en `main`.",
     "priority": 1,
     "estimate": 1,
     "state": "Todo",

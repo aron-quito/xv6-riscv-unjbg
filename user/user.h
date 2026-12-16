@@ -1,6 +1,8 @@
 #define SBRK_ERROR ((char *)-1)
 
 struct stat;
+struct meminfo;
+struct procinfo;
 
 // system calls
 int fork(void);
@@ -25,6 +27,8 @@ char *sys_sbrk(int, int);
 int pause(int);
 int uptime(void);
 int sync(void);
+int meminfo(struct meminfo *);
+int psinfo(struct procinfo *, int);
 
 // ulib.c
 int stat(const char *, struct stat *);
