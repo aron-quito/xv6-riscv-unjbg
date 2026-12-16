@@ -166,6 +166,7 @@ $ sectest
 - [Análisis Global, Paralelización y Ruta Crítica (CPM)](docs/planning/RUTA_CRITICA.md)
 - [Paquete de Carga a Linear (`Sysell`)](docs/linear/README.md)
 - [Evidencia 0 — Validación de Entorno y Arranque Base (`TSK-00.1`)](docs/evidencias/evidencia-0-entorno-base.md)
+- [Análisis y Evidencias E2 — Procesos y Planificación (`TSK-02.5`)](docs/analisis/E2_PROCESOS.md)
 - [Evidencia E3 — Pruebas Funcionales de `fileinfo` (`TSK-03.2`)](docs/evidencias/evidencia-e3-fileinfo.md)
 
 ---
