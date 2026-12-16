@@ -165,6 +165,7 @@ $ sectest
 - [Milestones (`M0`–`M6`)](docs/planning/MILESTONES.md)
 - [Análisis Global, Paralelización y Ruta Crítica (CPM)](docs/planning/RUTA_CRITICA.md)
 - [Paquete de Carga a Linear (`Sysell`)](docs/linear/README.md)
+- [Evidencia 0 — Validación de Entorno y Arranque Base (`TSK-00.1`)](docs/evidencias/evidencia-0-entorno-base.md)
 
 ---
 
