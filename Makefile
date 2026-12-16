@@ -143,6 +143,7 @@ UPROGS=\
 	$U/_ln\
 	$U/_ls\
 	$U/_meminfo\
+	$U/_memtest\
 	$U/_mkdir\
 	$U/_psinfo\
 	$U/_rm\
